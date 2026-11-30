@@ -1,10 +1,10 @@
 // Start der App: Navigation (über #hash), Klicks, Eingaben, Timer-Schleife
-import { D, EX, save, uid, PRESETS, TEMPLATES, tplFits, programFromTemplate, itemFromEx, replaceAll, resetAll, canDo } from "./store.js";
+import { D, EX, save, uid, PRESETS, itemFromEx, replaceAll, resetAll, canDo, addPlan, planByKey, planFits, estimatedMax } from "./store.js";
 import { EXERCISES } from "./data/exercises.js";
-import { setLang, t, tt } from "./i18n.js";
+import { setLang, t } from "./i18n.js";
 import { snd, buzz, unlockAudio } from "./sound.js";
-import { views, U, libGrid, pickRows, filterEx, todaysProgram, progName, RING_C } from "./views.js";
-import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange } from "./workout.js";
+import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C } from "./views.js";
+import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
 import { toast, fmtClock } from "./ui.js";
 
 const app = document.getElementById("app");
@@ -49,8 +49,8 @@ window.addEventListener("hashchange", () => { U.confirm = null; render(); });
 const curProg = () => { const r = route(); return D.programs.find(p => p.id === (r.v === "edit" ? r.arg : r.arg.split("/")[0])); };
 function addItem(p, ex, b) {
   const order = { warm: 0, main: 1, cool: 2 };
-  let at = p.items.length;
-  for (let k = p.items.length - 1; k >= 0; k--) { if (order[p.items[k].b] <= order[b]) { at = k + 1; break; } if (k === 0) at = 0; }
+  let at = 0;
+  for (let k = p.items.length - 1; k >= 0; k--) if (order[p.items[k].b] <= order[b]) { at = k + 1; break; }
   p.items.splice(at, 0, itemFromEx(ex, b));
 }
 function parseStep(v) {
@@ -58,18 +58,19 @@ function parseStep(v) {
   const step = parseFloat(parts.pop()) * (neg ? -1 : 1);
   return { parts, step };
 }
-function firstPrograms() {
-  const eq = D.profile.eq, list = [];
-  const pick = k => TEMPLATES.find(x => x.key === k);
-  if (eq.includes("mach") && eq.includes("cable")) list.push(pick("upper_gym"), pick("legs"));
-  else if (eq.includes("db")) list.push(pick("full_db"));
-  else if (eq.includes("kb")) list.push(pick("kb"));
-  else if (eq.includes("band")) list.push(pick("band"));
-  else list.push(pick("full_body"));
-  list.push(pick("warm5"));
-  D.programs = list.filter(Boolean).map(x => programFromTemplate(x, tt("pg", x.key)));
-  D.programs[0].days = list.length > 2 ? [0, 3] : [0, 2, 4];
-  if (list.length > 2) D.programs[1].days = [1, 4];
+// Erster Plan nach der Einrichtung: passend zu Geräten, Ziel und Erfahrung
+function firstPlan() {
+  const { goal, lvl } = D.profile;
+  const gym = ["bb", "bench", "mach", "cable"].every(q => D.profile.eq.includes(q));
+  const wish = gym
+    ? (goal === "strength" ? [lvl === "adv" ? "max" : lvl === "int" ? "phul" : "sl5x5"] : goal === "muscle" ? [lvl === "beg" ? "gymbeg" : "ppl"] : ["gymbeg"])
+    : (goal === "lose" ? ["hiit"] : []);
+  const order = [...wish, "homedb", "kb", "band", "rr", "hiit", "core"];
+  return order.map(planByKey).find(p => p && planFits(p)) || planByKey("hiit");
+}
+function startProg(prog) {
+  if (W.active) return true;
+  return startWorkout({ ...prog, name: fullName(prog) });
 }
 function download(name, text) {
   const a = document.createElement("a");
@@ -77,15 +78,22 @@ function download(name, text) {
   a.download = name; document.body.append(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
+function suggest(p, block, cat, k) {
+  const mus = new Set(p.items.filter(x => x.b === "main").map(x => EX[x.ex].mu));
+  const have = new Set(p.items.map(x => x.ex));
+  const list = EXERCISES.filter(e => e.cat === cat && canDo(e) && !have.has(e.id));
+  const score = e => (mus.has(e.mu) ? 3 : 0) + (e.mu === "full" ? 1 : 0) + (/jack|star|climb/i.test(e.name.en) ? 1 : 0);
+  list.sort((a, b) => score(b) - score(a)).slice(0, k).forEach(e => addItem(p, e.id, block));
+}
 
 /* ===== Klicks ===== */
-const SEL = "[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-tpl],[data-day],[data-mode],[data-w],[data-mv],[data-rm],[data-pickadd],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj]";
+const SEL = "[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("click", e => {
   const el = e.target.closest(SEL);
   if (!el || el.disabled) return;
   const d = el.dataset;
-  if (d.tog !== undefined || d.w !== undefined) snd.toggle();
+  if (d.tog !== undefined || d.w !== undefined || d.pctw !== undefined || d.dayprog !== undefined) snd.toggle();
   else if (!["setDone", "skipRest", "finishOnboarding"].includes(d.act)) snd.tap();
   buzz(8);
   const p = curProg();
@@ -101,26 +109,34 @@ document.addEventListener("click", e => {
   else if (d.lvl) D.profile.lvl = d.lvl;
   else if (d.pf) { const { parts, step } = parseStep(d.pf); const k = parts[0]; D.profile[k] = Math.max(k === "bw" ? 20 : 100, Math.min(k === "bw" ? 300 : 250, +(D.profile[k] + step).toFixed(1))); }
   else if (d.bw) { const { step } = parseStep(d.bw); D.profile.bw = Math.max(20, +(D.profile.bw + step).toFixed(1)); }
-  else if (d.st && p) { const { parts, step } = parseStep(d.st); const x = p.items[+parts[0]], k = parts[1]; x[k] = Math.max(k === "sets" ? 1 : 0, +(x[k] + step).toFixed(1)); }
+  else if (d.st && p) { const { parts, step } = parseStep(d.st); const x = p.items[+parts[0]], k = parts[1]; x[k] = Math.max(k === "sets" ? 1 : k === "pct" ? 30 : 0, Math.min(k === "pct" ? 100 : 1e4, +(x[k] + step).toFixed(1))); }
   else if (d.cur) { const { parts, step } = parseStep(d.cur); adjust(parts[0], step); }
+  else if (d.max) { const { parts, step } = parseStep(d.max); const id = parts[0]; const v = Math.max(0, +((D.maxes[id] || estimatedMax(id) || 0) + step).toFixed(1)); if (v) D.maxes[id] = v; else delete D.maxes[id]; }
+  else if (d.calc) { const { parts, step } = parseStep(d.calc); const k = parts[0]; U[k] = Math.max(k === "calcReps" ? 1 : 2.5, Math.min(k === "calcReps" ? 12 : 500, +(U[k] + step).toFixed(1))); }
   else if (d.start) {
     const prog = D.programs.find(x => x.id === d.start);
-    if (prog && (W.active || startWorkout(prog))) { go("run"); return; }
+    if (prog && startProg(prog)) { go("run"); return; }
   }
-  else if (d.tpl) {
-    const x = TEMPLATES.find(y => y.key === d.tpl);
-    const np = programFromTemplate(x, tt("pg", x.key)); D.programs.push(np); save(); toast(t("template_added")); go("edit/" + np.id); return;
+  else if (d.plan) {
+    const created = addPlan(planByKey(d.plan)); save(); toast(t("template_added"));
+    go(created.length === 1 ? "edit/" + created[0].id : "programs"); return;
   }
   else if (d.day && p) { const k = +d.day; p.days = (p.days || []).includes(k) ? p.days.filter(x => x !== k) : [...(p.days || []), k].sort(); }
+  else if (d.dayprog) { const [pid, i] = d.dayprog.split("|"); const pp = D.programs.find(x => x.id === pid); const k = +i; if (pp) pp.days = (pp.days || []).includes(k) ? pp.days.filter(x => x !== k) : [...(pp.days || []), k].sort(); }
   else if (d.mode && p) { const [i, m] = d.mode.split("|"); p.items[i].mode = m; }
-  else if (d.w !== undefined && p) { const x = p.items[+d.w]; x.w = !x.w; if (x.w && !x.kg) x.kg = 10; }
-  else if (d.mv && p) { const [i, s] = d.mv.split("|").map(Number); const j = i + s; if (j >= 0 && j < p.items.length) {
+  else if (d.w !== undefined && p) { const x = p.items[+d.w]; x.w = !x.w; if (x.w && !x.kg) x.kg = 10; if (!x.w) delete x.pct; }
+  else if (d.pctw !== undefined && p) { const x = p.items[+d.pctw]; if (x.pct) delete x.pct; else x.pct = 75; }
+  else if (d.mv && p) {
+    const [i, s] = d.mv.split("|").map(Number); const j = i + s;
+    if (j >= 0 && j < p.items.length) {
       // Innerhalb eines Blocks tauschen; an der Blockgrenze wechselt die Übung in den Nachbarblock
       if (p.items[j].b !== p.items[i].b) p.items[i].b = p.items[j].b;
       else [p.items[i], p.items[j]] = [p.items[j], p.items[i]];
-    } }
+    }
+  }
   else if (d.rm && p) p.items.splice(+d.rm, 1);
   else if (d.pickadd) { const [pid, b, ex] = d.pickadd.split("|"); const pp = D.programs.find(x => x.id === pid); if (pp) { addItem(pp, ex, b); save(); toast(t("added")); go("edit/" + pid); } return; }
+  else if (d.pickall) U.pickAll = d.pickall === "true";
   else if (d.addto) { const [pid, ex] = d.addto.split("|"); const pp = D.programs.find(x => x.id === pid); if (pp) { addItem(pp, ex, EX[ex].cat === "warmup" ? "warm" : EX[ex].cat === "stretch" ? "cool" : "main"); save(); toast(t("added")); go("ex/" + ex); } return; }
   else if (d.ex && !d.act) { go("ex/" + d.ex); return; }
   else if (d.cat) U.cat = d.cat;
@@ -131,6 +147,11 @@ document.addEventListener("click", e => {
   else if (d.tog) D.settings[d.tog] = !D.settings[d.tog];
   else if (d.set) { const [k, v] = d.set.split("|"); D.settings[k] = v; }
   else if (d.radj) adjustRest(+d.radj);
+  else if (d.jump) jumpTo(+d.jump);
+  else if (d.delh) {
+    if (U.confirm !== "h" + d.delh) U.confirm = "h" + d.delh;
+    else { D.history = D.history.filter(h => h.id !== d.delh); U.confirm = null; toast(t("deleted")); }
+  }
   else if (d.act) rerender = action(d.act, el, p) !== false;
   save();
   if (rerender) render();
@@ -139,27 +160,21 @@ document.addEventListener("click", e => {
 function action(a, el, p) {
   switch (a) {
     case "finishOnboarding":
-      D.profile.onboarded = true; firstPrograms(); D.bwLog.push({ d: Date.now(), kg: D.profile.bw }); save(); snd.done(); go("obdone"); return false;
+      D.profile.onboarded = true; if (!D.programs.length) addPlan(firstPlan()); D.bwLog.push({ d: Date.now(), kg: D.profile.bw }); save(); snd.done(); go("obdone"); return false;
     case "quickstart": {
       if (W.active) { go("run"); return false; }
       const tp = todaysProgram();
-      if (tp && startWorkout(tp)) go("run"); else go("programs");
+      if (tp && startProg(tp)) go("run"); else go("programs");
       return false;
     }
     case "newProgram": case "newProgramWith": {
-      const np = { id: uid(), name: tt("pg", "mine") + " " + (D.programs.length + 1), renamed: true, days: [], items: [] };
+      const np = { id: uid(), name: t("mine") + " " + (D.programs.filter(x => !x.plan).length + 1), renamed: true, days: [], items: [] };
       if (el.dataset.ex) addItem(np, el.dataset.ex, "main");
       D.programs.push(np); save(); go("edit/" + np.id); return false;
     }
-    case "suggestWarm": {
-      if (!p) return;
-      const mus = new Set(p.items.filter(x => x.b === "main").map(x => EX[x.ex].mu));
-      const have = new Set(p.items.map(x => x.ex));
-      const warm = EXERCISES.filter(e => e.cat === "warmup" && canDo(e) && !have.has(e.id));
-      const score = e => (mus.has("legs") && /squat|knee|lunge|skater/i.test(e.name.en) ? 2 : 0) + (["chest", "shoulders", "arms", "back"].some(m => mus.has(m)) && /chest|inch|climb|jack|star/i.test(e.name.en) ? 2 : 0) + (/jack|star|climb/i.test(e.name.en) ? 1 : 0);
-      warm.sort((a, b) => score(b) - score(a)).slice(0, 3).forEach(e => addItem(p, e.id, "warm"));
-      toast(t("added")); return;
-    }
+    case "suggestWarm": if (p) { suggest(p, "warm", "warmup", 3); toast(t("added")); } return;
+    case "suggestCool": if (p) { suggest(p, "cool", "stretch", 3); toast(t("added")); } return;
+    case "allPlans": U.allPlans = !U.allPlans; return;
     case "deleteProgram":
       if (U.confirm !== "del") { U.confirm = "del"; return; }
       D.programs = D.programs.filter(x => x !== p); U.confirm = null; save(); toast(t("deleted")); go("programs"); return false;
@@ -168,6 +183,7 @@ function action(a, el, p) {
     case "setDone": setDone(); return;
     case "clock": toggleClock(); return;
     case "skipRest": nextSet(); return;
+    case "skipEx": skipExercise(); return;
     case "applySugg": applySuggestion(); return;
     case "endWorkout":
       if (U.confirm !== "end") { U.confirm = "end"; return; }
@@ -186,7 +202,7 @@ document.addEventListener("input", e => {
   if (k === "name") { D.profile.name = el.value.slice(0, 30); save(); }
   else if (k === "pgname") { const p = curProg(); if (p) { p.name = el.value.slice(0, 40); p.renamed = true; save(); } }
   else if (k === "libq") { U.q = el.value; const box = document.getElementById("libList"); if (box) box.innerHTML = libGrid(); }
-  else if (k === "pickq") { U.pickQ = el.value; const [pid, b] = route().arg.split("/"); const box = document.getElementById("pickList"); if (box) box.innerHTML = pickRows(filterEx({ cat: U.pickCat, q: U.pickQ, eqOnly: true, mu: "all" }), pid, b); }
+  else if (k === "pickq") { U.pickQ = el.value; const [pid, b] = route().arg.split("/"); const box = document.getElementById("pickList"); if (box) box.innerHTML = pickRows(pickList(pid, b), pid, b); }
 });
 document.addEventListener("change", e => {
   if (e.target.id !== "importFile") return;

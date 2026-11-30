@@ -1,6 +1,5 @@
-// Töne (ohne Audiodateien), Vibration und Sprachansagen
+// Töne (ohne Audiodateien) und Vibration
 import { D } from "./store.js";
-import { lang, SPEECH_LANG } from "./i18n.js";
 
 let AC = null;
 export function unlockAudio() {
@@ -34,19 +33,4 @@ export const snd = {
 export function buzz(p) {
   if (!D.settings.vib || !navigator.userActivation?.hasBeenActive) return;
   try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* nicht unterstützt */ }
-}
-
-let voices = [];
-function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch (e) { voices = []; } }
-if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-export function say(text) {
-  if (!D.settings.voice || !("speechSynthesis" in window) || !text) return;
-  try {
-    const code = SPEECH_LANG[lang()];
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = code; u.rate = 1.02;
-    const v = voices.find(v => v.lang === code) || voices.find(v => v.lang?.startsWith(code.slice(0, 2)));
-    if (v) u.voice = v;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) { /* Sprachausgabe nicht verfügbar */ }
 }

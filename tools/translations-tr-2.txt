@@ -1,0 +1,81 @@
+# id|Türkisch|TR Schritt 1~2~3
+UHJlbu3|Kettlebell Swing|Geniş dur, kettlebell'i iki elle tut.~Kalçayı geriye iterek kettlebell'i bacakların arasına salla.~Kalçayı patlayıcı şekilde aç ve göğüs hizasına kadar salla.
+ZA8b5hc|Kettlebell Goblet Squat|Kettlebell'i saplarından göğsün önünde tut.~Dirsekler dizlerin arasında, derin squata in.~Topuklardan iterek kalk.
+DB0n8AG|Kettlebell Ön Squat|Kettlebell önde omuzda (rack pozisyonu).~Gövde dik şekilde derine in.~Güçlüce yukarı kalk.
+9Tkqa9O|Kettlebell Windmill|Kettlebell'i düz kolla başının üstünde tut.~Kalçayı yana it ve boştaki elle ayağa uzan.~Gözün kettlebell'de, yavaşça doğrul.
+L4ay0PW|Kettlebell 8 Hareketi|Geniş dur, hafif çömel, gövde önde.~Kettlebell'i bacakların arasından 8 çizerek geçir.~Her geçişte el değiştir.
+yWxMvB5|Kettlebell Thruster|Kettlebell önde omuzda.~Squat pozisyonuna in.~Kalkarken kettlebell'i başının üstüne it.
+LHWF7us|Kettlebell Hang Clean|Kettlebell uyluklarının önünde, dizler hafif bükük.~Patlayıcı şekilde çekerek omza al.~Kontrollü şekilde geri indir.
+u3UuCZu|İki Kettlebell ile Kürek|Sırt düz şekilde gövdeyi öne eğ.~İki kettlebell'i kalçaya doğru çek.~Yavaşça indir.
+g9AsZ8P|Tek Kol Kettlebell Kürek|Bir elinle destek al, sırt düz.~Kettlebell'i kalçaya çek, dirsek gövdeye yakın.~Yavaşça indir, sonra taraf değiştir.
+Mr8d4KA|Kettlebell Arnold Press|Kettlebell omuz önünde, avuç içi sana dönük.~Yukarı iterken eli dışa çevir.~İndirirken geri çevir.
+89HVjEp|Oturarak Kettlebell Omuz Press|Dik otur, kettlebell omuzda.~Kettlebell'i dik şekilde başının üstüne it.~Kontrollü şekilde omza indir.
+blBXysN|İki Kettlebell Askeri Press|Dik dur, kettlebell'ler omuzlarda.~İkisini de dik şekilde başının üstüne it.~Yavaşça omuzlara indir.
+aXcUyKb|Tek Kol Kettlebell Snatch|Kettlebell'i bacakların arasına salla.~Kalçayı patlayıcı açarak tek hareketle başının üstüne kaldır.~Kontrollü şekilde geri salla.
+osdXT3K|Kettlebell Push Press|Kettlebell omuzda, dizleri hafif bük.~Bacaklardan güç alarak başının üstüne it.~Omza geri indir.
+8ARQ9Hw|Kettlebell Sumo High Pull|Geniş dur, kettlebell'i iki elle tut.~Doğrulurken kettlebell'i göğse kadar çek.~Kontrollü şekilde indir.
+b9kqlBy|Renegade Row|İki kettlebell üzerinde şınav pozisyonu al.~Sırayla bir kettlebell'i kalçaya çek.~Kalça sabit, gövde sıkı kalsın.
+WKMQzCD|Kettlebell Geçişli Lunge|Öne hamle adımı at.~Kettlebell'i ön bacağın altından diğer ele geçir.~Doğrul ve taraf değiştir.
+5bpPTHv|Kettlebell Pistol Squat|Kettlebell göğsün önünde, tek bacak üstünde dur.~Diğer bacağı öne uzat ve derine in.~Kontrollü şekilde kalk.
+rg59QCH|Kettlebell Yer Press|Sırtüstü uzan, kettlebell göğsünde.~Kettlebell'i dik şekilde yukarı it.~Üst kol yere değene kadar yavaşça indir.
+ktf3nvW|Kettlebell'de Patlayıcı Şınav|Bir el kettlebell'de şınav pozisyonu.~Patlayıcı şekilde it ve el değiştir.~Yumuşak in ve hemen devam et.
+TUZLh71|Bantla Squat|Bandın üstüne bas, uçları omuzlarda tut.~Squat pozisyonuna in.~Dirence karşı yukarı kalk.
+khlHMqs|Bantla Bench Press|Bant sırtının arkasında, uçlar ellerinde.~Kolları öne uzat.~Yavaşça göğse geri getir.
+peAeMR3|Bantla Omuz Press|Bandın üstüne bas, eller omuzlarda.~Kolları başının üstüne uzat.~Kontrollü şekilde geri indir.
+TFA88iB|Bantla Öne Kaldırma|Bandın üstüne bas, uçlar uyluklarının önünde.~Kolları düz şekilde omuz hizasına kaldır.~Yavaşça indir.
+sTfvVsG|Bantla Ters Fly|Bandı göğsün önünde kollar düz tut.~Kolları yana aç, kürek kemiklerini sık.~Yavaşça geri getir.
+aHDy5O5|Bantla Y Kaldırma|Bandın üstüne bas, uçlar ellerinde.~Kolları çapraz şekilde Y harfi gibi kaldır.~Kontrollü şekilde indir.
+trmte8s|Bantla Shrug|Bandın üstüne bas, kollar düz.~Omuzları yukarı kaldır.~Kısa bekle ve indir.
+d5bTEPV|Bantla Step-up|Bant kutudaki ayağın altında, uçlar omuzlarda.~Kutuya çık ve tamamen doğrul.~Kontrollü şekilde in.
+8IbNZwc|Bantla Kalça Kaldırma|Sırtüstü uzan, bant kalçanın üstünde yere sabit.~Kalçayı banda karşı yukarı it.~Yukarıda bekle, yavaşça in.
+VtTbiP3|Bantla Pull Through|Bandı arkana sabitle, bacakların arasından tut.~Sırt düz, kalçayı geriye it.~Kalçayı öne aç ve kalçayı sık.
+kuMiR2T|Bantla Düz Bacak Deadlift|Bandın üstüne bas, bacaklar neredeyse düz.~Sırt düz şekilde gövdeyi öne eğ.~Kalçadan doğrul.
+kmVVAfu|Bantla Konsantrasyon Curl|Otur, bant ayağın altında, dirsek uyluğunda.~Elini omza doğru bük.~Yavaşça indir.
+3omWx6P|Bantla Sıralı Biceps Curl|Bandın üstüne bas, avuç içleri önde.~Sırayla bir kolu omza doğru bük.~Kontrollü şekilde indir.
+obe5LMq|Bantla Yan Triceps Uzatma|Bant yana sabit, dirsek gövdeye yakın.~Ön kolu dirence karşı uzat.~Yavaşça geri getir.
+0I5fUyn|Bantla Ters Tutuş Çekiş|Bandı yukarıya sabitle, alttan tutuşla tut.~Dirsekleri kaburgalara doğru aşağı çek.~Kontrollü şekilde yukarı bırak.
+r1XNRYB|Bant Destekli Barfiks|Bandı bara bağla, dizini veya ayağını içine koy.~Çene barın üstüne çıkana kadar çek.~Yavaşça in.
+Nu7jqFE|Bantla Oturarak Kürek|Otur, bacaklar düz, bant ayaklarının etrafında.~Uçları karnına çek, kürek kemiklerini sık.~Yavaşça geri bırak.
+9pa4H5m|Bantla Pallof Press|Sabitleme noktasına yan dur, bant göğsün önünde.~Kolları dönmeden düz şekilde öne it.~Kısa bekle ve geri getir.
+tZkGYZ9|Bantla Bisiklet Mekik|Sırtüstü uzan, bant ayaklarının etrafında.~Dizleri sırayla göğse çek ve uzat.~Gövdeyi bükülen dize doğru çevir.
+0xDpB4L|Oturarak Bantla Kalça Açma|Otur, bant dizlerinin üstünde.~Dizleri banda karşı dışa it.~Yavaşça geri getir.
+G08RZcQ|Kablo Biceps Curl|Kablonun önünde dur, alt tutamağı alttan tut.~Tutamağı omuzlara doğru bük, dirsekler sabit.~Yavaşça indir.
+3ZflifB|Kablo Triceps Pushdown|Üst tutamağı tut, dirsekler gövdeye yakın.~Kollar düzleşene kadar tutamağı aşağı it.~Kontrollü şekilde geri getir.
+0CXGHya|Kablo Crossover|İki üst kablonun arasında dur, tutamaklar ellerinde.~Kolları yay çizerek vücudun önünde birleştir.~Yavaşça aç.
+RVwzP10|Kablo Lat Pulldown|Otur, barı geniş tut.~Barı üst göğsüne doğru çek.~Kontrollü şekilde yukarı bırak.
+A3P4O0R|Kablo Oturarak Kürek|Otur, ayaklarını sabitle, tutamak önde.~Tutamağı karnına çek, kürek kemiklerini sık.~Kolları yavaşça uzat.
+goJ6ezq|Kablo Yana Açış|Alt kabloya yan dur, tutamak uzaktaki elde.~Kolu yana omuz hizasına kaldır.~Yavaşça indir.
+u2X71Np|Kablo Öne Kaldırma|Sırtın alt kabloya dönük dur.~Kolu düz şekilde omuz hizasına öne kaldır.~Kontrollü şekilde indir.
+cALKspW|Kablo Dik Kürek|Alt kablodaki barı dar tutuşla tut.~Gövdeye yakın göğse kadar çek, dirsekler yukarıda.~Yavaşça indir.
+Eg98Ft9|Kablo Shrug|Alt kablodaki barı kollar düz tut.~Omuzları yukarı kaldır.~Kısa bekle ve indir.
+eGDudUV|Kablo Deadlift|Alt kablonun önünde, tutamak iki elde.~Kalçayı geriye it, sırt düz şekilde in.~Kalçadan doğrul.
+HEJ6DIX|Kablo Triceps Kickback|Gövde önde, üst kol gövdeye yakın.~Ön kolu geriye uzat.~Yavaşça geri getir.
+aVs3BR3|Kablo Gövde Döndürme|Kabloya yan dur, tutamağı göğüs hizasında iki elle tut.~Kollar düz, gövdeni kablodan uzağa döndür.~Kontrollü şekilde geri dön.
+CUmLRTA|Diz Çökerek Kablo Mekik|Üst kablonun önünde diz çök, ip başının yanında.~Gövdeni karın kaslarıyla aşağı kıvır.~Yavaşça doğrul.
+wDUqY2u|Baş Üstü Kablo Curl|İki üst kablo arasında, kollar omuz hizasında yanda.~Elleri başına doğru bük.~Yavaşça uzat.
+PzQanLE|Kablo Omuz Press|Alt kabloların tutamakları omuzlarında.~Kolları başının üstüne it.~Kontrollü şekilde geri indir.
+nIR4Rwl|Oturarak Kablo Göğüs Press|Otur, tutamaklar göğüs hizasında.~Kolları öne uzat.~Yavaşça göğse geri getir.
+hBGWILP|Kablo Kalça Kapatma|Alt kabloya yan dur, halka yakın ayakta.~Bacağı vücudun önünden içe çek.~Yavaşça geri bırak.
+UOphC6N|Kablo Yana Eğilme|Alt kabloya yan dur, tutamak bir elde.~Gövdeni kabloya doğru eğ.~Yan karın kaslarıyla doğrul.
+Pr9Rhf4|Ayakta Kablo Fly|Göğüs hizasındaki iki kablonun arasında dur.~Dirsekler hafif bükük, kolları göğsün önünde birleştir.~Yavaşça aç.
+8yBgwBS|Kablo Konsantrasyon Curl|Otur, dirsek uyluğunda, alt kablonun tutamağını tut.~Tutamağı omza doğru bük.~Yavaşça indir.
+jFtipLl|Smith Makinede Squat|Bar üst sırtta, ayaklar barın biraz önünde.~Derin squata in.~Güçlüce yukarı kalk.
+trqKQv2|Smith Makinede Bench Press|Benche uzan, barı göğsün üstünde tut.~Barı göğse indir.~Güçlüce yukarı it.
+UfePqpx|Smith Makinede Deadlift|Bar kaval kemiklerinin önünde, kalça genişliğinde dur.~Sırt düz şekilde tut ve doğrul.~Kontrollü şekilde indir.
+7zdxRTl|Smith Makinede Leg Press|Sırtüstü uzan, ayaklar barda.~Barı bacaklarınla yukarı it.~Dizleri yavaşça bük.
+903mzG8|Smith Makinede Omuz Press|Dik otur, bar omuzların önünde.~Barı başının üstüne it.~Çene hizasına kadar yavaşça indir.
+5lE7XRz|Smith Makinede Eğilerek Kürek|Sırt düz şekilde gövdeyi öne eğ.~Barı karnına çek.~Yavaşça indir.
+DOoWcnA|Makinede Göğüs Press|Otur, tutamaklar göğüs hizasında.~Tutamakları öne it.~Yavaşça geri getir.
+v3xmPAR|Makinede Kelebek (Butterfly)|Otur, kollar minderlerde veya tutamaklarda yanda.~Kolları göğsün önünde birleştir.~Yavaşça aç.
+7I6LNUG|Makinede Kürek|Otur, göğüs minderde, tutamaklar önde.~Tutamakları gövdene çek, kürek kemiklerini sık.~Kolları yavaşça uzat.
+7F1DVzn|Makinede Lat Pulldown|Otur, üst tutamakları tut.~Tutamakları üst göğsüne çek.~Kontrollü şekilde yukarı bırak.
+67n3r98|Makinede Omuz Press|Otur, tutamaklar omuz hizasında.~Tutamakları başının üstüne it.~Yavaşça geri getir.
+dRTfGZT|Makinede Yana Açış|Otur, kollar minderlerde.~Kolları yana omuz hizasına kaldır.~Yavaşça indir.
+q6y3OhV|Makinede Biceps Curl|Otur, üst kollar minderde.~Tutamakları omuzlarına doğru bük.~Yavaşça indir.
+BRImeP8|Makinede Dips|Otur, tutamaklar vücudunun yanında.~Kollar düzleşene kadar tutamakları aşağı it.~Kontrollü şekilde geri getir.
+my33uHU|Bacak Uzatma (Leg Extension)|Otur, minder kaval kemiklerinin önünde.~Bacaklarını öne uzat.~Yavaşça bük.
+Zg3XY7P|Oturarak Bacak Bükme (Leg Curl)|Otur, minder baldırlarının arkasında.~Bacaklarını aşağı bük.~Yavaşça uzat.
+7B4F5nZ|Makinede Baldır Press|Ayak ön kısımları platformda, bacaklar düz.~Platformu parmak uçlarınla it.~Yavaşça geri getir.
+rUXfn3R|Makinede Sırt Uzatma|Otur, üst sırt minderde.~Gövdeni geriye doğru uzat.~Kontrollü şekilde öne dön.
+eXFXCY0|Karın Makinesi|Otur, tutamaklar veya minder göğsünün önünde.~Gövdeni karın kaslarıyla öne kıvır.~Yavaşça geri dön.
+MaMuGH6|Destekli Makine Barfiks|Dizlerini minderye koy, üst tutamakları tut.~Çene tutamakların üstüne çıkana kadar çek.~Yavaşça in.

@@ -1,8 +1,6 @@
 // Ablauf eines Trainings: Sätze, Pausen-Uhr, Zeit-Übungen, Vorschläge, Bestwerte
-import { D, EX, save, uid, setScore, setVolume, personalBest } from "./store.js";
-import { t } from "./i18n.js";
-import { snd, buzz, say } from "./sound.js";
-import { exName } from "./ui.js";
+import { D, EX, save, uid, setScore, setVolume, personalBest, kgFor, maxFor } from "./store.js";
+import { snd, buzz } from "./sound.js";
 
 const LIVE = "fitnesspro.live";
 export const W = { active: false };
@@ -21,7 +19,6 @@ export function startWorkout(prog) {
   });
   loadSet(0, 1);
   requestWake();
-  say(exName(cur().ex));
   persist();
   return true;
 }
@@ -32,8 +29,10 @@ function loadSet(i, set) {
   W.total = x.mode === "time" ? x.t : 0; W.left = W.total;
   if (!W.vals[x.ex]) {
     const last = lastSession(x.ex);
-    W.vals[x.ex] = { kg: last?.kg ?? x.kg, reps: x.reps };
-    W.sugg = suggestion(x, last);
+    // Gewicht: aus % vom Maximum, sonst wie beim letzten Mal, sonst wie im Programm
+    const usePct = x.pct && maxFor(x.ex);
+    W.vals[x.ex] = { kg: usePct ? kgFor(x) : (last?.kg || x.kg), reps: x.reps };
+    W.sugg = usePct ? null : suggestion(x, last);
   } else W.sugg = null;
   W.kg = W.vals[x.ex].kg; W.reps = W.vals[x.ex].reps;
 }
@@ -82,7 +81,7 @@ export function setDone() {
   const x = cur();
   const held = x.mode === "time" ? Math.round(W.total - (W.running ? Math.max(0, (W.endAt - performance.now()) / 1000) : W.left)) : 0;
   W.logs.push({
-    ex: x.ex, set: W.set, mode: x.mode, w: x.w,
+    ex: x.ex, i: W.i, set: W.set, mode: x.mode, w: x.w,
     reps: x.mode === "reps" ? W.reps : 0, t: x.mode === "time" ? Math.max(0, held) : 0,
     kg: x.w ? W.kg : 0, target: x.mode === "time" ? x.t : x.reps
   });
@@ -91,7 +90,7 @@ export function setDone() {
   buzz(60);
   if (x.rest > 0) {
     W.phase = "rest"; W.total = x.rest; startClock(x.rest);
-    snd.rest(); say(t("say_rest", { n: x.rest }));
+    snd.rest();
   } else nextSet();
   persist();
 }
@@ -100,20 +99,23 @@ export function nextSet() {
   const sameEx = W.set < x.sets;
   if (sameEx) loadSet(W.i, W.set + 1); else loadSet(W.i + 1, 1);
   snd.go(); buzz(200);
-  const y = cur();
-  if (!sameEx) say(exName(y.ex));
-  else if (W.set === y.sets && y.sets > 1) say(t("say_last"));
-  else say(t("say_go"));
   persist();
 }
 export function skipExercise() {
   W.running = false;
   if (W.i >= W.items.length - 1) { finish(); return; }
-  loadSet(W.i + 1, 1); say(exName(cur().ex)); persist();
+  loadSet(W.i + 1, 1); persist();
 }
+// Zu einer bestimmten Übung springen (aus der Ablauf-Liste)
+export function jumpTo(i) {
+  if (i < 0 || i >= W.items.length) return;
+  W.running = false; loadSet(i, 1); persist();
+}
+// Sätze einer Übung, die in diesem Training schon erledigt sind
+export const doneSets = i => W.logs.filter(l => l.i === i).length;
 
 /* ===== Uhr ===== */
-function startClock(sec) { W.left = sec; W.endAt = performance.now() + sec * 1000; W.running = true; W.lastBeep = Math.ceil(sec); W.half = sec >= 20 ? sec / 2 : 0; }
+function startClock(sec) { W.left = sec; W.endAt = performance.now() + sec * 1000; W.running = true; W.lastBeep = Math.ceil(sec); }
 export function toggleClock() {
   if (W.running) { W.left = Math.max(0, (W.endAt - performance.now()) / 1000); W.running = false; }
   else {
@@ -137,7 +139,6 @@ export function tick() {
   if (c < W.lastBeep) {
     W.lastBeep = c;
     if (c > 0 && c <= 3) { snd.tick(); buzz(30); }
-    if (W.half && W.phase === "work" && c === Math.ceil(W.half)) say(t("say_half"));
   }
   if (W.left <= 0) {
     W.running = false;
@@ -170,7 +171,7 @@ export function finish() {
   D.history.push(rec); save();
   W.result = { ...rec, prs: prs.slice(0, 4) };
   W.active = false;
-  releaseWake(); snd.done(); buzz([60, 40, 60]); say(t("say_done"));
+  releaseWake(); snd.done(); buzz([60, 40, 60]);
   try { localStorage.removeItem(LIVE); } catch (e) { /* egal */ }
   onChange("finish");
 }

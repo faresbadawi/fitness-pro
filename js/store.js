@@ -1,35 +1,45 @@
 // Speicherung im Browser (localStorage). Alles bleibt auf dem Gerät.
 import { EXERCISES } from "./data/exercises.js";
+import { PLANS } from "./plans.js";
 
 const KEY = "fitnesspro.v1";
 export const EX = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
-export const ALL_EQ = ["body", "db", "bb", "kb", "band", "bar", "bench", "cable", "mach"];
-export const PRESETS = { none: ["body"], home: ["body", "db", "band", "bar", "kb"], gym: ALL_EQ.slice() };
+export const ALL_EQ = ["body", "db", "bb", "kb", "band", "bar", "bench", "cable", "mach", "rope", "mb", "ball"];
+export const PRESETS = { none: ["body"], home: ["body", "db", "band", "bar", "kb", "rope"], gym: ALL_EQ.slice() };
 
 const fresh = () => ({
   v: 1,
   profile: { name: "", bw: 75, height: 175, goal: "muscle", lvl: "int", eq: PRESETS.home.slice(), preset: "home", onboarded: false },
-  settings: { lang: guessLang(), theme: "dark", accent: "red", sound: true, vib: true, voice: true, wake: true },
+  settings: { lang: guessLang(), theme: "dark", accent: "red", sound: true, vib: true, wake: true },
   programs: [],
   history: [],
-  bwLog: []
+  bwLog: [],
+  maxes: {}
 });
 
 function guessLang() {
   const l = (navigator.language || "de").slice(0, 2);
-  return ["de", "en", "ar"].includes(l) ? l : "de";
+  return ["de", "en", "ar", "tr"].includes(l) ? l : "de";
 }
 
 export const D = load();
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return merge(fresh(), JSON.parse(raw));
+    if (raw) return migrate(merge(fresh(), JSON.parse(raw)));
   } catch (e) { /* leer oder gesperrt: frisch starten */ }
   return fresh();
 }
 function merge(base, data) {
-  return { ...base, ...data, profile: { ...base.profile, ...data.profile }, settings: { ...base.settings, ...data.settings } };
+  return { ...base, ...data, profile: { ...base.profile, ...data.profile }, settings: { ...base.settings, ...data.settings }, maxes: { ...(data.maxes || {}) } };
+}
+// Ältere Programme (Version vom 30.11.) bekommen einen festen Namen
+const OLD_NAMES = { full_body: "Ganzkörper ohne Geräte", full_db: "Ganzkörper mit Kurzhanteln", upper_gym: "Oberkörper Fitnessstudio",
+  legs: "Beine & Po", core: "Bauch & Rumpf", warm5: "5-Minuten-Aufwärmen", stretch: "Dehnen nach dem Training", kb: "Kettlebell-Zirkel", band: "Training mit Bändern" };
+function migrate(d) {
+  for (const p of d.programs) if (p.tpl && !p.plan) { p.name = p.renamed ? p.name : (OLD_NAMES[p.tpl] || p.name); p.renamed = true; delete p.tpl; }
+  delete d.settings.voice;
+  return d;
 }
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* Speicher voll oder gesperrt */ }
@@ -38,7 +48,7 @@ export function save() {
 function fill(next) { for (const k of Object.keys(D)) delete D[k]; Object.assign(D, next); }
 export function replaceAll(data) {
   if (!data || data.v !== 1 || !Array.isArray(data.programs) || !Array.isArray(data.history)) throw new Error("invalid");
-  fill(merge(fresh(), data)); save();
+  fill(migrate(merge(fresh(), data))); save();
 }
 export function resetAll() { const lang = D.settings.lang; fill(fresh()); D.settings.lang = lang; save(); }
 
@@ -51,26 +61,50 @@ export function itemFromEx(id, b = "main") {
   return { ex: id, b, mode: d.mode, w: d.w, sets: d.sets, reps: d.reps, t: d.t, kg: d.kg, rest: d.rest };
 }
 
-/* ===== Vorlagen ===== */
-// Jede Vorlage: Name-Schlüssel, nötige Geräte, Übungen je Block
-const T = (key, eq, warm, main, cool) => ({ key, eq, warm, main, cool });
-export const TEMPLATES = [
-  T("warm5", ["body"], ["1g5bPpA", "RJgzwny", "TV87DNB", "QChZi3x", "DFGXwZr"], [], []),
-  T("full_body", ["body"], ["1g5bPpA", "QChZi3x"], ["6YUfHPL", "I4hDWkc", "iqH55N8", "X6C6i5Y", "u0cNiij", "iny3m5y", "RKjH6Lt"], ["99rWm7w", "xifhB5W"]),
-  T("full_db", ["body", "db"], ["1g5bPpA", "DFGXwZr"], ["yn8yg1r", "SpYC0Kp", "BJ0Hz5L", "eOrFCnx", "RRWFUcw", "NbVPDMW", "W6PxUkg"], ["0mB6wHO", "GSDioYu"]),
-  T("upper_gym", ["body", "cable", "mach", "db"], ["3uj0Ozg", "2zNKRUB"], ["DOoWcnA", "7F1DVzn", "7I6LNUG", "67n3r98", "DsgkuIt", "G08RZcQ", "3ZflifB"], ["xifhB5W", "uOV3Itw"]),
-  T("legs", ["body"], ["ealLwvX", "QChZi3x"], ["6YUfHPL", "IZVHb27", "LIlE5Tn", "u0cNiij", "bJYHBIN"], ["99rWm7w", "DeDThfG", "m0tCHqc"]),
-  T("core", ["body"], ["RJgzwny"], ["Bn6TXyO", "1ZFqTDN", "nCU1Ekp", "XVDdcoj", "iny3m5y", "RKjH6Lt"], ["1jXLYEw"]),
-  T("kb", ["body", "kb"], ["1g5bPpA", "DFGXwZr"], ["UHJlbu3", "ZA8b5hc", "g9AsZ8P", "blBXysN", "9Tkqa9O", "WKMQzCD"], ["0mB6wHO"]),
-  T("band", ["body", "band"], ["1g5bPpA", "3uj0Ozg"], ["TUZLh71", "khlHMqs", "Nu7jqFE", "peAeMR3", "3omWx6P", "9pa4H5m"], ["GSDioYu"]),
-  T("stretch", ["body"], [], [], ["99rWm7w", "0mB6wHO", "DeDThfG", "xifhB5W", "uOV3Itw", "GSDioYu", "1jXLYEw", "m0tCHqc"])
-];
-export function programFromTemplate(tpl, name) {
-  const items = [];
-  for (const b of ["warm", "main", "cool"]) for (const id of tpl[b]) items.push(itemFromEx(id, b));
-  return { id: uid(), name, tpl: tpl.key, days: [], items };
+/* ===== Pläne ===== */
+export const planByKey = k => PLANS.find(p => p.key === k);
+export function planEquipment(plan) {
+  const s = new Set();
+  for (const w of plan.workouts) for (const id of [...w.warm, ...w.main.map(m => m.id), ...w.cool]) EX[id].eq.forEach(q => s.add(q));
+  return [...s];
 }
-export const tplFits = (tpl, eq = D.profile.eq) => tpl.eq.every(x => eq.includes(x));
+export const planFits = (plan, eq = D.profile.eq) => planEquipment(plan).every(q => eq.includes(q));
+export function itemFromPlan(m, b) {
+  const it = itemFromEx(m.id, b);
+  if (typeof m.reps === "string") { it.mode = "time"; it.t = parseInt(m.reps, 10); }
+  else { it.mode = "reps"; it.reps = m.reps; }
+  it.sets = m.sets;
+  if (m.rest != null) it.rest = m.rest;
+  if (m.kg != null) { it.kg = m.kg; it.w = true; }
+  if (m.pct != null) { it.pct = m.pct; it.w = true; }
+  return it;
+}
+// Legt für jeden Trainingstag eines Plans ein Programm an (mit Wochentagen)
+export function addPlan(plan) {
+  const inst = uid();
+  const created = plan.workouts.map(w => ({
+    id: uid() + w.key, plan: inst, planKey: plan.key, wkey: w.key, days: w.days.slice(),
+    items: [...w.warm.map(id => itemFromEx(id, "warm")), ...w.main.map(m => itemFromPlan(m, "main")), ...w.cool.map(id => itemFromEx(id, "cool"))]
+  }));
+  D.programs.push(...created);
+  return created;
+}
+
+/* ===== Maximum (1RM) ===== */
+export const epley = (kg, reps) => reps <= 1 ? kg : kg * (1 + reps / 30);
+export const round25 = kg => Math.round(kg / 2.5) * 2.5;
+export function estimatedMax(id) {
+  let best = 0;
+  for (const h of D.history) for (const s of h.sets) if (s.ex === id && s.w && s.mode === "reps" && s.reps > 0 && s.reps <= 12) best = Math.max(best, epley(s.kg, s.reps));
+  return best ? round25(best) : 0;
+}
+export const maxFor = id => D.maxes[id] || estimatedMax(id) || 0;
+// Trainingsgewicht eines Programmpunkts: aus % vom Maximum oder fest eingestellt
+export function kgFor(item) {
+  if (item.pct && maxFor(item.ex)) return round25(maxFor(item.ex) * item.pct / 100);
+  return item.kg;
+}
+export const KEY_LIFTS = ["EIeI8Vf", "iYzB0Cz", "ila4NZS", "Kyd9Rz5", "eZyBC3j", "zG0zs85", "r0z6xzQ"];
 
 /* ===== Auswertung ===== */
 export const DAY = 864e5;
@@ -81,7 +115,8 @@ export const setScore = s => s.w ? s.kg : (s.mode === "time" ? s.t : s.reps);
 export function setVolume(s) {
   const reps = s.mode === "time" ? 0 : s.reps;
   if (s.w) return s.kg * reps;
-  return EX[s.ex]?.eq[0] === "body" && EX[s.ex]?.cat !== "warmup" && EX[s.ex]?.cat !== "stretch" ? Math.round(D.profile.bw * 0.65 * reps) : 0;
+  const e = EX[s.ex];
+  return e && e.eq[0] === "body" && e.cat !== "warmup" && e.cat !== "stretch" ? Math.round(D.profile.bw * 0.65 * reps) : 0;
 }
 export function exerciseSessions(id) {
   const out = [];

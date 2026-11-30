@@ -2,7 +2,7 @@
 // node tools/bundle-artifact.mjs  →  dist-artifact/index.html (GIFs bleiben unter assets/gif/)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
-const ORDER = ["js/data/exercises.js", "js/i18n.js", "js/store.js", "js/sound.js", "js/ui.js", "js/workout.js", "js/views.js", "js/app.js"];
+const ORDER = ["js/data/exercises.js", "js/i18n.js", "js/plans.js", "js/store.js", "js/sound.js", "js/ui.js", "js/workout.js", "js/views.js", "js/app.js"];
 let out = "const __M = {};\n";
 for (const f of ORDER) {
   let src = readFileSync(f, "utf8");

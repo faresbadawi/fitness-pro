@@ -93,7 +93,7 @@ export const PLANS = [
     ]
   },
   {
-    key: "power", lvl: "int", goal: "strength",
+    key: "power", lvl: "int", goal: "power",
     name: N("Explosivkraft (Power)", "Explosive Power", "القوة الانفجارية", "Patlayıcı Güç"),
     desc: N("Schnellkraft für Sport und Kampfsport: schwere Sätze mit wenigen Wiederholungen, kombiniert mit Sprüngen, Würfen und Umsetzen.",
       "Speed-strength for sports and martial arts: heavy low-rep sets combined with jumps, throws and cleans.",
@@ -224,6 +224,275 @@ export const PLANS = [
         warm: ["2zNKRUB", "uL9CsKm", "5BZHW9s"],
         main: [],
         cool: ["DFGXwZr", "bWlZvXh", "2Dk4xQV", "f38OEuO", "QY39eBr", "sU5BrfP", "p5v6rdT", "iDGtjyi", "x2chWLO"] }
+    ]
+  },
+  // ===== Weitere bekannte Programme =====
+  {
+    key: "ss", lvl: "beg", goal: "strength",
+    name: N("Starting Strength 3×5", "Starting Strength 3×5", "ستارتنج سترنث ٣×٥", "Starting Strength 3×5"),
+    desc: N("Der Klassiker für Einsteiger an der Langhantel: 3 Sätze à 5 Wiederholungen, A und B im Wechsel, jedes Training etwas schwerer.",
+      "The classic barbell starter: 3 sets of 5, alternating A and B, a little heavier every session.",
+      "الكلاسيكي للمبتدئين بالبار: ٣ مجموعات × ٥، بالتناوب بين أ و ب، مع زيادة بسيطة كل مرة.",
+      "Halterde başlangıcın klasiği: 3×5, A ve B dönüşümlü, her antrenman biraz daha ağır."),
+    workouts: [
+      { key: "A", name: N("Training A", "Workout A", "التمرين أ", "Antrenman A"), days: [0, 4],
+        warm: ["1g5bPpA", "QChZi3x", "gMyx3Qn"],
+        main: [M("iYzB0Cz", 3, 5, { pct: 80, rest: 180 }), M("EIeI8Vf", 3, 5, { pct: 80, rest: 180 }), M("ila4NZS", 1, 5, { pct: 85, rest: 180 })],
+        cool: ["99rWm7w", "iDGtjyi"] },
+      { key: "B", name: N("Training B", "Workout B", "التمرين ب", "Antrenman B"), days: [2],
+        warm: ["1g5bPpA", "TV87DNB", "QChZi3x"],
+        main: [M("iYzB0Cz", 3, 5, { pct: 80, rest: 180 }), M("Kyd9Rz5", 3, 5, { pct: 80, rest: 180 }), M("SiWCcTN", 5, 3, { kg: 30, rest: 120 })],
+        cool: ["0mB6wHO", "xifhB5W"] }
+    ]
+  },
+  {
+    key: "gzclp", lvl: "int", goal: "strength",
+    name: N("GZCLP", "GZCLP", "GZCLP", "GZCLP"),
+    desc: N("Beliebter Plan zwischen Einsteiger und Fortgeschritten: schwere Hauptübung (5×3), mittlere Zweitübung (3×10) und leichte Ergänzung (3×15).",
+      "Popular bridge from beginner to intermediate: heavy main lift (5×3), medium second lift (3×10) and light accessory (3×15).",
+      "خطة شائعة بين المبتدئ والمتوسط: تمرين رئيسي ثقيل (٥×٣)، تمرين ثانٍ متوسط (٣×١٠) وتمرين مساعد خفيف (٣×١٥).",
+      "Başlangıçtan ortaya geçiş için popüler plan: ağır ana hareket (5×3), orta ikinci hareket (3×10), hafif yardımcı (3×15)."),
+    workouts: [
+      { key: "A1", name: N("Tag A1", "Day A1", "اليوم A1", "Gün A1"), days: [0],
+        warm: ["1g5bPpA", "QChZi3x", "gMyx3Qn"],
+        main: [M("iYzB0Cz", 5, 3, { pct: 85, rest: 180 }), M("EIeI8Vf", 3, 10, { pct: 65, rest: 120 }), M("LEprlgG", 3, 15, { rest: 60 })],
+        cool: ["99rWm7w", "f38OEuO"] },
+      { key: "B1", name: N("Tag B1", "Day B1", "اليوم B1", "Gün B1"), days: [1],
+        warm: ["1g5bPpA", "TV87DNB", "3uj0Ozg"],
+        main: [M("Kyd9Rz5", 5, 3, { pct: 85, rest: 180 }), M("ila4NZS", 3, 10, { pct: 65, rest: 120 }), M("BJ0Hz5L", 3, 15, { rest: 60 })],
+        cool: ["0mB6wHO", "xifhB5W"] },
+      { key: "A2", name: N("Tag A2", "Day A2", "اليوم A2", "Gün A2"), days: [3],
+        warm: ["1g5bPpA", "3uj0Ozg", "gMyx3Qn"],
+        main: [M("EIeI8Vf", 5, 3, { pct: 85, rest: 180 }), M("iYzB0Cz", 3, 10, { pct: 65, rest: 120 }), M("LEprlgG", 3, 15, { rest: 60 })],
+        cool: ["iDGtjyi", "LzX8YEz"] },
+      { key: "B2", name: N("Tag B2", "Day B2", "اليوم B2", "Gün B2"), days: [4],
+        warm: ["1g5bPpA", "GibBPPg", "TV87DNB"],
+        main: [M("ila4NZS", 5, 3, { pct: 85, rest: 180 }), M("Kyd9Rz5", 3, 10, { pct: 65, rest: 120 }), M("A3P4O0R", 3, 15, { rest: 60 })],
+        cool: ["99rWm7w", "GSDioYu"] }
+    ]
+  },
+  {
+    key: "bbb", lvl: "int", goal: "strength",
+    name: N("5/3/1 Boring But Big (vereinfacht)", "5/3/1 Boring But Big (simplified)", "٥/٣/١ Boring But Big (مبسط)", "5/3/1 Boring But Big (basitleştirilmiş)"),
+    desc: N("Nach Jim Wendler: pro Tag eine Hauptübung schwer, danach 5×10 leicht mit derselben Übung für Masse. 4 Tage.",
+      "After Jim Wendler: one heavy main lift per day, then 5×10 light with the same lift for size. 4 days.",
+      "على طريقة جيم ويندلر: تمرين رئيسي ثقيل يوميًا ثم ٥×١٠ خفيف بنفس التمرين للحجم. ٤ أيام.",
+      "Jim Wendler'e göre: her gün bir ağır ana hareket, ardından aynı hareketle hafif 5×10. 4 gün."),
+    workouts: [
+      { key: "ohp", name: N("Schulterdrücken", "Overhead press", "ضغط الكتف", "Omuz press"), days: [0],
+        warm: ["1g5bPpA", "3uj0Ozg", "gMyx3Qn"],
+        main: [M("Kyd9Rz5", 3, 5, { pct: 80, rest: 180 }), M("Kyd9Rz5", 5, 10, { pct: 50, rest: 90 }), M("LEprlgG", 5, 10, { rest: 60 })],
+        cool: ["iDGtjyi", "f38OEuO"] },
+      { key: "dl", name: N("Kreuzheben", "Deadlift", "الرفعة الميتة", "Deadlift"), days: [1],
+        warm: ["1g5bPpA", "GibBPPg", "TV87DNB"],
+        main: [M("ila4NZS", 3, 5, { pct: 80, rest: 180 }), M("ila4NZS", 5, 10, { pct: 50, rest: 90 }), M("I3tsCnC", 5, 10, { rest: 60 })],
+        cool: ["99rWm7w", "QFmz6ch"] },
+      { key: "bp", name: N("Bankdrücken", "Bench press", "ضغط البنش", "Bench press"), days: [3],
+        warm: ["1g5bPpA", "3uj0Ozg", "gMyx3Qn"],
+        main: [M("EIeI8Vf", 3, 5, { pct: 80, rest: 180 }), M("EIeI8Vf", 5, 10, { pct: 50, rest: 90 }), M("BJ0Hz5L", 5, 10, { rest: 60 })],
+        cool: ["iDGtjyi", "uOV3Itw"] },
+      { key: "sq", name: N("Kniebeuge", "Squat", "القرفصاء", "Squat"), days: [4],
+        warm: ["ealLwvX", "QChZi3x", "J9zIWig"],
+        main: [M("iYzB0Cz", 3, 5, { pct: 80, rest: 180 }), M("iYzB0Cz", 5, 10, { pct: 50, rest: 90 }), M("17lJ1kr", 5, 10, { rest: 60 })],
+        cool: ["LzX8YEz", "DeDThfG"] }
+    ]
+  },
+  {
+    key: "gvt", lvl: "adv", goal: "muscle",
+    name: N("German Volume Training 10×10", "German Volume Training 10×10", "التدريب الألماني ١٠×١٠", "German Volume Training 10×10"),
+    desc: N("Sehr hohes Volumen für Muskelaufbau: 10 Sätze à 10 Wiederholungen mit 60 % vom Maximum und kurzen Pausen.",
+      "Very high volume for muscle: 10 sets of 10 reps at 60% of max with short rests.",
+      "حجم عالٍ جدًا لبناء العضلات: ١٠ مجموعات × ١٠ تكرارات بنسبة ٦٠٪ من الحد الأقصى وراحة قصيرة.",
+      "Kas için çok yüksek hacim: maksimumun %60'ıyla 10×10, kısa dinlenme."),
+    workouts: [
+      { key: "cb", name: N("Brust & Rücken", "Chest & back", "الصدر والظهر", "Göğüs ve Sırt"), days: [0],
+        warm: ["1g5bPpA", "3uj0Ozg", "gMyx3Qn"],
+        main: [M("EIeI8Vf", 10, 10, { pct: 60, rest: 90 }), M("eZyBC3j", 10, 10, { pct: 60, rest: 90 }), M("yz9nUhF", 3, 12, { rest: 60 })],
+        cool: ["iDGtjyi", "f38OEuO"] },
+      { key: "legs", name: N("Beine & Bauch", "Legs & core", "الأرجل والبطن", "Bacak ve Karın"), days: [2],
+        warm: ["ealLwvX", "QChZi3x", "J9zIWig"],
+        main: [M("iYzB0Cz", 10, 10, { pct: 60, rest: 90 }), M("17lJ1kr", 10, 10, { rest: 90 }), M("TFqbd8t", 3, 15, { rest: 45 })],
+        cool: ["99rWm7w", "LzX8YEz"] },
+      { key: "arms", name: N("Arme & Schultern", "Arms & shoulders", "الذراعان والأكتاف", "Kol ve Omuz"), days: [4],
+        warm: ["1g5bPpA", "2zNKRUB", "3uj0Ozg"],
+        main: [M("J6Dx1Mu", 10, 10, { pct: 60, rest: 90 }), M("6TG6x2w", 10, 10, { rest: 90 }), M("DsgkuIt", 3, 12, { rest: 60 })],
+        cool: ["uOV3Itw", "xifhB5W"] }
+    ]
+  },
+  {
+    key: "arnold", lvl: "adv", goal: "muscle",
+    name: N("Arnold-Split", "Arnold Split", "تقسيم أرنولد", "Arnold Bölünmesi"),
+    desc: N("Der Split von Arnold Schwarzenegger: Brust & Rücken, Schultern & Arme, Beine – jeweils zweimal pro Woche.",
+      "Arnold Schwarzenegger's split: chest & back, shoulders & arms, legs – each twice a week.",
+      "تقسيم أرنولد شوارزنيغر: صدر وظهر، أكتاف وذراعان، أرجل – كل منها مرتين أسبوعيًا.",
+      "Arnold Schwarzenegger'in bölünmesi: göğüs ve sırt, omuz ve kol, bacak – her biri haftada iki kez."),
+    workouts: [
+      { key: "cb", name: N("Brust & Rücken", "Chest & back", "الصدر والظهر", "Göğüs ve Sırt"), days: [0, 3],
+        warm: ["1g5bPpA", "3uj0Ozg", "gMyx3Qn"],
+        main: [M("EIeI8Vf", 4, 10, { pct: 70 }), M("3TZduzM", 4, 10), M("yz9nUhF", 3, 12, { rest: 60 }), M("lBDjFxJ", 4, 8), M("eZyBC3j", 4, 10), M("9XjtHvS", 3, 12, { rest: 60 })],
+        cool: ["iDGtjyi", "f38OEuO"] },
+      { key: "sa", name: N("Schultern & Arme", "Shoulders & arms", "الأكتاف والذراعان", "Omuz ve Kol"), days: [1, 4],
+        warm: ["1g5bPpA", "2zNKRUB", "3uj0Ozg"],
+        main: [M("Kyd9Rz5", 4, 10, { pct: 65 }), M("DsgkuIt", 4, 12, { rest: 60 }), M("8DiFDVA", 3, 12, { rest: 60 }), M("25GPyDY", 4, 10), M("gvsWLQw", 3, 12, { rest: 60 }), M("EMpUwRI", 4, 10), M("3ZflifB", 3, 12, { rest: 60 })],
+        cool: ["uOV3Itw", "xifhB5W"] },
+      { key: "legs", name: N("Beine", "Legs", "أرجل", "Bacak"), days: [2, 5],
+        warm: ["ealLwvX", "QChZi3x", "J9zIWig"],
+        main: [M("iYzB0Cz", 4, 10, { pct: 70, rest: 120 }), M("o6LqKKP", 4, 10), M("my33uHU", 3, 12, { rest: 60 }), M("17lJ1kr", 3, 12, { rest: 60 }), M("8ozhUIZ", 4, 15, { rest: 45 }), M("TFqbd8t", 3, 20, { rest: 45 })],
+        cool: ["99rWm7w", "qOKcgVP"] }
+    ]
+  },
+  {
+    key: "bro", lvl: "int", goal: "muscle",
+    name: N("5er-Split (Bodybuilding)", "5-Day Bro Split", "التقسيم الخماسي (كمال الأجسام)", "5'li Bölünme (Vücut Geliştirme)"),
+    desc: N("Klassischer Bodybuilding-Split: jeden Tag eine Muskelgruppe – Brust, Rücken, Schultern, Beine, Arme.",
+      "Classic bodybuilding split: one muscle group per day – chest, back, shoulders, legs, arms.",
+      "تقسيم كمال الأجسام الكلاسيكي: مجموعة عضلية واحدة يوميًا – صدر، ظهر، أكتاف، أرجل، ذراعان.",
+      "Klasik vücut geliştirme bölünmesi: her gün bir kas grubu – göğüs, sırt, omuz, bacak, kol."),
+    workouts: [
+      { key: "chest", name: N("Brust", "Chest", "الصدر", "Göğüs"), days: [0],
+        warm: ["1g5bPpA", "3uj0Ozg", "gMyx3Qn"],
+        main: [M("EIeI8Vf", 4, 8, { pct: 72 }), M("B3Rxp6L", 3, 10), M("0CXGHya", 3, 12, { rest: 60 }), M("9WTm7dq", 3, 10)],
+        cool: ["iDGtjyi", "chfnQnM"] },
+      { key: "back", name: N("Rücken", "Back", "الظهر", "Sırt"), days: [1],
+        warm: ["RJgzwny", "SP3hUez", "TV87DNB"],
+        main: [M("LEprlgG", 4, 10), M("eZyBC3j", 4, 8, { pct: 72 }), M("A3P4O0R", 3, 12), M("x69MAlq", 3, 12, { rest: 60 }), M("rUXfn3R", 3, 12, { rest: 60 })],
+        cool: ["f38OEuO", "GSDioYu"] },
+      { key: "sh", name: N("Schultern", "Shoulders", "الأكتاف", "Omuz"), days: [2],
+        warm: ["1g5bPpA", "2zNKRUB", "3uj0Ozg"],
+        main: [M("znQUdHY", 4, 10), M("DsgkuIt", 4, 12, { rest: 60 }), M("3eGE2JC", 3, 12, { rest: 60 }), M("myfUsKf", 3, 15, { rest: 60 }), M("NJzBsGJ", 3, 12, { rest: 60 })],
+        cool: ["xifhB5W", "x2chWLO"] },
+      { key: "legs", name: N("Beine", "Legs", "أرجل", "Bacak"), days: [3],
+        warm: ["ealLwvX", "QChZi3x", "J9zIWig"],
+        main: [M("iYzB0Cz", 4, 8, { pct: 72, rest: 150 }), M("10Z2DXU", 3, 12), M("17lJ1kr", 3, 12, { rest: 60 }), M("my33uHU", 3, 12, { rest: 60 }), M("bOOdeyc", 4, 15, { rest: 45 })],
+        cool: ["99rWm7w", "LzX8YEz"] },
+      { key: "arms", name: N("Arme", "Arms", "الذراعان", "Kol"), days: [4],
+        warm: ["1g5bPpA", "2zNKRUB", "3uj0Ozg"],
+        main: [M("25GPyDY", 3, 10), M("2NpxjC1", 3, 12, { rest: 60 }), M("P2lNrGL", 3, 12, { rest: 60 }), M("EMpUwRI", 3, 10), M("3ZflifB", 3, 12, { rest: 60 }), M("1xHyxys", 3, 12, { rest: 60 })],
+        cool: ["uOV3Itw", "Z5YStHW"] }
+    ]
+  },
+  {
+    key: "fbh", lvl: "beg", goal: "muscle",
+    name: N("Ganzkörper Muskelaufbau 3×", "Full-Body Hypertrophy 3×", "بناء العضلات للجسم كله ٣×", "Tüm Vücut Kas 3×"),
+    desc: N("Drei verschiedene Ganzkörpertage pro Woche mit 8–12 Wiederholungen. Effektiv und gut für Einsteiger im Studio.",
+      "Three different full-body days per week with 8–12 reps. Effective and great for gym beginners.",
+      "ثلاثة أيام مختلفة للجسم كله أسبوعيًا مع ٨–١٢ تكرارًا. فعّال ومناسب لمبتدئي الصالة.",
+      "Haftada üç farklı tüm vücut günü, 8–12 tekrar. Etkili ve salon başlangıcı için ideal."),
+    workouts: [
+      { key: "A", name: N("Tag A", "Day A", "اليوم أ", "Gün A"), days: [0],
+        warm: ["1g5bPpA", "QChZi3x", "3uj0Ozg"],
+        main: [M("iYzB0Cz", 3, 8, { pct: 70, rest: 120 }), M("EIeI8Vf", 3, 8, { pct: 70, rest: 120 }), M("A3P4O0R", 3, 10), M("DsgkuIt", 3, 12, { rest: 60 }), M("NbVPDMW", 3, 12, { rest: 60 })],
+        cool: ["99rWm7w", "iDGtjyi"] },
+      { key: "B", name: N("Tag B", "Day B", "اليوم ب", "Gün B"), days: [2],
+        warm: ["1g5bPpA", "GibBPPg", "TV87DNB"],
+        main: [M("o6LqKKP", 3, 10), M("A6wtbuL", 3, 10), M("LEprlgG", 3, 10), M("10Z2DXU", 3, 12), M("3ZflifB", 3, 12, { rest: 60 })],
+        cool: ["0mB6wHO", "f38OEuO"] },
+      { key: "C", name: N("Tag C", "Day C", "اليوم ج", "Gün C"), days: [4],
+        warm: ["1g5bPpA", "J9zIWig", "3uj0Ozg"],
+        main: [M("B3Rxp6L", 3, 10), M("RRWFUcw", 3, 10), M("aaXr7ld", 3, 10), M("Zg3XY7P", 3, 12, { rest: 60 }), M("hCjGsRQ", 3, "45s", { rest: 45 })],
+        cool: ["LzX8YEz", "GSDioYu"] }
+    ]
+  },
+  {
+    key: "fight", lvl: "int", goal: "power",
+    name: N("Kampfsport: Kraft & Kondition", "Combat Sports: Strength & Conditioning", "الفنون القتالية: قوة ولياقة", "Dövüş Sporları: Kuvvet ve Kondisyon"),
+    desc: N("Für Judo, Ringen und andere Kampfsportarten: Griffkraft, Zugkraft, Hüftkraft und Kondition.",
+      "For judo, wrestling and other combat sports: grip, pulling strength, hip power and conditioning.",
+      "للجودو والمصارعة والفنون القتالية: قوة القبضة والسحب والورك واللياقة.",
+      "Judo, güreş ve diğer dövüş sporları için: kavrama, çekme gücü, kalça gücü ve kondisyon."),
+    workouts: [
+      { key: "str", name: N("Kraft", "Strength", "القوة", "Kuvvet"), days: [1],
+        warm: ["1g5bPpA", "GibBPPg", "gMyx3Qn", "DFGXwZr"],
+        main: [M("ila4NZS", 4, 5, { pct: 80, rest: 180 }), M("lBDjFxJ", 4, 6, { rest: 120 }), M("zG0zs85", 3, 5, { pct: 75, rest: 150 }), M("BJ0Hz5L", 3, 8), M("qPEzJjA", 3, "40s", { kg: 24, rest: 60 })],
+        cool: ["99rWm7w", "f38OEuO"] },
+      { key: "cond", name: N("Schnellkraft & Kondition", "Power & conditioning", "القوة السريعة واللياقة", "Patlayıcılık ve Kondisyon"), days: [3],
+        warm: ["oLrKqDH", "1g5bPpA", "zfNHMN9"],
+        main: [M("UHJlbu3", 4, 15, { rest: 60 }), M("oHg8eop", 4, 8, { rest: 60 }), M("dK9394r", 4, 10, { rest: 60 }), M("b9kqlBy", 3, 8, { rest: 60 }), M("LIlE5Tn", 3, 8, { rest: 60 }), M("hCjGsRQ", 3, "45s", { rest: 30 })],
+        cool: ["0mB6wHO", "GSDioYu"] }
+    ]
+  },
+  {
+    key: "cali", lvl: "adv", goal: "strength",
+    name: N("Calisthenics Fortgeschritten", "Advanced Calisthenics", "كاليسثنكس متقدم", "İleri Kalistenik"),
+    desc: N("Schwere Körpergewicht-Varianten: Archer-Liegestütz, einbeinige Kniebeuge, breite Klimmzüge, Klatsch-Liegestütz.",
+      "Hard bodyweight progressions: archer push-ups, single-leg squats, wide pull-ups, clap push-ups.",
+      "تمارين وزن جسم صعبة: ضغط الرامي، قرفصاء على ساق واحدة، عقلة واسعة، ضغط مع تصفيق.",
+      "Zor vücut ağırlığı varyasyonları: okçu şınavı, tek bacak squat, geniş barfiks, alkışlı şınav."),
+    workouts: [
+      { key: "full", name: N("Ganzkörper", "Full body", "الجسم كله", "Tüm Vücut"), days: [0, 2, 4],
+        warm: ["1g5bPpA", "gMyx3Qn", "RJgzwny", "QChZi3x"],
+        main: [M("Qqi7bko", 4, 6, { rest: 150 }), M("A9qxk2F", 4, 6, { rest: 120 }), M("C31LMnP", 4, 5, { rest: 120 }), M("9WTm7dq", 4, 8, { rest: 120 }), M("VnfUNW7", 3, 8, { rest: 120 }), M("wigSg76", 3, 5, { rest: 90 }), M("4Ml7QFO", 3, 10, { rest: 60 })],
+        cool: ["f38OEuO", "iDGtjyi", "99rWm7w"] }
+    ]
+  },
+  {
+    key: "kbss", lvl: "int", goal: "fit",
+    name: N("Kettlebell Swing & Squat (S&S-Stil)", "Kettlebell Swing & Squat (S&S style)", "أرجحة وقرفصاء الكيتل بل (نمط S&S)", "Kettlebell Swing ve Squat (S&S tarzı)"),
+    desc: N("Inspiriert von „Simple & Sinister“: 10×10 Swings plus Kniebeuge und Windmühle. Kurz, einfach, fast täglich machbar.",
+      "Inspired by “Simple & Sinister”: 10×10 swings plus squats and windmills. Short, simple, doable almost daily.",
+      "مستوحى من «Simple & Sinister»: ١٠×١٠ أرجحة مع القرفصاء والطاحونة. قصير وبسيط ويمكن أداؤه يوميًا تقريبًا.",
+      "“Simple & Sinister”dan esinlenildi: 10×10 swing, squat ve windmill. Kısa, basit, neredeyse her gün yapılabilir."),
+    workouts: [
+      { key: "full", name: N("Swing & Squat", "Swing & squat", "أرجحة وقرفصاء", "Swing ve Squat"), days: [0, 2, 4],
+        warm: ["1g5bPpA", "DFGXwZr", "GibBPPg"],
+        main: [M("UHJlbu3", 10, 10, { rest: 30 }), M("ZA8b5hc", 3, 10, { rest: 60 }), M("9Tkqa9O", 3, 5, { rest: 60 })],
+        cool: ["0mB6wHO", "p5v6rdT"] }
+    ]
+  },
+  {
+    key: "dbburn", lvl: "beg", goal: "lose",
+    name: N("Fettverbrennung mit Kurzhanteln", "Dumbbell Fat-Burn Circuit", "حرق الدهون بالدمبلز", "Dambılla Yağ Yakımı"),
+    desc: N("Zirkel mit Kurzhanteln: 40 Sekunden Arbeit, 20 Sekunden Pause. Viel Bewegung, wenig Zeit.",
+      "Dumbbell circuit: 40 seconds work, 20 seconds rest. Lots of movement in little time.",
+      "دائرة بالدمبلز: ٤٠ ثانية عمل و٢٠ ثانية راحة. حركة كثيرة في وقت قليل.",
+      "Dambıl devresi: 40 saniye çalışma, 20 saniye dinlenme. Kısa sürede çok hareket."),
+    workouts: [
+      { key: "full", name: N("Zirkel", "Circuit", "الدائرة", "Devre"), days: [1, 3, 5],
+        warm: ["oLrKqDH", "1g5bPpA", "QChZi3x"],
+        main: [M("HsvHqgf", 3, "40s", { rest: 20 }), M("FS63wTN", 3, "40s", { rest: 20 }), M("BJ0Hz5L", 3, "40s", { rest: 20 }), M("SSsBDwB", 3, "40s", { rest: 20 }), M("dK9394r", 3, "40s", { rest: 20 }), M("RJgzwny", 3, "40s", { rest: 20 })],
+        cool: ["0mB6wHO", "99rWm7w"] }
+    ]
+  },
+  {
+    key: "glutes", lvl: "beg", goal: "muscle",
+    name: N("Po & Beine", "Glutes & Legs", "المؤخرة والأرجل", "Kalça ve Bacak"),
+    desc: N("Fokus auf Gesäß und Beine: Hüftstoß, rumänisches Kreuzheben, Ausfallschritte und Abduktoren.",
+      "Glute and leg focus: hip thrusts, Romanian deadlifts, lunges and abductors.",
+      "تركيز على المؤخرة والأرجل: دفع الورك والرفعة الرومانية والطعن والعضلات المبعدة.",
+      "Kalça ve bacak odaklı: hip thrust, Romanian deadlift, lunge ve abdüktörler."),
+    workouts: [
+      { key: "full", name: N("Po & Beine", "Glutes & legs", "المؤخرة والأرجل", "Kalça ve Bacak"), days: [1, 4],
+        warm: ["GibBPPg", "QChZi3x", "J9zIWig"],
+        main: [M("qKBpF7I", 4, 10, { kg: 40, rest: 90 }), M("o6LqKKP", 3, 10), M("SSsBDwB", 3, 10), M("aXtJhlg", 3, 10), M("CHpahtl", 3, 15, { rest: 60 }), M("Pjbc0Kt", 3, 15, { rest: 45 })],
+        cool: ["DeDThfG", "QY39eBr", "99rWm7w"] }
+    ]
+  },
+  {
+    key: "nobeg", lvl: "beg", goal: "fit",
+    name: N("Zuhause ohne Geräte (Einsteiger)", "At Home, No Equipment (Beginner)", "في المنزل بدون معدات (مبتدئ)", "Evde Ekipmansız (Başlangıç)"),
+    desc: N("Sanfter Start ohne jedes Gerät: Kniebeugen, Liegestütz auf den Knien, Brücke, Ausfallschritte und Plank.",
+      "Gentle start without any equipment: squats, knee push-ups, bridges, lunges and plank.",
+      "بداية لطيفة بدون أي معدات: قرفصاء، ضغط على الركبتين، جسر، طعن وبلانك.",
+      "Hiç ekipman olmadan nazik başlangıç: squat, diz üstü şınav, köprü, lunge ve plank."),
+    workouts: [
+      { key: "full", name: N("Ganzkörper", "Full body", "الجسم كله", "Tüm Vücut"), days: [0, 2, 4],
+        warm: ["oLrKqDH", "1g5bPpA", "QChZi3x"],
+        main: [M("6YUfHPL", 3, 12, { rest: 60 }), M("ZOuKWir", 3, 10, { rest: 60 }), M("u0cNiij", 3, 12, { rest: 45 }), M("iqH55N8", 3, 10, { rest: 60 }), M("hCjGsRQ", 3, "30s", { rest: 30 }), M("SP3hUez", 3, "30s", { rest: 30 }), M("TFqbd8t", 3, 12, { rest: 45 })],
+        cool: ["99rWm7w", "GSDioYu", "1jXLYEw"] }
+    ]
+  },
+  {
+    key: "back", lvl: "beg", goal: "fit",
+    name: N("Gesunder Rücken", "Healthy Back", "ظهر صحي", "Sağlıklı Sırt"),
+    desc: N("Kräftigt Rumpf und Gesäß und lockert die Wirbelsäule. Gut bei Bürojobs und leichten Rückenbeschwerden.",
+      "Strengthens core and glutes and loosens the spine. Good for desk jobs and mild back discomfort.",
+      "يقوي الجذع والألوية ويرخي العمود الفقري. مفيد لأصحاب المكاتب وآلام الظهر الخفيفة.",
+      "Gövdeyi ve kalçayı güçlendirir, omurgayı rahatlatır. Masa başı işler ve hafif bel ağrısı için iyi."),
+    workouts: [
+      { key: "full", name: N("Rücken & Rumpf", "Back & core", "الظهر والجذع", "Sırt ve Gövde"), days: [1, 3, 5],
+        warm: ["GibBPPg", "gMyx3Qn", "SP3hUez"],
+        main: [M("iny3m5y", 3, 10, { rest: 45 }), M("RKjH6Lt", 3, "30s", { rest: 30 }), M("u0cNiij", 3, 12, { rest: 45 }), M("hCjGsRQ", 3, "30s", { rest: 30 }), M("SP3hUez", 3, "30s", { rest: 30 })],
+        cool: ["JbC2iaV", "f38OEuO", "QFmz6ch", "QY39eBr"] }
     ]
   }
 ];

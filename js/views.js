@@ -7,7 +7,7 @@ import { W, cur, doneSets } from "./workout.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
 // Zustand der Oberfläche (Filter, Bestätigungen)
-export const U = { cat: "all", mu: "all", eqOnly: true, q: "", range: 0, confirm: null, pickAll: null, pickQ: "", pickCat: "all", allPlans: false, calcKg: 60, calcReps: 5 };
+export const U = { cat: "all", mu: "all", eqOnly: true, q: "", range: 0, confirm: null, pickAll: null, pickQ: "", pickCat: "all", allPlans: false, calcKg: 60, calcReps: 5, goalF: "all", eqF: "all", sheet: null };
 
 /* ===== Namen von Programmen ===== */
 const workoutOf = p => planByKey(p.planKey)?.workouts.find(w => w.key === p.wkey);
@@ -101,7 +101,7 @@ export const views = {
     const prs = recentPRs(3);
     const next = nextScheduled();
     const hero = (p, label) => `<div class="hero">
-        <div class="hero-txt"><small>${label}</small><h2>${esc(fullName(p))}</h2>
+        <div class="hero-txt"><small>${label}${p.planKey && !p.renamed ? " · " + esc(planName(p)) : ""}</small><h2>${esc(progName(p))}</h2>
           <div class="meta"><span>${ic("list")} ${n(p.items.length)} ${t("exercises")}</span><span>${ic("clock")} ${n(estMin(p))} ${t("min")}</span></div>
           <button class="btn" data-start="${p.id}">${ic("play")} ${t("start")}</button></div>
         <div class="hero-ic" aria-hidden="true">${ic("dumbbell")}</div></div>`;
@@ -111,27 +111,28 @@ export const views = {
     else heroHtml = `<div class="rest-hero"><div><small>${t("today")}</small><h2>${t("today_rest")}</h2>
         ${next ? `<p class="muted small">${t("next_workout")}: <b>${esc(fullName(next.p))}</b> · ${t("days_long")[next.d]}</p>` : ""}</div>
         <button class="btn" data-go="programs">${ic("play")} ${t("other_workout")}</button></div>`;
-    return `<div class="scroll">
+    const planned = new Set(D.programs.flatMap(p => p.days || [])).size;
+    const goalN = Math.max(planned, thisW.length, 1);
+    return `<div class="scroll home">
       <div class="hello"><div><h1>${hello}</h1><div class="muted small">${t("hello_sub")}</div></div>
         <button class="icon-btn gear" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></div>
+      <div class="home-grid"><div class="col">
       ${liveBanner()}${heroHtml}
       <div class="sec-title">${t("week_plan")}<span class="streak">${ic("flame")} ${n(weekStreak())} ${t("streak_weeks")}</span></div>
-      <div class="card weekplan">${t("days_short").map((d, i) => {
-        const ps = D.programs.filter(p => (p.days || []).includes(i));
-        return `<button class="wp-row ${i === ti ? "today" : ""}" data-go="day/${i}">
-          <span class="wp-day ${doneDays.has(i) ? "done" : ""}">${doneDays.has(i) ? ic("check") : d}</span>
-          <span class="wp-list">${ps.length ? ps.map(p => `<span class="wp-chip">${esc(progName(p))}</span>`).join("") : `<span class="muted small">${t("rest_day")}</span>`}</span>
-          ${ic("chev", "flip")}</button>`;
-      }).join("")}<div class="muted small wp-hint">${t("week_plan_hint")}</div></div>
-      <div class="stats3">
-        <div class="stat"><small>${t("workouts")}</small><b class="num">${thisW.length}</b>${delta(thisW.length, prevW.length)}</div>
-        <div class="stat"><small>${t("volume")} (${t("kg")})</small><b class="num">${fmtKg(sum(thisW, h => h.vol))}</b>${delta(sum(thisW, h => h.vol), sum(prevW, h => h.vol), fmtKg)}</div>
-        <div class="stat"><small>${t("time")} (${t("min")})</small><b class="num">${fmtDur(sum(thisW, h => h.dur))}</b>${delta(Math.round(sum(thisW, h => h.dur) / 6e4), Math.round(sum(prevW, h => h.dur) / 6e4))}</div>
-      </div>
+      ${weekBar()}
+      </div><div class="col">
+      <div class="card goal-card">${goalRing(thisW.length, goalN)}
+        <div class="goal-txt"><small>${t("week_goal")}</small><b>${t("goal_of", { a: n(thisW.length), b: n(goalN) })}</b>
+          <div class="goal-stats">
+            <span><small>${t("volume")}</small><b class="num" data-count="${Math.round(sum(thisW, h => h.vol))}">${fmtKg(sum(thisW, h => h.vol))}</b> ${t("kg")} ${delta(sum(thisW, h => h.vol), sum(prevW, h => h.vol), fmtKg)}</span>
+            <span><small>${t("time")}</small><b class="num" data-count="${Math.round(sum(thisW, h => h.dur) / 6e4)}">${Math.round(sum(thisW, h => h.dur) / 6e4)}</b> ${t("min_short")} ${delta(Math.round(sum(thisW, h => h.dur) / 6e4), Math.round(sum(prevW, h => h.dur) / 6e4))}</span>
+          </div></div></div>
+      <div class="card"><div class="card-label">${t("activity")}</div>${activityBars()}</div>
       ${prs.length ? `<div class="sec-title">${t("records")}</div><div class="card">${prs.map(r => `<div class="list-item" data-ex="${r.ex}">${thumb(r.ex)}<div class="grow"><b>${esc(exName(r.ex))}</b><small>${ago(r.date)}</small></div><b class="num pr">${ic("trophy")} ${setLabel(r.set)}</b></div>`).join("")}</div>` : ""}
       <div class="sec-title">${t("recent")}${D.history.length > 3 ? `<a data-go="progress">${t("see_all")}</a>` : ""}</div>
       ${D.history.length ? `<div class="card">${D.history.slice(-3).reverse().map(historyRow).join("")}</div>`
         : `<div class="card empty small">${t("empty_home")}</div>`}
+      </div></div>
     </div>${tabbar("home")}`;
   },
 
@@ -147,7 +148,8 @@ export const views = {
 
   /* ======================= Programme ======================= */
   programs() {
-    const plans = U.allPlans ? PLANS : PLANS.filter(p => planFits(p));
+    const plans = (U.allPlans ? PLANS : PLANS.filter(p => planFits(p))).filter(p => U.goalF === "all" || p.goal === U.goalF);
+    const rec = recommendedPlans();
     return `<div class="scroll">
       ${top(t("nav_programs"), null, `<button class="icon-btn" data-act="newProgram" aria-label="${t("new_program")}">${ic("plus")}</button>`)}
       ${liveBanner()}
@@ -158,28 +160,20 @@ export const views = {
           <small>${n(p.items.length)} ${t("exercises")} · ${n(estMin(p))} ${t("min")}${(p.days || []).length ? ` · ${p.days.map(d => t("days_short")[d]).join(" ")}` : ""}</small></button>
           <button class="icon-btn flat" data-go="edit/${p.id}" aria-label="${t("edit")}">${ic("chev", "flip")}</button></div>`).join("")}</div>`).join("")}
       <button class="btn add" data-act="newProgram">${ic("plus")} ${t("new_program")}</button>
+      ${rec.length ? `<div class="sec-title">${t("for_you")}</div><div class="plan-grid">${rec.map(planCard).join("")}</div>` : ""}
       <div class="sec-title">${t("templates")}<a data-act="allPlans">${U.allPlans ? t("show_fitting") : t("show_all_plans")}</a></div>
-      ${plans.map(p => {
-        const fits = planFits(p), days = new Set(p.workouts.flatMap(w => w.days)).size;
-        const missing = planEquipment(p).filter(q => !D.profile.eq.includes(q));
-        return `<div class="card plan">
-          <div class="plan-top"><b>${esc(L(p.name))}</b><span class="tag">${t("lvl_" + p.lvl)}</span></div>
-          <p class="small muted">${esc(L(p.desc))}</p>
-          <div class="plan-tags"><span>${ic("target")} ${t("g_" + p.goal)}</span>${days ? `<span>${ic("clock")} ${t("per_week_n", { n: days })}</span>` : ""}<span>${ic("list")} ${p.workouts.map(w => esc(L(w.name))).join(" · ")}</span></div>
-          ${fits ? `<div class="fit ok">${ic("check")} ${t("fits")}</div>` : `<div class="fit">${t("needs")}: ${missing.map(q => tt("eq", q)).join(", ")}</div>`}
-          <button class="btn ${fits ? "primary" : ""}" data-plan="${p.key}">${ic("plus")} ${t("use_template")}</button></div>`;
-      }).join("")}
+      <div class="chips">${["all", "strength", "muscle", "power", "fit", "lose"].map(g => `<button class="chip ${U.goalF === g ? "on" : ""}" data-goalf="${g}">${g === "all" ? t("all_goals") : t("g_" + g)}</button>`).join("")}</div>
+      <div class="plan-grid">${plans.map(planCard).join("")}</div>
     </div>${tabbar("programs")}`;
   },
-
   edit(id) {
     const p = D.programs.find(x => x.id === id);
     if (!p) return views.programs();
     const blocks = [["warm", "blk_warm", "warm"], ["main", "blk_main", ""], ["cool", "blk_cool", "cool"]];
     const card = (x, i) => {
       const max = maxFor(x.ex);
-      return `<div class="card ex-edit">
-      <div class="head">${thumb(x.ex)}<button class="grow plain" data-ex="${x.ex}"><b>${esc(exName(x.ex))}</b></button>
+      return `<div class="card ex-edit" data-idx="${i}">
+      <div class="head"><span class="drag" data-drag="${i}" title="${t("drag_hint")}" aria-label="${t("drag_hint")}">${ic("grip")}</span>${thumb(x.ex)}<button class="grow plain" data-ex="${x.ex}"><b>${esc(exName(x.ex))}</b></button>
         <div class="tools">
           <button class="icon-btn sm flat" data-mv="${i}|-1" aria-label="${t("move_up")}" ${i === 0 ? "disabled" : ""}>${ic("up")}</button>
           <button class="icon-btn sm flat" data-mv="${i}|1" aria-label="${t("move_down")}" ${i === p.items.length - 1 ? "disabled" : ""}>${ic("down")}</button>
@@ -204,9 +198,9 @@ export const views = {
       <div class="daypick">${t("days_short").map((d, i) => `<button class="chip ${(p.days || []).includes(i) ? "on" : ""}" data-day="${i}">${d}</button>`).join("")}</div>
       ${blocks.map(([b, k, c]) => {
         const list = p.items.map((x, i) => [x, i]).filter(([x]) => x.b === b);
-        return `<div class="blk ${c}">${t(k)}</div><div class="muted small blk-hint">${t(k + "_hint")}</div>
+        return `<div class="blk ${c}" data-b="${b}">${t(k)}</div><div class="muted small blk-hint">${t(k + "_hint")}</div>
           ${list.length ? list.map(([x, i]) => card(x, i)).join("") : `<div class="muted small blk-empty">${t("empty_block")}</div>`}
-          <div class="btn-row">
+          <div class="btn-row blk-end">
             <button class="btn add" data-go="pick/${p.id}/${b}">${ic("plus")} ${t("add_exercise")}</button>
             ${b === "warm" ? `<button class="btn add" data-act="suggestWarm">${ic("sparkle")} ${t("suggest_warmup")}</button>` : ""}
             ${b === "cool" ? `<button class="btn add" data-act="suggestCool">${ic("sparkle")} ${t("suggest_cool")}</button>` : ""}
@@ -240,6 +234,7 @@ export const views = {
       <div class="chips">${["all", "warmup", "strength", "power", "stretch"].map(c => `<button class="chip ${U.cat === c ? "on" : ""}" data-cat="${c}">${t("cat_" + c)}</button>`).join("")}</div>
       <div class="chips"><button class="chip ${U.eqOnly ? "on" : ""}" data-act="eqOnly">${ic("dumbbell")} ${t("my_eq_only")}</button>
         ${["all", "legs", "chest", "back", "shoulders", "arms", "core", "full"].map(m => `<button class="chip ${U.mu === m ? "on" : ""}" data-mu="${m}">${m === "all" ? t("cat_all") : tt("mu", m)}</button>`).join("")}</div>
+      <div class="chips"><span class="chip-label">${t("eq_filter")}</span>${["all", ...ALL_EQ].map(q => `<button class="chip ${U.eqF === q ? "on" : ""} ${q !== "all" && !D.profile.eq.includes(q) ? "missing" : ""}" data-eqf="${q}">${q === "all" ? t("cat_all") : tt("eq", q)}</button>`).join("")}</div>
       <div id="libList">${libGrid()}</div>
     </div>${tabbar("library")}`;
   },
@@ -256,7 +251,10 @@ export const views = {
     return `<div class="scroll">
       ${top(esc(exName(id)), "back")}
       <div class="gif-big">${gif(id)}</div>
-      <div class="tags"><span class="chip on">${tt("mu", e.mu)}</span>${e.eq.map(q => `<span class="chip">${tt("eq", q)}</span>`).join("")}<span class="chip">${t("cat_" + e.cat)}</span></div>
+      <div class="tags"><span class="chip on">${tt("mu", e.mu)}</span>${e.eq.map(q => `<span class="chip ${D.profile.eq.includes(q) ? "" : "missing"}">${tt("eq", q)}</span>`).join("")}<span class="chip">${t("cat_" + e.cat)}</span></div>
+      ${canDo(e) ? "" : `<div class="na-note">${ic("dumbbell")}<div class="grow"><b>${t("not_avail_hint")}</b>
+        <div class="chips wrap" style="padding:6px 0 0">${e.eq.filter(q => !D.profile.eq.includes(q)).map(q => `<button class="chip on" data-addeq="${q}">${ic("plus")} ${tt("eq", q)}</button>`).join("")}</div>
+        <small class="muted">${t("add_eq")}</small></div></div>`}
       <div class="card"><div class="kpi"><div><div class="muted small">${t("my_progress")}${pb ? " · " + t("best") : ""}</div><b class="num">${pb ? setLabel(pb.set) : "–"}</b></div>
         ${vals.length > 1 && vals[0] ? `<span class="badge num">${pct(vals[0], vals[vals.length - 1])}</span>` : ""}</div>
         ${ses.length ? `<div class="seg" style="margin:8px 0">${t("range").map((r, i) => `<button class="${U.range === i ? "on" : ""}" data-range="${i}">${r}</button>`).join("")}</div>
@@ -307,43 +305,45 @@ export const views = {
       <div class="run-bar"><i style="width:${progressPct()}%"></i></div>
       ${U.confirm === "end" ? `<button class="confirm-bar" data-act="endWorkout">${t("end_confirm")}</button>` : ""}`;
     if (W.phase === "rest") {
-      return `<div class="run rest-screen">${head}
-        <h2>${t("rest_now")}</h2>
+      const burst = W.flash && Date.now() - W.flash < 1400 ? `<div class="burst" aria-hidden="true"><span>${ic("check")}</span></div>` : "";
+      return `<div class="run rest-screen">${burst}${head}
+        <div class="run-l"><h2>${t("rest_now")}</h2>
         ${ring(W.left, W.total, W.running ? t("left") : t("paused"), "var(--rest)")}
         <div class="ctrls"><button class="chip" data-radj="-15">${n("−15")} ${t("sec")}</button>
           <button class="chip round" data-act="clock" aria-label="${W.running ? t("pause_btn") : t("resume")}">${ic(W.running ? "pause" : "play")}</button>
-          <button class="chip" data-radj="15">${n("+15")} ${t("sec")}</button></div>
-        ${nx ? `<div class="card next-card">${thumb(nx.ex)}<div class="grow"><div class="muted small">${t("next")}</div><b>${esc(exName(nx.ex))}</b><div class="muted small num">${nx.txt}</div></div></div>` : ""}
-        <button class="btn primary" data-act="skipRest">${t("skip")} ${ic("chev", "flip")}</button>
-        ${runList()}</div>`;
+          <button class="chip" data-radj="15">${n("+15")} ${t("sec")}</button></div></div>
+        <div class="run-r">${nx ? `<div class="card next-card">${thumb(nx.ex)}<div class="grow"><div class="muted small">${t("next")}</div><b>${esc(exName(nx.ex))}</b><div class="muted small num">${nx.txt}</div></div></div>` : ""}
+        <button class="btn skip wide" data-act="skipRest">${ic("skip", "flip")} ${t("skip")}</button>
+        ${runList()}</div></div>`;
     }
     const sugg = W.sugg ? `<button class="sugg" data-act="applySugg">${ic("sparkle")} ${t("suggestion")}: <b class="num">${W.sugg.kind === "kg" ? fmtNum(W.sugg.val, 1) + " " + t("kg") : W.sugg.kind === "reps" ? W.sugg.val + " " + t("reps") : W.sugg.val + " " + t("sec")}</b></button>` : "";
     const title = `<h2>${esc(exName(x.ex))}</h2><div class="setinfo">${t("set_x")} ${n(W.set)} ${t("of")} ${n(x.sets)}</div>`;
     const hint = repHint(x) ? `<div class="hint">${ic("sparkle")}<span>${repHint(x)}</span></div>` : "";
-    const skip = `<button class="link-btn" data-act="skipEx">${ic("chev", "flip")} ${t("skip_ex")}</button>`;
+    const skipBtn = `<button class="btn skip" data-act="skipEx" aria-label="${t("skip_ex")}">${ic("skip", "flip")} ${t("skip")}</button>`;
+    const fresh = W.flash && Date.now() - W.flash < 1400;
     if (x.mode === "time") {
       const started = W.left < W.total || W.running;
       return `<div class="run">${head}
-        <div class="gif-big short">${gif(x.ex)}</div>${title}${sugg}
-        ${x.w ? `<div class="cur-inputs one">${stepper("cur", W.kg, `kg|${kgStep(x.ex)}`, t("weight") + " (" + t("kg") + ")")}</div>` : ""}
-        ${ring(W.left, W.total, W.running ? t("hold") : started ? t("paused") : t("get_ready"), "var(--accent)")}
-        <div class="btn-row"><button class="btn primary" data-act="clock">${ic(W.running ? "pause" : "play")} ${W.running ? t("pause_btn") : started ? t("resume") : t("start_timer")}</button>
-          ${started ? `<button class="btn" data-act="setDone" aria-label="${t("set_done")}">${ic("check")}</button>` : ""}</div>
-        ${skip}${runList()}</div>`;
+        <div class="run-l"><div class="gif-big short">${gif(x.ex)}</div>${title}${sugg}
+        ${x.w ? `<div class="cur-inputs one">${stepper("cur", W.kg, `kg|${kgStep(x.ex)}`, t("weight") + " (" + t("kg") + ")")}</div>` : ""}</div>
+        <div class="run-r">${ring(W.left, W.total, W.running ? t("hold") : started ? t("paused") : t("get_ready"), "var(--accent)")}
+        <div class="act-row"><button class="btn primary" data-act="clock">${ic(W.running ? "pause" : "play")} ${W.running ? t("pause_btn") : started ? t("resume") : t("start_timer")}</button>
+          ${started ? `<button class="btn ok sq" data-act="setDone" aria-label="${t("set_done")}">${ic("check")}</button>` : ""}${skipBtn}</div>
+        ${runList()}</div></div>`;
     }
     const rows = Array.from({ length: x.sets }, (_, k) => k + 1).map(s => {
       const log = [...W.logs].reverse().find(l => l.i === W.i && l.set === s);
       const done = s < W.set, isCur = s === W.set;
-      return `<tr class="${done ? "done" : isCur ? "cur" : ""}"><td class="num">${s}</td>${x.w ? `<td class="num">${fmtNum(done && log ? log.kg : W.kg, 1)} ${t("kg")}</td>` : ""}<td class="num">${done && log ? log.reps : W.reps}</td><td class="ck">${done ? ic("check") : ""}</td></tr>`;
+      return `<tr class="${done ? "done" : isCur ? "cur" : ""}${done && s === W.set - 1 && fresh ? " just" : ""}"><td class="num">${s}</td>${x.w ? `<td class="num">${fmtNum(done && log ? log.kg : W.kg, 1)} ${t("kg")}</td>` : ""}<td class="num">${done && log ? log.reps : W.reps}</td><td class="ck">${done ? ic("check") : ""}</td></tr>`;
     }).join("");
     return `<div class="run">${head}
-      <div class="gif-big">${gif(x.ex)}</div>${title}${sugg}${hint}
-      <table class="sets-table"><thead><tr><th>${t("set_x")}</th>${x.w ? `<th>${t("weight")}</th>` : ""}<th>${t("reps")}</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="run-l"><div class="gif-big">${gif(x.ex)}</div>${title}${sugg}${hint}</div>
+      <div class="run-r"><table class="sets-table"><thead><tr><th>${t("set_x")}</th>${x.w ? `<th>${t("weight")}</th>` : ""}<th>${t("reps")}</th><th></th></tr></thead><tbody>${rows}</tbody></table>
       <div class="cur-inputs ${x.w ? "" : "one"}">
         ${x.w ? stepper("cur", W.kg, `kg|${kgStep(x.ex)}`, t("weight") + " (" + t("kg") + ")") : ""}
         ${stepper("cur", W.reps, "reps|1", t("reps"))}</div>
-      <button class="btn primary big" data-act="setDone">${ic("check")} ${t("set_done")}</button>
-      ${skip}${runList()}</div>`;
+      <div class="act-row"><button class="btn primary big" data-act="setDone">${ic("check")} ${t("set_done")}</button>${skipBtn}</div>
+      ${runList()}</div></div>`;
   },
 
   finish() {
@@ -414,10 +414,11 @@ export const views = {
       <div class="card profile-card"><div class="avatar big">${p.name ? esc(p.name.trim()[0].toUpperCase()) : ic("user")}</div>
         <div class="grow"><b>${esc(p.name) || t("your_name")}</b><div class="muted small">${n(fmtNum(p.bw, 1))} ${t("kg")} · ${t("g_" + p.goal)} · ${t("lvl_" + p.lvl)}</div></div>
         <button class="chip" data-go="obp">${t("edit")}</button></div>
-      <div class="card">
-        <button class="row plain" data-go="ob2"><b>${t("my_equipment")}</b><span class="row-val">${p.eq.length} ${ic("chev", "flip")}</span></button>
-        <button class="row plain" data-go="maxes"><b>${t("maxes")}</b><span class="row-val">${Object.keys(D.maxes).length || ""} ${ic("chev", "flip")}</span></button>
-      </div>
+      <div class="sec-title">${t("week_plan")}</div>
+      ${weekBar()}
+      <div class="sec-title">${t("my_equipment")}</div>
+      <div class="card"><div class="chips wrap" style="padding:0">${ALL_EQ.map(k => `<button class="chip ${p.eq.includes(k) ? "on" : ""}" data-eq="${k}" ${k === "body" ? "disabled" : ""}>${tt("eq", k)}</button>`).join("")}</div></div>
+      <div class="card"><button class="row plain" data-go="maxes"><b>${t("maxes")}</b><span class="row-val">${Object.keys(D.maxes).length || ""} ${ic("chev", "flip")}</span></button></div>
       <div class="card">
         <div class="row"><b>${t("language")}</b>${seg("lang", [["ar", "ع"], ["de", "DE"], ["en", "EN"], ["tr", "TR"]])}</div>
         <div class="row"><b>${t("appearance")}</b>${seg("theme", [["dark", t("dark")], ["light", t("light")]])}</div>
@@ -431,7 +432,7 @@ export const views = {
         <input type="file" id="importFile" accept="application/json,.json" hidden>
         <button class="row plain danger-text" data-act="reset"><b>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</b>${ic("trash")}</button>
       </div>
-      <p class="muted small center">${t("about")} · ${t("version")} 1.1</p>
+      <p class="muted small center">${t("about")} · ${t("version")} 1.2</p>
     </div>`;
   }
 };
@@ -519,9 +520,77 @@ function allPRs() {
 }
 function recentPRs(k) { return allPRs().filter(r => Date.now() - r.date < 14 * DAY).slice(0, k); }
 
+
+/* ===== Version 1.2: Dashboard-Bausteine ===== */
+// Wochenplan als Leiste; antippen öffnet das Pop-up für den Tag
+export function weekBar() {
+  const ti = todayIdx(), wk = startOfWeek(Date.now());
+  const doneDays = new Set(D.history.filter(h => h.end >= wk).map(h => (new Date(h.end).getDay() + 6) % 7));
+  return `<div class="weekbar">${t("days_short").map((d, i) => {
+    const ps = D.programs.filter(p => (p.days || []).includes(i));
+    return `<button class="wb-day ${i === ti ? "today" : ""} ${doneDays.has(i) ? "done" : ""} ${ps.length ? "planned" : ""}" data-sheet="day|${i}" aria-label="${t("days_long")[i]}">
+      <span class="wb-name">${d}</span>
+      <span class="wb-mark">${doneDays.has(i) ? ic("check") : ps.length ? `<b class="num">${ps.length}</b>` : ""}</span>
+      <span class="wb-label">${ps.length ? esc(progName(ps[0])) : t("rest_day")}</span></button>`;
+  }).join("")}</div>`;
+}
+// Pop-up (unten einfahrendes Blatt)
+export function sheet() {
+  if (!U.sheet) return "";
+  const [kind, arg] = U.sheet.split("|");
+  let body = "";
+  if (kind === "day") {
+    const i = +arg;
+    body = `<h2>${t("assign_title", { d: t("days_long")[i] })}</h2><p class="muted small">${t("assign_hint")}</p>
+      ${programGroups().map(g => `<div class="sheet-group">${g.title ? `<div class="card-label">${esc(g.title)}</div>` : ""}
+        ${g.items.map(p => `<div class="row"><b>${esc(progName(p))}</b><button class="switch ${(p.days || []).includes(i) ? "on" : ""}" data-dayprog="${p.id}|${i}" role="switch" aria-checked="${(p.days || []).includes(i)}" aria-label="${esc(progName(p))}"></button></div>`).join("")}</div>`).join("")}
+      ${D.programs.length ? "" : `<div class="empty small">${t("no_program")}</div>`}`;
+  }
+  return `<div class="sheet-back" data-closesheet></div>
+    <div class="sheet" role="dialog" aria-modal="true"><div class="sheet-grip"></div>${body}
+      <button class="btn primary" data-closesheet>${t("done")}</button></div>`;
+}
+// Ring: erledigte Trainings dieser Woche im Verhältnis zum Wochenziel (animiert)
+function goalRing(done, goal) {
+  const r = 42, c = 2 * Math.PI * r, f = Math.min(1, done / goal);
+  return `<div class="goal-ring"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/>
+    <circle class="gr-arc" cx="50" cy="50" r="${r}" fill="none" stroke="url(#grGrad)" stroke-width="9" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" style="--c:${c}"/>
+    <defs><linearGradient id="grGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent-2)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs></svg>
+    <div class="gr-val"><b class="num">${Math.round(f * 100)}%</b></div></div>`;
+}
+// Balken: Trainingsminuten der letzten 7 Tage (wachsen beim Öffnen)
+function activityBars() {
+  const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+  const days = Array.from({ length: 7 }, (_, k) => day0.getTime() - (6 - k) * DAY);
+  const mins = days.map(d => Math.round(D.history.filter(h => h.end >= d && h.end < d + DAY).reduce((a, h) => a + h.dur, 0) / 6e4));
+  const max = Math.max(1, ...mins);
+  return `<div class="act">${days.map((d, k) => `<div class="act-col"><span class="act-v num">${mins[k] || ""}</span>
+    <div class="act-bar"><i style="height:${Math.max(mins[k] ? 8 : 3, mins[k] / max * 100)}%;animation-delay:${k * 60}ms" class="${k === 6 ? "now" : ""}"></i></div>
+    <span class="act-d">${t("days_short")[(new Date(d).getDay() + 6) % 7]}</span></div>`).join("")}</div>`;
+}
+// Empfehlung: passt zu Ziel, Erfahrung und Geräten
+function recommendedPlans() {
+  const { goal, lvl } = D.profile, L_ = { beg: 0, int: 1, adv: 2 };
+  return PLANS.filter(p => planFits(p)).map(p => ({ p, s: (p.goal === goal ? 3 : 0) + (p.lvl === lvl ? 2 : 0) - Math.abs(L_[p.lvl] - L_[lvl]) }))
+    .filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 3).map(x => x.p);
+}
+function planCard(p) {
+  const fits = planFits(p), days = new Set(p.workouts.flatMap(w => w.days)).size;
+  const missing = planEquipment(p).filter(q => !D.profile.eq.includes(q));
+  const added = D.programs.some(x => x.planKey === p.key);
+  return `<div class="card plan">
+    <div class="plan-top"><b>${esc(L(p.name))}</b><span class="tag">${t("lvl_" + p.lvl)}</span></div>
+    <p class="small muted">${esc(L(p.desc))}</p>
+    <div class="plan-tags"><span>${ic("target")} ${t("g_" + p.goal)}</span>${days ? `<span>${ic("clock")} ${t("per_week_n", { n: days })}</span>` : ""}<span>${ic("list")} ${p.workouts.map(w => esc(L(w.name))).join(" · ")}</span></div>
+    ${fits ? `<div class="fit ok">${ic("check")} ${t("fits")}</div>` : `<div class="fit">${t("needs")}: ${missing.map(q => tt("eq", q)).join(", ")}</div>`}
+    <button class="btn ${fits && !added ? "primary" : ""}" data-plan="${p.key}">${ic(added ? "check" : "plus")} ${t("use_template")}</button></div>`;
+}
+
 const matchQ = (e, q) => { const qq = q.trim().toLowerCase(); return !qq || Object.values(e.name).some(v => v.toLowerCase().includes(qq)); };
-export function filterEx({ cat, q, eqOnly, mu }) {
-  return EXERCISES.filter(e => (cat === "all" || e.cat === cat) && (mu === "all" || e.mu === mu) && (!eqOnly || canDo(e)) && matchQ(e, q));
+export function filterEx({ cat, q, eqOnly, mu, eqF = "all" }) {
+  return EXERCISES.filter(e => (cat === "all" || e.cat === cat) && (mu === "all" || e.mu === mu) && (eqF === "all" || e.eq.includes(eqF)) && (!eqOnly || canDo(e)) && matchQ(e, q));
 }
 // Auswahl für einen Block: „Passend“ = Aufwärm-/Dehnübungen für die Muskeln des Hauptteils, „Alle“ = alles
 export function pickList(pid, b) {
@@ -541,7 +610,7 @@ export function pickList(pid, b) {
 export function libGrid() {
   const list = filterEx(U);
   return `<div class="muted small count">${n(list.length)} ${t("results")}</div>` + (list.length
-    ? `<div class="grid2">${list.map(e => `<button class="ex-card" data-ex="${e.id}"><div class="gif">${gif(e.id, true)}</div>
+    ? `<div class="grid2">${list.map(e => `<button class="ex-card ${canDo(e) ? "" : "na"}" data-ex="${e.id}"><div class="gif">${gif(e.id, true)}${canDo(e) ? "" : `<span class="na-badge">${t("not_avail")}</span>`}</div>
         <div class="txt"><b>${esc(exName(e.id))}</b><small>${tt("mu", e.mu)} · ${tt("eq", e.eq[0])}</small></div></button>`).join("")}</div>`
     : `<div class="card empty small">${t("no_results")}</div>`);
 }

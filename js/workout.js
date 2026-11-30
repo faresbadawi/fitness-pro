@@ -27,14 +27,14 @@ function loadSet(i, set) {
   W.i = i; W.set = set; W.phase = "work"; W.running = false;
   const x = W.items[i];
   W.total = x.mode === "time" ? x.t : 0; W.left = W.total;
-  if (!W.vals[x.ex]) {
+  if (!W.vals[i]) {
     const last = lastSession(x.ex);
     // Gewicht: aus % vom Maximum, sonst wie beim letzten Mal, sonst wie im Programm
     const usePct = x.pct && maxFor(x.ex);
-    W.vals[x.ex] = { kg: usePct ? kgFor(x) : (last?.kg || x.kg), reps: x.reps };
+    W.vals[i] = { kg: usePct ? kgFor(x) : (last?.kg || x.kg), reps: x.reps };
     W.sugg = usePct ? null : suggestion(x, last);
   } else W.sugg = null;
-  W.kg = W.vals[x.ex].kg; W.reps = W.vals[x.ex].reps;
+  W.kg = W.vals[i].kg; W.reps = W.vals[i].reps;
 }
 
 // Letztes Training mit dieser Übung: schwerstes Gewicht, ob alle Ziele erreicht wurden, Gefühl
@@ -68,12 +68,12 @@ export function applySuggestion() {
   if (s.kind === "kg") W.kg = s.val;
   if (s.kind === "reps") W.reps = s.val;
   if (s.kind === "t") { W.total = W.left = s.val; x.t = s.val; }
-  W.vals[x.ex] = { kg: W.kg, reps: W.reps };
+  W.vals[W.i] = { kg: W.kg, reps: W.reps };
   W.sugg = null; persist();
 }
 export function adjust(k, step) {
   W[k] = Math.max(0, +(W[k] + step).toFixed(1));
-  W.vals[cur().ex] = { kg: W.kg, reps: W.reps }; persist();
+  W.vals[W.i] = { kg: W.kg, reps: W.reps }; persist();
 }
 
 /* ===== Satz erledigt → Pause → nächster Satz ===== */
@@ -85,7 +85,7 @@ export function setDone() {
     reps: x.mode === "reps" ? W.reps : 0, t: x.mode === "time" ? Math.max(0, held) : 0,
     kg: x.w ? W.kg : 0, target: x.mode === "time" ? x.t : x.reps
   });
-  W.running = false;
+  W.running = false; W.flash = Date.now();
   if (isLastSet()) { finish(); return; }
   buzz(60);
   if (x.rest > 0) {

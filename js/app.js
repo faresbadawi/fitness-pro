@@ -3,12 +3,12 @@ import { D, EX, save, uid, PRESETS, itemFromEx, replaceAll, resetAll, canDo, add
 import { EXERCISES } from "./data/exercises.js";
 import { setLang, t } from "./i18n.js";
 import { snd, buzz, unlockAudio } from "./sound.js";
-import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C } from "./views.js";
+import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
-import { toast, fmtClock } from "./ui.js";
+import { toast, fmtClock, fmtKg } from "./ui.js";
 
 const app = document.getElementById("app");
-let lastRoute = "";
+let lastRoute = "", lastRunKey = "";
 
 /* ===== Navigation ===== */
 function route() {
@@ -25,6 +25,7 @@ function applyLook() {
   root.dataset.look = s.theme; root.dataset.accent = s.accent;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", s.theme === "light" ? "#f4f4f5" : "#0b0b0c");
   document.title = t("app_name");
+  const rot = document.querySelector("#rotate p"); if (rot) rot.textContent = t("rotate");
 }
 
 function render() {
@@ -32,18 +33,37 @@ function render() {
   let r = route();
   if (!D.profile.onboarded && !r.v.startsWith("ob")) r = { v: "ob1", arg: "", full: "ob1" };
   if (r.v === "run" && !W.active) r = { v: "home", arg: "", full: "home" };
-  const same = r.full === lastRoute;
+  // Im Training: bei neuem Satz/Pause nach oben scrollen
+  const runKey = r.v === "run" ? `${W.i}-${W.phase}` : "";
+  const same = r.full === lastRoute && runKey === lastRunKey;
+  lastRunKey = runKey;
   const sc = app.querySelector(".scroll, .run, .ob, .done-wrap");
   const keep = same && sc ? sc.scrollTop : 0;
   const focusId = same ? document.activeElement?.id : null;
-  app.innerHTML = views[r.v](r.arg);
+  const html = views[r.v](r.arg);
+  app.innerHTML = html + sheet();
+  if (html.includes('class="burst"')) W.flash = 0;   // Abhak-Animation nur einmal zeigen
+  if (!same && r.full !== lastRoute) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); countUp(); }
+  if (U.sheetNew) { app.querySelector(".sheet")?.classList.add("in"); app.querySelector(".sheet-back")?.classList.add("in"); U.sheetNew = false; }
   const sc2 = app.querySelector(".scroll, .run, .ob, .done-wrap");
   if (sc2) sc2.scrollTop = keep;
   if (focusId) { const el = document.getElementById(focusId); if (el && el.tagName === "INPUT") { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { /* type=search */ } } }
   if (!same) U.confirm = null;
   lastRoute = r.full;
 }
-window.addEventListener("hashchange", () => { U.confirm = null; render(); });
+window.addEventListener("hashchange", () => { U.confirm = null; U.sheet = null; render(); });
+// Zahlen auf dem Dashboard hochzählen
+function countUp() {
+  const els = [...app.querySelectorAll("[data-count]")];
+  if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+    for (const el of els) { const v = +el.dataset.count * e; el.textContent = +el.dataset.count >= 10000 ? fmtKg(v) : Math.round(v); }
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 /* ===== Hilfen ===== */
 const curProg = () => { const r = route(); return D.programs.find(p => p.id === (r.v === "edit" ? r.arg : r.arg.split("/")[0])); };
@@ -87,7 +107,7 @@ function suggest(p, block, cat, k) {
 }
 
 /* ===== Klicks ===== */
-const SEL = "[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump]";
+const SEL = "[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("click", e => {
   const el = e.target.closest(SEL);
@@ -99,10 +119,15 @@ document.addEventListener("click", e => {
   const p = curProg();
   let rerender = true;
 
+  if (d.closesheet !== undefined) { U.sheet = null; render(); return; }
   if (d.go !== undefined) { go(d.go); return; }
   if (d.back !== undefined) { if (d.back === "back") history.length > 1 ? history.back() : go("library"); else go(d.back); return; }
 
-  if (d.lang) { D.settings.lang = d.lang; }
+  if (d.sheet) { U.sheet = d.sheet; U.sheetNew = true; }
+  else if (d.goalf) U.goalF = d.goalf;
+  else if (d.eqf) { U.eqF = d.eqf; if (d.eqf !== "all" && !D.profile.eq.includes(d.eqf)) U.eqOnly = false; }
+  else if (d.addeq) { if (!D.profile.eq.includes(d.addeq)) D.profile.eq.push(d.addeq); D.profile.preset = "custom"; toast(t("added")); }
+  else if (d.lang) { D.settings.lang = d.lang; }
   else if (d.preset) { D.profile.preset = d.preset; D.profile.eq = PRESETS[d.preset].slice(); }
   else if (d.eq) { const q = D.profile.eq; D.profile.eq = q.includes(d.eq) ? q.filter(x => x !== d.eq) : [...q, d.eq]; D.profile.preset = "custom"; }
   else if (d.goal) D.profile.goal = d.goal;
@@ -195,6 +220,61 @@ function action(a, el, p) {
       resetAll(); discard(); U.confirm = null; go("ob1"); return false;
   }
 }
+
+/* ===== Drag & Drop im Programm-Editor (Maus und Finger) ===== */
+let drag = null;
+document.addEventListener("pointerdown", e => {
+  const h = e.target.closest("[data-drag]"); if (!h) return;
+  const card = h.closest(".ex-edit"), sc = card?.closest(".scroll"); if (!sc) return;
+  e.preventDefault();
+  const r = card.getBoundingClientRect();
+  const ph = document.createElement("div"); ph.className = "drag-ph"; ph.style.height = r.height + "px";
+  card.parentNode.insertBefore(ph, card);
+  Object.assign(card.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", zIndex: 50, pointerEvents: "none" });
+  card.classList.add("dragging");
+  drag = { card, ph, sc, dy: e.clientY - r.top, y: e.clientY };
+  drag.timer = setInterval(autoScroll, 16);
+  snd.tap(); buzz(15);
+});
+function placeHolder() {
+  const { sc, ph, y } = drag;
+  const targets = [...sc.querySelectorAll(".ex-edit:not(.dragging), .blk-end")];
+  const tgt = targets.find(el => { const r = el.getBoundingClientRect(); return y < r.top + r.height / 2; });
+  if (tgt && tgt.previousElementSibling !== ph) tgt.parentNode.insertBefore(ph, tgt);
+}
+function autoScroll() {
+  if (!drag) return;
+  const r = drag.sc.getBoundingClientRect();
+  if (drag.y < r.top + 70) drag.sc.scrollTop -= 9;
+  else if (drag.y > r.bottom - 150) drag.sc.scrollTop += 9;
+  placeHolder();
+}
+document.addEventListener("pointermove", e => {
+  if (!drag) return;
+  drag.y = e.clientY; drag.card.style.top = (e.clientY - drag.dy) + "px";
+  placeHolder();
+});
+function endDrag() {
+  if (!drag) return;
+  const { card, ph, sc } = drag; clearInterval(drag.timer); drag = null;
+  ph.replaceWith(card); card.removeAttribute("style"); card.classList.remove("dragging");
+  const p = curProg(); if (!p) return render();
+  // Neue Reihenfolge aus dem DOM lesen; der Block ergibt sich aus der Überschrift darüber
+  const items = []; let b = "warm";
+  for (const el of sc.children) {
+    if (el.classList.contains("blk")) b = el.dataset.b;
+    else if (el.classList.contains("ex-edit")) items.push({ ...p.items[+el.dataset.idx], b });
+  }
+  if (items.length === p.items.length) p.items = items;
+  save(); snd.toggle(); render();
+}
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
+
+/* ===== Zoom sperren, Handy hochkant ===== */
+document.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener("keydown", e => { if (e.key === "Escape" && U.sheet) { U.sheet = null; render(); } });
+if (matchMedia("(pointer: coarse) and (max-width: 600px)").matches) screen.orientation?.lock?.("portrait").catch(() => {});
 
 /* ===== Eingaben ===== */
 document.addEventListener("input", e => {

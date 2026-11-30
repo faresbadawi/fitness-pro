@@ -339,6 +339,24 @@ const tr = {
         back: "Sırt", chest: "Göğüs", shoulders: "Omuzlar", neck: "Boyun", "inner thighs": "İç bacak", spine: "Omurga" }
 };
 
+// Version 1.2
+Object.assign(de, { g_power: "Schnellkraft & Sport", for_you: "Für dich empfohlen", all_goals: "Alle Ziele",
+  week_goal: "Wochenziel", goal_of: "{a} von {b} Trainings", activity: "Aktivität der letzten 7 Tage", min_short: "Min",
+  not_avail: "Nicht bei dir", not_avail_hint: "Dieses Gerät hast du nicht.", add_eq: "Zu meinen Geräten hinzufügen", eq_filter: "Geräte",
+  rotate: "Bitte drehe dein Handy hochkant.", drag_hint: "Zum Verschieben am Griff ziehen", plan_this_day: "Geplant am {d}", close: "Schließen" });
+Object.assign(en, { g_power: "Power & sports", for_you: "Recommended for you", all_goals: "All goals",
+  week_goal: "Weekly goal", goal_of: "{a} of {b} workouts", activity: "Activity in the last 7 days", min_short: "min",
+  not_avail: "Not available", not_avail_hint: "You don't have this equipment.", add_eq: "Add to my equipment", eq_filter: "Equipment",
+  rotate: "Please turn your phone upright.", drag_hint: "Drag the handle to reorder", plan_this_day: "Planned on {d}", close: "Close" });
+Object.assign(ar, { g_power: "القوة السريعة والرياضة", for_you: "موصى به لك", all_goals: "كل الأهداف",
+  week_goal: "هدف الأسبوع", goal_of: "{a} من {b} تمارين", activity: "النشاط في آخر ٧ أيام", min_short: "د",
+  not_avail: "غير متوفر لديك", not_avail_hint: "ليس لديك هذا الجهاز.", add_eq: "أضف إلى معداتي", eq_filter: "المعدات",
+  rotate: "يرجى تدوير الهاتف عموديًا.", drag_hint: "اسحب المقبض لتغيير الترتيب", plan_this_day: "المخطط يوم {d}", close: "إغلاق" });
+Object.assign(tr, { g_power: "Güç ve spor", for_you: "Sana önerilenler", all_goals: "Tüm hedefler",
+  week_goal: "Haftalık hedef", goal_of: "{b} antrenmandan {a}", activity: "Son 7 gündeki aktivite", min_short: "dk",
+  not_avail: "Sende yok", not_avail_hint: "Bu ekipmana sahip değilsin.", add_eq: "Ekipmanlarıma ekle", eq_filter: "Ekipman",
+  rotate: "Lütfen telefonunu dik tut.", drag_hint: "Sıralamak için tutamaçtan sürükle", plan_this_day: "{d} için planlanan", close: "Kapat" });
+
 export const LANGS = { de, en, ar, tr };
 export const LANG_LIST = [["de", "Deutsch", "German"], ["en", "English", "English"], ["ar", "العربية", "Arabic"], ["tr", "Türkçe", "Turkish"]];
 let cur = "de";

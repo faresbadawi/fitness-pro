@@ -1,5 +1,5 @@
 // Offline-Speicher. Nach Änderungen VERSION erhöhen (oder tools/update-sw.mjs ausführen).
-const VERSION = "fp-v4";
+const VERSION = "fp-v5";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/fonts.css",
   "js/app.js", "js/views.js", "js/workout.js", "js/store.js", "js/plans.js", "js/i18n.js", "js/sound.js", "js/ui.js", "js/data/exercises.js",

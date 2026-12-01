@@ -170,7 +170,7 @@ document.addEventListener("click", e => {
   }
   else if (d.plan) {
     const created = addPlan(planByKey(d.plan)); save(); toast(t("template_added"));
-    go(created.length === 1 ? "edit/" + created[0].id : "programs"); return;
+    U.ptab = "mine"; go(created.length === 1 ? "prog/" + created[0].id : "programs"); return;
   }
   else if (d.day && p) { const k = +d.day; p.days = (p.days || []).includes(k) ? p.days.filter(x => x !== k) : [...(p.days || []), k].sort(); }
   else if (d.dayprog) { const [pid, i] = d.dayprog.split("|"); const pp = D.programs.find(x => x.id === pid); const k = +i; if (pp) pp.days = (pp.days || []).includes(k) ? pp.days.filter(x => x !== k) : [...(pp.days || []), k].sort(); }
@@ -327,6 +327,8 @@ setInterval(() => {
   const clk = document.getElementById("clk"), arc = document.getElementById("ringArc"), el = document.getElementById("elapsed");
   if (clk && W.running) clk.textContent = fmtClock(W.left);
   if (arc && W.running) arc.setAttribute("stroke-dashoffset", RING_C * (1 - W.left / W.total));
+  const tb = document.getElementById("tbar");
+  if (tb && W.running && W.total) tb.style.width = (100 * (1 - W.left / W.total)).toFixed(1) + "%";
   if (el) el.textContent = fmtClock((Date.now() - W.start) / 1000);
 }, 100);
 

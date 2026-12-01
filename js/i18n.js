@@ -378,6 +378,27 @@ Object.assign(tr, { tab_mine: "Benim", tab_discover: "Keşfet", filter: "Filtre"
   finish_set: "Tamam", info: "Nasıl yapılır", list: "Antrenman akışı", skip_rest: "Dinlenmeyi atla", plan_take: "Bu planı kullan", plan_taken: "Zaten eklendi",
   workouts_n: "{n} antrenman günü", per_week_short: "Haftada {n}×", category: "Kategori", muscle_group: "Kas grubu", all: "Tümü",
   sets_reps: "{s} set · {r}", round_x: "Tur {n}", start_now: "Şimdi başla", details: "Detaylar", exercises_lbl: "Egzersizler", tap_edit: "Düzenlemek için dokun" });
+// Version 3.0 (Sport-Konzept)
+Object.assign(de, { nav_home: "Heute", nav_programs: "Pläne", nav_library: "Übungen", ready: "Bereit?", view_ex: "Übungen ansehen",
+  last_ex: "Letzte Übung", then_done: "Danach bist du fertig", rest_then: "Pause, dann Satz {n}", breathe: "Durchatmen", next_ex: "Nächste Übung",
+  workout_over: "Training beendet", set_of: "Satz {a} von {b}", set_fin: "Satz fertig", go_on: "Weiter", start_n: "Start {n} s", running_tap: "Läuft · tippen zum Anhalten",
+  paused_tap: "Angehalten", this_week_n: "Diese Woche · {a} von {b}", weeks: "Wochen", month: "Monat", streak: "Serie", prs_short: "Rekorde",
+  planned_for: "Geplant für {d}", pick_workout: "Training wählen", overview: "Übersicht", sec_short: "s", start_big: "Start", done_short: "Fertig" });
+Object.assign(en, { nav_home: "Today", nav_programs: "Plans", nav_library: "Exercises", ready: "Ready?", view_ex: "View exercises",
+  last_ex: "Last exercise", then_done: "Then you're done", rest_then: "Rest, then set {n}", breathe: "Breathe", next_ex: "Next exercise",
+  workout_over: "Workout complete", set_of: "Set {a} of {b}", set_fin: "Set done", go_on: "Continue", start_n: "Start {n} s", running_tap: "Running · tap to pause",
+  paused_tap: "Paused", this_week_n: "This week · {a} of {b}", weeks: "Weeks", month: "Month", streak: "Streak", prs_short: "Records",
+  planned_for: "Planned for {d}", pick_workout: "Choose workout", overview: "Overview", sec_short: "s", start_big: "Start", done_short: "Done" });
+Object.assign(ar, { nav_home: "اليوم", nav_programs: "الخطط", nav_library: "التمارين", ready: "جاهز؟", view_ex: "عرض التمارين",
+  last_ex: "آخر تمرين", then_done: "بعدها تنتهي", rest_then: "راحة، ثم المجموعة {n}", breathe: "تنفّس", next_ex: "التمرين التالي",
+  workout_over: "انتهى التدريب", set_of: "المجموعة {a} من {b}", set_fin: "انتهت المجموعة", go_on: "متابعة", start_n: "ابدأ {n} ث", running_tap: "يعمل · اضغط للإيقاف",
+  paused_tap: "متوقف", this_week_n: "هذا الأسبوع · {a} من {b}", weeks: "أسابيع", month: "الشهر", streak: "سلسلة", prs_short: "أرقام قياسية",
+  planned_for: "مخطط ليوم {d}", pick_workout: "اختر تدريباً", overview: "نظرة عامة", sec_short: "ث", start_big: "ابدأ", done_short: "تم" });
+Object.assign(tr, { nav_home: "Bugün", nav_programs: "Planlar", nav_library: "Egzersizler", ready: "Hazır mısın?", view_ex: "Egzersizleri gör",
+  last_ex: "Son egzersiz", then_done: "Sonra bitiyor", rest_then: "Dinlen, sonra {n}. set", breathe: "Nefes al", next_ex: "Sonraki egzersiz",
+  workout_over: "Antrenman bitti", set_of: "Set {a} / {b}", set_fin: "Set tamam", go_on: "Devam", start_n: "Başlat {n} sn", running_tap: "Çalışıyor · durdurmak için dokun",
+  paused_tap: "Durduruldu", this_week_n: "Bu hafta · {a} / {b}", weeks: "Hafta", month: "Ay", streak: "Seri", prs_short: "Rekorlar",
+  planned_for: "{d} için planlandı", pick_workout: "Antrenman seç", overview: "Genel bakış", sec_short: "sn", start_big: "Başla", done_short: "Bitti" });
 de.eq.vest = "Gewichtsweste / Zusatzgewicht"; en.eq.vest = "Weighted vest / extra weight"; ar.eq.vest = "سترة أوزان / وزن إضافي"; tr.eq.vest = "Ağırlık yeleği / ek ağırlık";
 
 export const LANGS = { de, en, ar, tr };

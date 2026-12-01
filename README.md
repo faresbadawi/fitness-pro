@@ -1,17 +1,18 @@
 # Fitness Pro
 
-Fitness-App als Web-App (PWA) in **Deutsch, Englisch, Arabisch und Türkisch** (Arabisch von rechts nach links). Läuft im Browser, lässt sich auf Android und iPhone installieren und funktioniert nach dem ersten Öffnen offline. Design wie Judo Pro Timer: dunkel, Rot oder Gold.
+Fitness-App als Web-App (PWA) in **Deutsch, Englisch, Arabisch und Türkisch** (Arabisch von rechts nach links). Läuft im Browser, lässt sich auf Android und iPhone installieren und funktioniert nach dem ersten Öffnen offline. Version 2.0: sportliches, minimalistisches Design (Schrift Barlow, lokal eingebunden), dunkel oder hell, Rot oder Gold. Nichts scrollt seitlich; eigene Layouts für Handy (nur hochkant), Tablet hochkant/quer und PC.
 
 ## Was die App kann
 
 - **Einrichtung:** Sprache → Name, Körpergewicht, Größe → Geräte (ohne Geräte / Zuhause / Fitnessstudio oder einzeln) → Ziel und Erfahrung → „Geschafft!“ mit einem ersten passenden Programm.
-- **Bibliothek:** 300 Übungen mit animierten GIFs aus allen Bereichen: Aufwärmen, Dehnen, Körpergewicht, Kurzhanteln, Langhantel/SZ, Kettlebell, Widerstandsband, Kabelzug, Maschinen, Medizinball, Explosivkraft. Suche, Filter nach Art und Muskelgruppe, „Nur meine Geräte“.
+- **Bibliothek:** 336 Übungen mit animierten 3D-Figuren (ExerciseDB, auf 360 px hochgerechnet und nachgeschärft, als WebP), inkl. Gewichtsweste/Zusatzgewicht, aus allen Bereichen: Aufwärmen, Dehnen, Körpergewicht, Kurzhanteln, Langhantel/SZ, Kettlebell, Widerstandsband, Kabelzug, Maschinen, Medizinball, Explosivkraft. Suche, Filter nach Art und Muskelgruppe, „Nur meine Geräte“.
 - **Übungsdetail:** GIF, Zielmuskeln, Anleitung, eigene Entwicklung als Kurve, Verlauf, „Zu Programm hinzufügen“.
 - **Trainingspläne:** 13 Pläne nach bewährten Vorbildern (Einsteiger-Kraft 5×5 wie StrongLifts, Push/Pull/Beine, Oberkörper/Unterkörper wie PHUL, Maximalkraft 5×3, Explosivkraft, Körpergewicht wie die Reddit-Routine, Kurzhanteln zuhause, Maschinen-Einsteiger, Kettlebell, Band, HIIT, Bauch, Mobilität). Jeder Trainingstag hat Aufwärmen, Hauptteil und Cooldown.
 - **Maximalwerte (1RM):** eintragen oder aus dem Verlauf schätzen lassen (Epley-Formel); Pläne rechnen das Trainingsgewicht als % vom Maximum.
 - **Wochenplan:** auf dem Startbildschirm; jeden Tag antippen und Trainings zuordnen.
 - **Programme:** eigene Programme und übernommene Pläne. Blöcke Aufwärmen / Hauptteil / Abwärmen. Jede Übung nach **Wiederholungen oder Zeit**, optional **mit Zusatzgewicht**, dazu Sätze und Pause. Trainingstage pro Woche. „Aufwärmen vorschlagen“.
-- **Training:** Satz-Tabelle, Gewicht und Wiederholungen anpassen, Hinweise zur Gewichtswahl, **Pausen-Uhr** mit ±15 s, Zeit-Übungen mit eigener Uhr, Übung überspringen, Ablauf-Liste mit Bildern (antippen springt zur Übung), Piepton bei 3-2-1, Vibration, Bildschirm bleibt an. **Steigerungsvorschlag**, wenn beim letzten Mal alles geschafft wurde und es nicht „Schwer“ war. Ende mit Zusammenfassung, neuen Bestwerten und „Wie war's?“.
+- **Supersätze:** im Editor zwei oder mehr Übungen verbinden; im Training wechseln sie sich ab (A1 → B1 → Pause → A2 → B2 …).
+- **Training:** Fokus-Ansicht mit großem Bild, Kacheln für kg und Wiederholungen, einem großen „Satz erledigt“, Zeit-Übungen per Antippen des Kreises; Satz-Tabelle, Gewicht und Wiederholungen anpassen, Hinweise zur Gewichtswahl, **Pausen-Uhr** mit ±15 s, Zeit-Übungen mit eigener Uhr, Übung überspringen, Ablauf-Liste mit Bildern (antippen springt zur Übung), Piepton bei 3-2-1, Vibration, Bildschirm bleibt an. **Steigerungsvorschlag**, wenn beim letzten Mal alles geschafft wurde und es nicht „Schwer“ war. Ende mit Zusammenfassung, neuen Bestwerten und „Wie war's?“.
 - **Fortschritt:** Volumen und Trainings pro Woche/Monat, Muskelgruppen, pro Programm, Bestwerte, Körpergewicht-Kurve.
 - **Einstellungen** (Zahnrad oben rechts): Sprache, Hell/Dunkel, Rot/Gold, Tippgeräusche, Vibration, Bildschirm anlassen, Maximalwerte, Sicherung speichern/laden, alles löschen. Trainings im Verlauf lassen sich löschen.
 
@@ -31,8 +32,9 @@ Kein Build-Schritt nötig (reines HTML/CSS/JavaScript mit ES-Modulen).
 1. `tools/exercisedb-selected.json` und `tools/exercisedb-selected-2.json` enthalten die ausgewählten Übungen aus ExerciseDB.
 2. Namen und Anleitungen stehen in `tools/translations-*.txt` (eine Zeile pro Übung; `translations-tr-*` ergänzt Türkisch für die ersten 160).
 3. Die Trainingspläne stehen in `js/plans.js`.
-4. `python3 tools/build-exercises.py` erzeugt daraus `js/data/exercises.js`.
-5. GIFs liegen unter `assets/gif/<id>.gif`.
+4. `python3 tools/upscale-anim.py` rechnet neue GIFs aus `assets/gif/` in scharfe 360-px-WebP-Animationen (`assets/anim/`) um.
+5. `python3 tools/build-exercises.py` erzeugt daraus `js/data/exercises.js`.
+6. Original-GIFs liegen unter `assets/gif/<id>.gif`, die App nutzt `assets/anim/<id>.webp`.
 
 ## Veröffentlichen
 

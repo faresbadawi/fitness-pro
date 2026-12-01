@@ -4,7 +4,7 @@ import { PLANS } from "./plans.js";
 
 const KEY = "fitnesspro.v1";
 export const EX = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
-export const ALL_EQ = ["body", "db", "bb", "kb", "band", "bar", "bench", "cable", "mach", "rope", "mb", "ball"];
+export const ALL_EQ = ["body", "db", "bb", "kb", "band", "vest", "bar", "bench", "cable", "mach", "rope", "mb", "ball"];
 export const PRESETS = { none: ["body"], home: ["body", "db", "band", "bar", "kb", "rope"], gym: ALL_EQ.slice() };
 
 const fresh = () => ({

@@ -357,6 +357,29 @@ Object.assign(tr, { g_power: "Güç ve spor", for_you: "Sana önerilenler", all_
   not_avail: "Sende yok", not_avail_hint: "Bu ekipmana sahip değilsin.", add_eq: "Ekipmanlarıma ekle", eq_filter: "Ekipman",
   rotate: "Lütfen telefonunu dik tut.", drag_hint: "Sıralamak için tutamaçtan sürükle", plan_this_day: "{d} için planlanan", close: "Kapat" });
 
+// Version 2.0
+Object.assign(de, { tab_mine: "Meine", tab_discover: "Entdecken", filter: "Filter", reset_filter: "Zurücksetzen", show_n: "{n} Übungen anzeigen",
+  superset: "Supersatz", link_ss: "Supersatz mit nächster Übung", unlink_ss: "Supersatz lösen", tap_start: "Zum Starten tippen",
+  finish_set: "Fertig", info: "Anleitung", list: "Ablauf", skip_rest: "Pause überspringen", plan_take: "Plan übernehmen", plan_taken: "Bereits übernommen",
+  workouts_n: "{n} Trainingstage", per_week_short: "{n}× / Woche", category: "Kategorie", muscle_group: "Muskelgruppe", all: "Alle",
+  sets_reps: "{s} Sätze · {r}", round_x: "Runde {n}", start_now: "Jetzt starten", details: "Details", exercises_lbl: "Übungen", tap_edit: "Antippen zum Bearbeiten" });
+Object.assign(en, { tab_mine: "Mine", tab_discover: "Discover", filter: "Filter", reset_filter: "Reset", show_n: "Show {n} exercises",
+  superset: "Superset", link_ss: "Superset with next exercise", unlink_ss: "Remove superset", tap_start: "Tap to start",
+  finish_set: "Done", info: "Instructions", list: "Workout plan", skip_rest: "Skip rest", plan_take: "Use this plan", plan_taken: "Already added",
+  workouts_n: "{n} training days", per_week_short: "{n}× / week", category: "Category", muscle_group: "Muscle group", all: "All",
+  sets_reps: "{s} sets · {r}", round_x: "Round {n}", start_now: "Start now", details: "Details", exercises_lbl: "Exercises", tap_edit: "Tap to edit" });
+Object.assign(ar, { tab_mine: "برامجي", tab_discover: "اكتشف", filter: "تصفية", reset_filter: "إعادة ضبط", show_n: "عرض {n} تمرين",
+  superset: "سوبر ست", link_ss: "سوبر ست مع التمرين التالي", unlink_ss: "إلغاء السوبر ست", tap_start: "اضغط للبدء",
+  finish_set: "تم", info: "طريقة الأداء", list: "خطة التمرين", skip_rest: "تخطَّ الراحة", plan_take: "استخدم هذه الخطة", plan_taken: "تمت إضافتها",
+  workouts_n: "{n} أيام تدريب", per_week_short: "{n}× أسبوعيًا", category: "الفئة", muscle_group: "مجموعة العضلات", all: "الكل",
+  sets_reps: "{s} مجموعات · {r}", round_x: "الجولة {n}", start_now: "ابدأ الآن", details: "التفاصيل", exercises_lbl: "التمارين", tap_edit: "اضغط للتعديل" });
+Object.assign(tr, { tab_mine: "Benim", tab_discover: "Keşfet", filter: "Filtre", reset_filter: "Sıfırla", show_n: "{n} egzersizi göster",
+  superset: "Süper set", link_ss: "Sonraki egzersizle süper set", unlink_ss: "Süper seti kaldır", tap_start: "Başlatmak için dokun",
+  finish_set: "Tamam", info: "Nasıl yapılır", list: "Antrenman akışı", skip_rest: "Dinlenmeyi atla", plan_take: "Bu planı kullan", plan_taken: "Zaten eklendi",
+  workouts_n: "{n} antrenman günü", per_week_short: "Haftada {n}×", category: "Kategori", muscle_group: "Kas grubu", all: "Tümü",
+  sets_reps: "{s} set · {r}", round_x: "Tur {n}", start_now: "Şimdi başla", details: "Detaylar", exercises_lbl: "Egzersizler", tap_edit: "Düzenlemek için dokun" });
+de.eq.vest = "Gewichtsweste / Zusatzgewicht"; en.eq.vest = "Weighted vest / extra weight"; ar.eq.vest = "سترة أوزان / وزن إضافي"; tr.eq.vest = "Ağırlık yeleği / ek ağırlık";
+
 export const LANGS = { de, en, ar, tr };
 export const LANG_LIST = [["de", "Deutsch", "German"], ["en", "English", "English"], ["ar", "العربية", "Arabic"], ["tr", "Türkçe", "Turkish"]];
 let cur = "de";

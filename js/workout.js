@@ -8,7 +8,29 @@ let onChange = () => {};
 export function onWorkoutChange(fn) { onChange = fn; }
 
 export const cur = () => W.items[W.i];
-export const isLastSet = () => W.i === W.items.length - 1 && W.set >= cur().sets;
+
+/* ===== Supersätze =====
+   Übungen mit derselben ss-Kennung direkt hintereinander bilden einen Supersatz:
+   A1 → B1 → Pause → A2 → B2 → Pause … */
+export function groupOf(i, items = W.items) {
+  const ss = items[i]?.ss;
+  if (!ss) return [i];
+  let a = i, b = i;
+  while (a > 0 && items[a - 1].ss === ss) a--;
+  while (b < items.length - 1 && items[b + 1].ss === ss) b++;
+  return Array.from({ length: b - a + 1 }, (_, k) => a + k);
+}
+// Nächster Schritt nach dem aktuellen Satz: {i, set, rest}; i >= Länge heißt: fertig
+export function nextPos(i = W.i, set = W.set) {
+  const g = groupOf(i), items = W.items;
+  if (g.length > 1) {
+    for (const k of g.slice(g.indexOf(i) + 1)) if (items[k].sets >= set) return { i: k, set, rest: false };
+    const nxt = g.find(k => items[k].sets >= set + 1);
+    if (nxt !== undefined) return { i: nxt, set: set + 1, rest: true };
+    return { i: g[g.length - 1] + 1, set: 1, rest: true };
+  }
+  return set < items[i].sets ? { i, set: set + 1, rest: true } : { i: i + 1, set: 1, rest: true };
+}
 
 /* ===== Start und Satzwechsel ===== */
 export function startWorkout(prog) {
@@ -86,30 +108,33 @@ export function setDone() {
     kg: x.w ? W.kg : 0, target: x.mode === "time" ? x.t : x.reps
   });
   W.running = false; W.flash = Date.now();
-  if (isLastSet()) { finish(); return; }
+  const np = nextPos();
+  if (np.i >= W.items.length) { finish(); return; }
+  W.next = np;
   buzz(60);
-  if (x.rest > 0) {
+  if (np.rest && x.rest > 0) {
     W.phase = "rest"; W.total = x.rest; startClock(x.rest);
     snd.rest();
   } else nextSet();
   persist();
 }
 export function nextSet() {
-  const x = cur();
-  const sameEx = W.set < x.sets;
-  if (sameEx) loadSet(W.i, W.set + 1); else loadSet(W.i + 1, 1);
+  const np = W.next || nextPos();
+  W.next = null;
+  if (np.i >= W.items.length) { finish(); return; }
+  loadSet(np.i, np.set);
   snd.go(); buzz(200);
   persist();
 }
 export function skipExercise() {
-  W.running = false;
+  W.running = false; W.next = null;
   if (W.i >= W.items.length - 1) { finish(); return; }
   loadSet(W.i + 1, 1); persist();
 }
 // Zu einer bestimmten Übung springen (aus der Ablauf-Liste)
 export function jumpTo(i) {
   if (i < 0 || i >= W.items.length) return;
-  W.running = false; loadSet(i, 1); persist();
+  W.running = false; W.next = null; loadSet(i, 1); persist();
 }
 // Sätze einer Übung, die in diesem Training schon erledigt sind
 export const doneSets = i => W.logs.filter(l => l.i === i).length;

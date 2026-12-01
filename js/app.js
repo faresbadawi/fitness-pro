@@ -37,7 +37,7 @@ function render() {
   const runKey = r.v === "run" ? `${W.i}-${W.phase}` : "";
   const same = r.full === lastRoute && runKey === lastRunKey;
   lastRunKey = runKey;
-  const sc = app.querySelector(".scroll, .run, .ob, .done-wrap");
+  const sc = app.querySelector(".page, .run, .ob, .done");
   const keep = same && sc ? sc.scrollTop : 0;
   const focusId = same ? document.activeElement?.id : null;
   const html = views[r.v](r.arg);
@@ -45,13 +45,13 @@ function render() {
   if (html.includes('class="burst"')) W.flash = 0;   // Abhak-Animation nur einmal zeigen
   if (!same && r.full !== lastRoute) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); countUp(); }
   if (U.sheetNew) { app.querySelector(".sheet")?.classList.add("in"); app.querySelector(".sheet-back")?.classList.add("in"); U.sheetNew = false; }
-  const sc2 = app.querySelector(".scroll, .run, .ob, .done-wrap");
+  const sc2 = app.querySelector(".page, .run, .ob, .done");
   if (sc2) sc2.scrollTop = keep;
   if (focusId) { const el = document.getElementById(focusId); if (el && el.tagName === "INPUT") { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { /* type=search */ } } }
   if (!same) U.confirm = null;
   lastRoute = r.full;
 }
-window.addEventListener("hashchange", () => { U.confirm = null; U.sheet = null; render(); });
+window.addEventListener("hashchange", () => { U.confirm = null; U.sheet = null; U.open = null; render(); });
 // Zahlen auf dem Dashboard hochzählen
 function countUp() {
   const els = [...app.querySelectorAll("[data-count]")];
@@ -72,6 +72,21 @@ function addItem(p, ex, b) {
   let at = 0;
   for (let k = p.items.length - 1; k >= 0; k--) if (order[p.items[k].b] <= order[b]) { at = k + 1; break; }
   p.items.splice(at, 0, itemFromEx(ex, b));
+}
+// Supersatz: Übung i mit i+1 verbinden bzw. trennen
+function linkSuperset(p, i) {
+  const it = p.items, a = it[i], b = it[i + 1];
+  if (!a || !b) {}
+  else if (a.ss && a.ss === b.ss) {
+    const old = a.ss, nid = uid();
+    for (let k = i + 1; k < it.length && it[k].ss === old; k++) it[k].ss = nid;
+  } else {
+    const id = a.ss || uid(); a.ss = id;
+    if (b.ss) { const old = b.ss; for (let k = i + 1; k < it.length && it[k].ss === old; k++) it[k].ss = id; } else b.ss = id;
+  }
+  // Gruppen mit nur einer Übung auflösen
+  const cnt = {}; it.forEach(x => { if (x.ss) cnt[x.ss] = (cnt[x.ss] || 0) + 1; });
+  it.forEach(x => { if (x.ss && cnt[x.ss] < 2) delete x.ss; });
 }
 function parseStep(v) {
   const neg = v.startsWith("-"), parts = v.replace(/^-/, "").split("|");
@@ -107,7 +122,7 @@ function suggest(p, block, cat, k) {
 }
 
 /* ===== Klicks ===== */
-const SEL = "[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump]";
+const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("click", e => {
   const el = e.target.closest(SEL);
@@ -124,6 +139,17 @@ document.addEventListener("click", e => {
   if (d.back !== undefined) { if (d.back === "back") history.length > 1 ? history.back() : go("library"); else go(d.back); return; }
 
   if (d.sheet) { U.sheet = d.sheet; U.sheetNew = true; }
+  else if (d.ptab) U.ptab = d.ptab;
+  else if (d.open !== undefined) U.open = U.open === +d.open ? null : +d.open;
+  else if (d.ss !== undefined && p) linkSuperset(p, +d.ss);
+  else if (d.clearf) {
+    const k = d.clearf;
+    if (k === "cat" || k === "all") U.cat = "all";
+    if (k === "mu" || k === "all") U.mu = "all";
+    if (k === "eqf" || k === "all") U.eqF = "all";
+    if (k === "eqonly") U.eqOnly = false;
+    if (k === "all") U.eqOnly = true;
+  }
   else if (d.goalf) U.goalF = d.goalf;
   else if (d.eqf) { U.eqF = d.eqf; if (d.eqf !== "all" && !D.profile.eq.includes(d.eqf)) U.eqOnly = false; }
   else if (d.addeq) { if (!D.profile.eq.includes(d.addeq)) D.profile.eq.push(d.addeq); D.profile.preset = "custom"; toast(t("added")); }
@@ -172,7 +198,7 @@ document.addEventListener("click", e => {
   else if (d.tog) D.settings[d.tog] = !D.settings[d.tog];
   else if (d.set) { const [k, v] = d.set.split("|"); D.settings[k] = v; }
   else if (d.radj) adjustRest(+d.radj);
-  else if (d.jump) jumpTo(+d.jump);
+  else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
   else if (d.delh) {
     if (U.confirm !== "h" + d.delh) U.confirm = "h" + d.delh;
     else { D.history = D.history.filter(h => h.id !== d.delh); U.confirm = null; toast(t("deleted")); }
@@ -225,28 +251,29 @@ function action(a, el, p) {
 let drag = null;
 document.addEventListener("pointerdown", e => {
   const h = e.target.closest("[data-drag]"); if (!h) return;
-  const card = h.closest(".ex-edit"), sc = card?.closest(".scroll"); if (!sc) return;
+  const card = h.closest(".ex-card"), sc = card?.closest(".wrap"), scroller = card?.closest(".page"); if (!sc) return;
   e.preventDefault();
   const r = card.getBoundingClientRect();
   const ph = document.createElement("div"); ph.className = "drag-ph"; ph.style.height = r.height + "px";
   card.parentNode.insertBefore(ph, card);
   Object.assign(card.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", zIndex: 50, pointerEvents: "none" });
   card.classList.add("dragging");
-  drag = { card, ph, sc, dy: e.clientY - r.top, y: e.clientY };
+  drag = { card, ph, sc, scroller, dy: e.clientY - r.top, y: e.clientY };
+  sc.querySelectorAll(".ss-link").forEach(x => x.style.visibility = "hidden");
   drag.timer = setInterval(autoScroll, 16);
   snd.tap(); buzz(15);
 });
 function placeHolder() {
   const { sc, ph, y } = drag;
-  const targets = [...sc.querySelectorAll(".ex-edit:not(.dragging), .blk-end")];
+  const targets = [...sc.querySelectorAll(".ex-card:not(.dragging), .blk-end")];
   const tgt = targets.find(el => { const r = el.getBoundingClientRect(); return y < r.top + r.height / 2; });
   if (tgt && tgt.previousElementSibling !== ph) tgt.parentNode.insertBefore(ph, tgt);
 }
 function autoScroll() {
   if (!drag) return;
-  const r = drag.sc.getBoundingClientRect();
-  if (drag.y < r.top + 70) drag.sc.scrollTop -= 9;
-  else if (drag.y > r.bottom - 150) drag.sc.scrollTop += 9;
+  const r = drag.scroller.getBoundingClientRect();
+  if (drag.y < r.top + 70) drag.scroller.scrollTop -= 9;
+  else if (drag.y > r.bottom - 150) drag.scroller.scrollTop += 9;
   placeHolder();
 }
 document.addEventListener("pointermove", e => {
@@ -263,9 +290,9 @@ function endDrag() {
   const items = []; let b = "warm";
   for (const el of sc.children) {
     if (el.classList.contains("blk")) b = el.dataset.b;
-    else if (el.classList.contains("ex-edit")) items.push({ ...p.items[+el.dataset.idx], b });
+    else if (el.classList.contains("ex-card")) items.push({ ...p.items[+el.dataset.idx], b });
   }
-  if (items.length === p.items.length) p.items = items;
+  if (items.length === p.items.length) { p.items = items; linkSuperset(p, -1); U.open = null; }
   save(); snd.toggle(); render();
 }
 document.addEventListener("pointerup", endDrag);

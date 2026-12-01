@@ -1,7 +1,7 @@
 // Offline-Speicher. Nach Änderungen VERSION erhöhen (oder tools/update-sw.mjs ausführen).
-const VERSION = "fp-v3";
+const VERSION = "fp-v4";
 const SHELL = [
-  "./", "index.html", "manifest.webmanifest", "css/style.css",
+  "./", "index.html", "manifest.webmanifest", "css/style.css", "css/fonts.css",
   "js/app.js", "js/views.js", "js/workout.js", "js/store.js", "js/plans.js", "js/i18n.js", "js/sound.js", "js/ui.js", "js/data/exercises.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"
 ];
@@ -15,8 +15,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // GIFs: beim ersten Ansehen speichern, danach offline aus dem Speicher
-  if (url.pathname.includes("/assets/gif/")) {
+  // Animationen und Schriften: beim ersten Laden speichern, danach offline aus dem Speicher
+  if (url.pathname.includes("/assets/anim/") || url.pathname.includes("/assets/fonts/")) {
     e.respondWith(caches.open("fp-gifs").then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

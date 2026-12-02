@@ -114,7 +114,7 @@ export function setDone() {
   buzz(60);
   if (np.rest && x.rest > 0) {
     W.phase = "rest"; W.total = x.rest; startClock(x.rest);
-    snd.rest();
+    snd.set();
   } else nextSet();
   persist();
 }
@@ -196,7 +196,7 @@ export function finish() {
   D.history.push(rec); save();
   W.result = { ...rec, prs: prs.slice(0, 4) };
   W.active = false;
-  releaseWake(); snd.done(); buzz([60, 40, 60]);
+  releaseWake(); if (rec.sets) { snd.finish(); buzz([60, 40, 60]); }
   try { localStorage.removeItem(LIVE); } catch (e) { /* egal */ }
   onChange("finish");
 }

@@ -401,6 +401,16 @@ Object.assign(tr, { nav_home: "Bugün", nav_programs: "Planlar", nav_library: "E
   planned_for: "{d} için planlandı", pick_workout: "Antrenman seç", overview: "Genel bakış", sec_short: "sn", start_big: "Başla", done_short: "Bitti" });
 de.eq.vest = "Gewichtsweste / Zusatzgewicht"; en.eq.vest = "Weighted vest / extra weight"; ar.eq.vest = "سترة أوزان / وزن إضافي"; tr.eq.vest = "Ağırlık yeleği / ek ağırlık";
 
+// Version 3.1 (Klangpakete)
+Object.assign(de, { nav_progress: "Statistik", sounds: "Klänge", applause: "Applaus am Ende", sfx_sport: "Sport", sfx_sport_d: "Kräftig, treibend", sfx_arcade: "Arcade", sfx_arcade_d: "8-Bit wie Spielkonsole",
+  sfx_boxing: "Boxring", sfx_boxing_d: "Glocke und Gong", sfx_soft: "Sanft", sfx_soft_d: "Leise Töne" });
+Object.assign(en, { nav_progress: "Stats", sounds: "Sounds", applause: "Applause at the end", sfx_sport: "Sport", sfx_sport_d: "Punchy, driving", sfx_arcade: "Arcade", sfx_arcade_d: "8-bit game console",
+  sfx_boxing: "Boxing ring", sfx_boxing_d: "Bell and gong", sfx_soft: "Soft", sfx_soft_d: "Quiet tones" });
+Object.assign(ar, { sounds: "الأصوات", applause: "تصفيق في النهاية", sfx_sport: "رياضي", sfx_sport_d: "قوي ومحفّز", sfx_arcade: "أركيد", sfx_arcade_d: "8 بت مثل ألعاب الفيديو",
+  sfx_boxing: "حلبة الملاكمة", sfx_boxing_d: "جرس وصنج", sfx_soft: "هادئ", sfx_soft_d: "نغمات خفيفة" });
+Object.assign(tr, { sounds: "Sesler", applause: "Sonda alkış", sfx_sport: "Spor", sfx_sport_d: "Güçlü, coşturan", sfx_arcade: "Arcade", sfx_arcade_d: "8-bit oyun konsolu",
+  sfx_boxing: "Boks ringi", sfx_boxing_d: "Zil ve gong", sfx_soft: "Yumuşak", sfx_soft_d: "Sessiz tonlar" });
+
 export const LANGS = { de, en, ar, tr };
 export const LANG_LIST = [["de", "Deutsch", "German"], ["en", "English", "English"], ["ar", "العربية", "Arabic"], ["tr", "Türkçe", "Turkish"]];
 let cur = "de";

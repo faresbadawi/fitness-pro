@@ -129,7 +129,7 @@ document.addEventListener("click", e => {
   if (!el || el.disabled) return;
   const d = el.dataset;
   if (d.tog !== undefined || d.w !== undefined || d.pctw !== undefined || d.dayprog !== undefined) snd.toggle();
-  else if (!["setDone", "skipRest", "finishOnboarding"].includes(d.act)) snd.tap();
+  else if (!["setDone", "skipRest", "finishOnboarding"].includes(d.act) && !(d.set || "").startsWith("sfx")) snd.tap();
   buzz(8);
   const p = curProg();
   let rerender = true;
@@ -195,8 +195,8 @@ document.addEventListener("click", e => {
   else if (d.pickcat) U.pickCat = d.pickcat;
   else if (d.range) U.range = +d.range;
   else if (d.feel) setFeel(d.feel);
-  else if (d.tog) D.settings[d.tog] = !D.settings[d.tog];
-  else if (d.set) { const [k, v] = d.set.split("|"); D.settings[k] = v; }
+  else if (d.tog) { D.settings[d.tog] = !D.settings[d.tog]; if (d.tog === "applause" && D.settings.applause) snd.applause(); }
+  else if (d.set) { const [k, v] = d.set.split("|"); D.settings[k] = v; if (k === "sfx") snd.preview(); }
   else if (d.radj) adjustRest(+d.radj);
   else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
   else if (d.delh) {

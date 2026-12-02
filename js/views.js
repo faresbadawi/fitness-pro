@@ -5,6 +5,7 @@ import { PLANS } from "./plans.js";
 import { EXERCISES } from "./data/exercises.js";
 import { t, tt, lang, muscle, L, LANG_LIST } from "./i18n.js";
 import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
+import { SOUND_PACKS } from "./sound.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
 // Zustand der Oberfläche
@@ -26,8 +27,9 @@ const kgStep = id => ["db", "kb"].includes(EX[id].eq[0]) ? 1 : 2.5;
 
 /* ===== Grundbausteine ===== */
 const tabbar = active => `<nav class="tabbar" aria-label="Menü">
-  ${[["home", "flame", "nav_home"], ["programs", "list", "nav_programs"], ["library", "dumbbell", "nav_library"], ["progress", "chart", "nav_progress"]]
-    .map(([r, i, k]) => `<button class="tab ${active === r ? "on" : ""}" data-go="${r}" ${active === r ? 'aria-current="page"' : ""}><i class="tab-bar"></i>${ic(i)}<span class="tab-l">${t(k)}</span></button>`).join("")}
+  ${[["home", "flame", "nav_home"], ["programs", "list", "nav_programs"], null, ["library", "dumbbell", "nav_library"], ["progress", "chart", "nav_progress"]]
+    .map(x => x ? `<button class="tab ${active === x[0] ? "on" : ""}" data-go="${x[0]}" ${active === x[0] ? 'aria-current="page"' : ""}><i class="tab-bar"></i>${ic(x[1])}<span class="tab-l">${t(x[2])}</span></button>`
+      : `<button class="tab tab-go" data-act="quickstart" aria-label="${t(W.active ? "resume" : "start")}"><span class="go-dot">${ic("play")}</span><span class="tab-l">${t(W.active ? "resume" : "start")}</span></button>`).join("")}
 </nav>`;
 const page = (body, tab, cls = "") => `<div class="page ${cls}"><div class="wrap">${body}</div></div>${tab ? tabbar(tab) : ""}`;
 const head = (title, back, right = "") => `<header class="hdr">${back ? `<button class="ib" data-back="${back}" aria-label="Zurück">${ic("back", "flip")}</button>` : ""}<h1>${title}</h1>${right}</header>`;
@@ -428,14 +430,17 @@ export const views = {
           <div class="set-row"><span>${t("language")}</span>${seg("lang", [["ar", "ع"], ["de", "DE"], ["en", "EN"], ["tr", "TR"]])}</div>
           <div class="set-row"><span>${t("appearance")}</span>${seg("theme", [["dark", t("dark")], ["light", t("light")]])}</div>
           <div class="set-row"><span>${t("accent")}</span>${seg("accent", [["red", t("red")], ["gold", t("gold")]])}</div>
-          ${sw("sound", t("tap_sounds"))}${sw("vib", t("vibration"))}${sw("wake", t("keep_awake"))}</div>
+          ${sw("vib", t("vibration"))}${sw("wake", t("keep_awake"))}</div>
+        ${sec(t("sounds"))}<div class="card set-list">
+          <div class="sfx-grid">${SOUND_PACKS.map(k => `<button class="sfx ${s.sfx === k ? "on" : ""}" data-set="sfx|${k}">${ic(s.sfx === k ? "check" : "play")}<b>${t("sfx_" + k)}</b><small>${t("sfx_" + k + "_d")}</small></button>`).join("")}</div>
+          ${sw("sound", t("tap_sounds"))}${sw("applause", t("applause"))}</div>
         ${sec(t("backup"))}<div class="card set-list">
           <button class="set-row plain" data-act="export"><span>${t("export")}</span>${ic("download")}</button>
           <label class="set-row plain" for="importFile"><span>${t("import")}</span>${ic("upload")}</label>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
           <button class="set-row plain danger" data-act="reset"><span>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</span>${ic("trash")}</button></div></div>
       </div>
-      <p class="muted small center">${t("about")} · ${t("version")} 3.0</p>`, null);
+      <p class="muted small center">${t("about")} · ${t("version")} 3.1</p>`, null);
   }
 };
 

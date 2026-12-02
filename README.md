@@ -1,6 +1,6 @@
 # Fitness Pro
 
-Fitness-App als Web-App (PWA) in **Deutsch, Englisch, Arabisch und Türkisch** (Arabisch von rechts nach links). Läuft im Browser, lässt sich auf Android und iPhone installieren und funktioniert nach dem ersten Öffnen offline. Version 3.0: Sport-Konzept mit Startseite „Heute“ und einem großen START-Knopf, Übersicht vor jedem Training, klarer Trainingsablauf (Satz fertig → Pause → Weiter) und 3D-Animationen in 360 px (Originale statt hochgerechnet). Design (Schrift Barlow, lokal eingebunden), dunkel oder hell, Rot oder Gold. Nichts scrollt seitlich; eigene Layouts für Handy (nur hochkant), Tablet hochkant/quer und PC.
+Fitness-App als Web-App (PWA) in **Deutsch, Englisch, Arabisch und Türkisch** (Arabisch von rechts nach links). Läuft im Browser, lässt sich auf Android und iPhone installieren und funktioniert nach dem ersten Öffnen offline. Version 3.0: Sport-Konzept mit Startseite „Heute“ und einem großen START-Knopf, Übersicht vor jedem Training, klarer Trainingsablauf (Satz fertig → Pause → Weiter) und 3D-Animationen in 360 px (Originale statt hochgerechnet). Version 3.1: Bilder im Training immer ganz sichtbar, START-Knopf wieder in der Mitte der Leiste, vier Klangpakete (Sport, Arcade, Boxring, Sanft) mit Applaus am Ende, 47 neue Übungen (Körpergewicht, Zuhause, Zusatzgewicht, Geräte) – insgesamt 383. Design (Schrift Barlow, lokal eingebunden), dunkel oder hell, Rot oder Gold. Nichts scrollt seitlich; eigene Layouts für Handy (nur hochkant), Tablet hochkant/quer und PC.
 
 ## Was die App kann
 

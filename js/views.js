@@ -56,7 +56,7 @@ export const views = {
     const c = U.coach || (U.coach = newCoach()), a = c.a;
     const top = `<header class="hdr">${c.step > 0 && !c.plan && !c.busy ? `<button class="ib" data-cstep="${c.step - 1}" aria-label="${t("back")}">${ic("back", "flip")}</button>` : `<button class="ib" data-back="home" aria-label="${t("back")}">${ic("back", "flip")}</button>`}
       <h1>${ic("spark")} ${t("coach")}</h1>${c.step > 0 || c.plan ? `<button class="ib" data-act="coachReset" aria-label="${t("again")}">${ic("refresh")}</button>` : ""}</header>`;
-    const badge = `<div class="ai-badge ${hasAI() ? "on" : ""}">${ic("spark")} ${hasAI() ? t("with_grok") : t("without_ai")}${hasAI() ? "" : ` · <a data-go="settings">${t("ai_connect")}</a>`}</div>`;
+    const badge = `<div class="ai-badge ${hasAI() ? "on" : ""}">${ic("spark")} ${hasAI() ? t("with_grok") : t("without_ai")}${hasAI() ? "" : ` · <a data-act="aiOpen">${t("ai_connect")}</a>`}</div>`;
     let body;
     if (c.busy) body = `<div class="coach-busy"><div class="spin"></div><p>${t("thinking")}</p></div>`;
     else if (c.ask && !c.plan) {
@@ -86,7 +86,7 @@ export const views = {
             <button class="btn go lg" data-act="coachRun">${ic("spark")} ${t("make_plan")}</button>${hasAI() ? "" : `<p class="muted small center">${t("ai_hint")}</p>`}`
           : `<div class="${k === "days" || k === "min" ? "opt-grid" : "opts"}">${q.opts.map(v => `<button class="opt ${on(v) ? "on" : ""}" data-copt="${v}"><span class="grow">${label(v)}</span>${on(v) ? `<span class="opt-ck">${ic("check")}</span>` : ""}</button>`).join("")}</div>
             ${q.multi ? `<button class="btn go lg" data-cstep="${c.step + 1}" ${a[k].length ? "" : "disabled"}>${t("cont")}</button>` : ""}`}
-        ${c.err ? `<div class="note warn">${esc(c.err)}</div>` : ""}`;
+        ${c.err ? `<div class="note warn">${esc(c.err)}</div>` : ""}${c.step === 0 ? aiGuide() : ""}`;
     }
     return page(`${top}${body}`, null, "coach");
   },
@@ -369,8 +369,8 @@ export const views = {
     if (W.phase === "rest") {
       const burst = W.flash && Date.now() - W.flash < 1400 ? `<div class="burst" aria-hidden="true"><span>${ic("check")}</span></div>` : "";
       return `<div class="run rest">${burst}${top}
-        <div class="run-body"><div class="run-l">${ring(W.left, W.total, t("breathe"), "var(--rest)", "data-act=\"clock\"")}
-          <div class="rest-adj"><button class="chip" data-radj="-15">${n("−15")}</button><button class="chip" data-radj="15">${n("+15")}</button></div></div>
+        <div class="run-body"><div class="run-l">${ring(W.left, W.total, t("breathe"), "var(--rest)")}
+          ${clockCtl(15)}</div>
         <div class="run-r">${np ? `<div class="upcard">${thumb(np.ex)}<div class="grow"><small class="eyebrow">${np.label}</small><b class="disp">${esc(exName(np.ex))}</b><span class="num">${np.txt}</span></div></div>` : ""}
           <div class="r-act one"><button class="btn go xl" data-act="skipRest">${t("go_on")} ${ic("chev", "flip")}</button></div></div></div></div>`;
     }
@@ -389,8 +389,8 @@ export const views = {
       const started = W.left < W.total || W.running;
       const frac = W.total ? 1 - W.left / W.total : 0;
       mid = `${x.w ? `<div class="tiles one">${valTile("kg", W.kg, kgStep(x.ex), t("kg"))}</div>` : ""}
-        <button class="tcard ${W.running ? "on" : ""}" data-act="clock"><small class="eyebrow">${W.running ? t("running_tap") : started ? t("paused_tap") : t("ready")}</small>
-          <b class="num" id="clk">${fmtClock(W.left)}</b><span class="tbar"><i id="tbar" style="width:${Math.round(frac * 100)}%"></i></span></button>`;
+        <div class="tcard ${W.running ? "on" : ""}"><small class="eyebrow">${W.running ? t("running_now") : started ? t("paused_tap") : t("ready")}</small>
+          <b class="num" id="clk">${fmtClock(W.left)}</b><span class="tbar"><i id="tbar" style="width:${Math.round(frac * 100)}%"></i></span></div>${started ? clockCtl(5) : ""}`;
       act = started
         ? `<button class="btn ok xl" data-act="setDone">${ic("check")} ${t("done_short")}</button>${skip}`
         : `<button class="btn go xl" data-act="clock">${ic("play")} ${t("start_n", { n: x.t })}</button>${skip}`;
@@ -478,21 +478,23 @@ export const views = {
           ${sw("vib", t("vibration"))}${sw("wake", t("keep_awake"))}</div>
         ${sec(t("sounds"))}<div class="card set-list">
           <div class="sfx-grid">${SOUND_PACKS.map(k => `<button class="sfx ${s.sfx === k ? "on" : ""}" data-set="sfx|${k}">${ic(s.sfx === k ? "check" : "play")}<b>${t("sfx_" + k)}</b><small>${t("sfx_" + k + "_d")}</small></button>`).join("")}</div>
-          ${sw("sound", t("tap_sounds"))}</div>
-        ${sec(t("ai_title"))}<div class="card set-list ai-set">
-          ${AI.key ? `<div class="set-row"><span>${ic("spark")} ${t("ai_ok")}</span><button class="btn sm danger" data-act="aiRemove">${t("ai_remove")}</button></div>
-            ${(AI.models || []).length ? `<small class="eyebrow">${t("ai_model")}</small><div class="chips">${AI.models.slice(0, 6).map(m => `<button class="chip ${AI.model === m ? "on" : ""}" data-aimodel="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : ""}`
-          : `<p class="muted small">${t("ai_info")}</p><div class="coach-in"><input class="inp" id="aiKey" type="password" data-input="aikey" placeholder="xai-…" autocomplete="off" value="${esc(U.aiDraft || "")}"><button class="btn go" data-act="aiSave">${t("save")}</button></div>`}
-          ${U.aiMsg && U.aiMsg !== "ok" ? `<div class="note ${U.aiMsg === "…" ? "" : "warn"}">${U.aiMsg === "…" ? t("thinking") : t("ai_err_" + U.aiMsg)}</div>` : ""}</div>
+          ${sw("voices", t("voices"))}${sw("sound", t("tap_sounds"))}</div>
         ${sec(t("backup"))}<div class="card set-list">
           <button class="set-row plain" data-act="export"><span>${t("export")}</span>${ic("download")}</button>
           <label class="set-row plain" for="importFile"><span>${t("import")}</span>${ic("upload")}</label>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
-          <button class="set-row plain danger" data-act="reset"><span>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</span>${ic("trash")}</button></div></div>
+          <button class="set-row plain danger" data-act="reset"><span>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</span>${ic("trash")}</button></div>
+        <details class="card adv" id="aiBox" ${AI.key || U.aiOpen || U.aiMsg ? "open" : ""}><summary>${ic("spark")}<span class="grow"><b>${t("ai_title")}</b><small>${AI.key ? t("ai_ok") : t("ai_optional")}</small></span>${ic("chev")}</summary>
+          <div class="set-list ai-set">
+          ${AI.key ? `<div class="set-row"><span>${ic("spark")} ${t("ai_ok")}</span><button class="btn sm danger" data-act="aiRemove">${t("ai_remove")}</button></div>
+            ${(AI.models || []).length ? `<small class="eyebrow">${t("ai_model")}</small><div class="chips">${AI.models.slice(0, 6).map(m => `<button class="chip ${AI.model === m ? "on" : ""}" data-aimodel="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : ""}`
+          : `<p class="muted small">${t("ai_what")}</p><ol class="ai-steps">${[1, 2, 3, 4].map(k => `<li>${t("ai_step" + k)}</li>`).join("")}</ol><p class="muted small">${t("ai_info")}</p><div class="coach-in"><input class="inp" id="aiKey" type="password" data-input="aikey" placeholder="xai-…" autocomplete="off" value="${esc(U.aiDraft || "")}"><button class="btn go" data-act="aiSave">${t("save")}</button></div>`}
+          ${U.aiMsg && U.aiMsg !== "ok" ? `<div class="note ${U.aiMsg === "…" ? "" : "warn"}">${U.aiMsg === "…" ? t("thinking") : t("ai_err_" + U.aiMsg)}</div>` : ""}</div></details>
+</div>
       </div>
       <div class="sig"><img src="icons/icon-192.png" alt="" width="44" height="44">
         <div><small>${t("designed_by")}</small><b>Fares Badawi</b><span>${t("built_with")}</span></div></div>
-      <p class="muted small center">${t("about")} · ${t("version")} 3.3</p>`, null);
+      <p class="muted small center">${t("about")} · ${t("voice_credit")} · ${t("version")} 3.4</p>`, null);
   }
 };
 
@@ -695,10 +697,21 @@ function nextInfo() {
   return { ex: y.ex, txt, label, i: np.i, set: np.set };
 }
 // Fortschritt als Segmente oben (eins pro Übung)
+// Fortschritt oben: fertige Übungen rot, aktuelle füllt sich grün, Pause füllt sich blau
+export function segFrac() {
+  const x = cur(); if (!x) return 0;
+  if (W.phase === "rest") return W.total ? 1 - W.left / W.total : 0;
+  const live = x.mode === "time" && W.total && (W.running || W.left < W.total) ? 1 - W.left / W.total : 0;
+  return Math.min(1, (doneSets(W.i) + live) / x.sets);
+}
 function segments() {
+  const restAt = W.phase === "rest" ? (doneSets(W.i) >= W.items[W.i].sets && W.next ? W.next.i : W.i) : -1;
   return `<div class="segs">${W.items.map((y, i) => {
-    const d = Math.min(1, doneSets(i) / y.sets), cls = i === W.i ? "cur" : d >= 1 ? "done" : "";
-    return `<i class="${cls}"><b style="width:${Math.round((i === W.i ? Math.max(d, .15) : d) * 100)}%"></b></i>`;
+    const done = doneSets(i) >= y.sets;
+    if (i === restAt) return `<i class="sg-rest"><b id="segCur" style="width:${(segFrac() * 100).toFixed(1)}%"></b></i>`;
+    if (i === W.i && W.phase !== "rest") return `<i class="sg-cur"><b id="segCur" style="width:${(segFrac() * 100).toFixed(1)}%"></b></i>`;
+    const d = done ? 1 : Math.min(1, doneSets(i) / y.sets);
+    return `<i class="${done ? "sg-done" : d ? "sg-part" : ""}"><b style="width:${Math.round(d * 100)}%"></b></i>`;
   }).join("")}</div>`;
 }
 function runList() {
@@ -710,11 +723,27 @@ function runList() {
       <span class="rl-st">${st === "done" ? ic("check") : st === "cur" ? ic("play") : st === "skipped" ? "–" : ""}</span></button>`;
   }).join("")}</div>`;
 }
+// Kleine, zugeklappte Anleitung: was der KI-Coach kann und wie man Grok verbindet
+function aiGuide() {
+  const li = (pre, n) => Array.from({ length: n }, (_, k) => `<li>${t(pre + (k + 1))}</li>`).join("");
+  return `<details class="adv guide"><summary>${ic("info")}<span class="grow"><b>${t("guide_title")}</b><small>${t("guide_sub")}</small></span>${ic("chev")}</summary>
+    <div class="guide-in"><b class="eyebrow">${t("without_ai")}</b><ul class="ai-steps">${li("can_free", 3)}</ul>
+      <b class="eyebrow">${t("with_grok")}</b><ul class="ai-steps">${li("can_ai", 5)}</ul>
+      <b class="eyebrow">${t("guide_setup")}</b><ol class="ai-steps">${li("ai_step", 4)}</ol>
+      <p class="muted small">${t("guide_safe")}</p>
+      ${hasAI() ? "" : `<button class="btn sm" data-act="aiOpen">${ic("spark")} ${t("ai_connect")}</button>`}</div></details>`;
+}
+// Steuerung unter der Uhr: − Zeit · Start/Pause · + Zeit
+function clockCtl(step) {
+  return `<div class="rest-adj"><button class="chip" data-radj="-${step}">${n("−" + step)}</button>
+    <button class="playbtn ${W.running ? "on" : ""}" data-act="clock" aria-label="${W.running ? t("pause_btn") : t("resume")}">${ic(W.running ? "pause" : "play")}</button>
+    <button class="chip" data-radj="${step}">${n("+" + step)}</button></div>`;
+}
 const R_ = 110, C_ = 2 * Math.PI * R_;
 export function ring(left, total, label, color, attr = "", playable = false) {
   const off = C_ * (1 - (total ? left / total : 1));
-  return `<button class="clock" ${attr} aria-label="${W.running ? t("pause_btn") : t("resume")}"><svg viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="${R_}" fill="none" stroke="var(--s3)" stroke-width="14"/>
+  return `<div class="clock" ${attr} role="timer"><svg viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="${R_}" fill="none" stroke="var(--s3)" stroke-width="14"/>
     <circle id="ringArc" cx="125" cy="125" r="${R_}" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C_}" stroke-dashoffset="${off}"/></svg>
-    <span class="clock-v"><b id="clk" class="num" role="timer">${fmtClock(left)}</b>${playable || !W.running ? `<span class="clock-ic">${ic(W.running ? "pause" : "play")}</span>` : ""}${label ? `<small>${label}</small>` : ""}</span></button>`;
+    <span class="clock-v"><b id="clk" class="num" role="timer">${fmtClock(left)}</b>${label ? `<small>${label}</small>` : ""}</span></div>`;
 }
 export const RING_C = C_;

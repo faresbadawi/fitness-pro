@@ -3,7 +3,7 @@ import { D, EX, save, uid, PRESETS, itemFromEx, replaceAll, resetAll, canDo, add
 import { EXERCISES } from "./data/exercises.js";
 import { setLang, t } from "./i18n.js";
 import { snd, buzz, unlockAudio } from "./sound.js";
-import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet } from "./views.js";
+import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet, segFrac } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
 import { toast, fmtClock, fmtKg } from "./ui.js";
 import { QUESTIONS, newCoach, localPlan, askGrok, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
@@ -224,6 +224,7 @@ function coachRun() {
 /* ===== Klicks ===== */
 const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
+document.addEventListener("toggle", e => { if (e.target.id === "aiBox") U.aiOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
   if (swallowClick) { swallowClick = false; return; }
   const el = e.target.closest(SEL);
@@ -302,7 +303,7 @@ document.addEventListener("click", e => {
   else if (d.pickcat) U.pickCat = d.pickcat;
   else if (d.range) U.range = +d.range;
   else if (d.feel) setFeel(d.feel);
-  else if (d.tog) { D.settings[d.tog] = !D.settings[d.tog]; }
+  else if (d.tog) { D.settings[d.tog] = !D.settings[d.tog]; if (d.tog === "voices" && D.settings.voices) snd.voicePreview(); }
   else if (d.set) { const [k, v] = d.set.split("|"); D.settings[k] = v; if (k === "sfx") snd.preview(); }
   else if (d.radj) adjustRest(+d.radj);
   else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
@@ -348,6 +349,7 @@ function action(a, el, p) {
       U.confirm = null; finish(); if (!W.result || !W.result.sets) { go("home"); return false; } return false;
     case "coachRun": coachRun(); return false;
     case "coachAnswer": coachAnswer(); return false;
+    case "aiOpen": U.aiOpen = true; go("settings"); setTimeout(() => document.getElementById("aiBox")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120); return false;
     case "coachSend": { const c = C(), m = (c.draft || "").trim(); if (m) coachAsk(m); return false; }
     case "coachAnalyze": C().msgs = []; coachAsk("Analyze my training of the last 4 weeks and give me concrete suggestions. If useful, propose an improved plan."); return false;
     case "coachReset": U.coach = newCoach(); return;
@@ -464,6 +466,8 @@ setInterval(() => {
   const tb = document.getElementById("tbar");
   if (tb && W.running && W.total) tb.style.width = (100 * (1 - W.left / W.total)).toFixed(1) + "%";
   if (el) el.textContent = fmtClock((Date.now() - W.start) / 1000);
+  const sg = document.getElementById("segCur");
+  if (sg && W.running) sg.style.width = (segFrac() * 100).toFixed(1) + "%";
 }, 100);
 
 /* ===== Start ===== */

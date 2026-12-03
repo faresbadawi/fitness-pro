@@ -1,5 +1,5 @@
 // Offline-Speicher. Nach Änderungen VERSION erhöhen (oder tools/update-sw.mjs ausführen).
-const VERSION = "fp-v9";
+const VERSION = "fp-v10";
 const MEDIA = "fp-media-360";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/fonts.css",
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   // Animationen und Schriften: beim ersten Laden speichern, danach offline aus dem Speicher
-  if (url.pathname.includes("/assets/anim/") || url.pathname.includes("/assets/fonts/") || url.pathname.includes("/assets/sfx/")) {
+  if (url.pathname.includes("/assets/anim/") || url.pathname.includes("/assets/fonts/") || url.pathname.includes("/assets/sfx/") || url.pathname.includes("/assets/voice/")) {
     e.respondWith(caches.open(MEDIA).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

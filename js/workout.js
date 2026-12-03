@@ -113,8 +113,8 @@ export function setDone() {
   W.next = np;
   buzz(60);
   if (np.rest && x.rest > 0) {
-    W.phase = "rest"; W.total = x.rest; startClock(x.rest);
-    snd.set();
+    W.phase = "rest"; W.total = x.rest; startClock(x.rest); W.saidReady = false;
+    snd.restStart();
   } else nextSet();
   persist();
 }
@@ -165,6 +165,8 @@ export function tick() {
     W.lastBeep = c;
     if (c > 0 && c <= 3) { snd.tick(); buzz(30); }
   }
+  // „Bereit machen“ etwa 6 s vor Ende der Pause (nur bei Pausen ab 12 s, damit es nicht hetzt)
+  if (W.phase === "rest" && !W.saidReady && W.total >= 12 && W.left <= 6.2) { W.saidReady = true; snd.getReady(); }
   if (W.left <= 0) {
     W.running = false;
     if (W.phase === "rest") nextSet(); else setDone();

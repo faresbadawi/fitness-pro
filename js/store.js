@@ -10,7 +10,7 @@ export const PRESETS = { none: ["body"], home: ["body", "db", "band", "bar", "kb
 const fresh = () => ({
   v: 1,
   profile: { name: "", bw: 75, height: 175, goal: "muscle", lvl: "int", eq: PRESETS.home.slice(), preset: "home", onboarded: false },
-  settings: { lang: guessLang(), theme: "dark", accent: "red", sound: true, sfx: "sport", vib: true, wake: true },
+  settings: { lang: guessLang(), theme: "dark", accent: "red", sound: true, sfx: "sport", voices: true, vib: true, wake: true },
   programs: [],
   history: [],
   bwLog: [],

@@ -1,0 +1,6 @@
+Sprachansagen (bereit, Pause, geschafft) – übernommen aus der Stretching-App (faresbadawi/stretching-app).
+- de: Piper, Stimme „Thorsten“ (de_DE-thorsten-medium), Lizenz CC0
+- en: Piper, Stimme „Joe“ (en_US-joe-medium), Lizenz CC0
+- ar: ElevenLabs, Modell eleven_v4, Stimme „Rawi – Calm & Clear Fusha Narrator“. Kostenlose Stufe: Quellenangabe nötig, nicht für kommerzielle Nutzung.
+- tr: Piper, Stimme „dfki“ (tr_TR-dfki-medium), Datensatz-Lizenz CC BY-NC-SA 4.0 (nicht kommerziell).
+  Texte: „Hazırlan!“, „Mola.“, „Harika! Antrenmanı tamamladın.“

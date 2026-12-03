@@ -12,12 +12,29 @@ export function unlockAudio() {
       load("gong");
     }
     if (AC.state === "suspended") AC.resume();
+    loadVoice(vlang());
   } catch (e) { AC = null; }
 }
 function load(k) {
   fetch(`assets/sfx/${k}.mp3`).then(r => r.arrayBuffer())
     .then(a => new Promise((ok, no) => AC.decodeAudioData(a, ok, no)))
     .then(b => { buf[k] = b; }).catch(() => {});
+}
+// Sprachansagen (bereit, Pause, geschafft) in der App-Sprache, siehe assets/voice/QUELLE.txt
+const VOICE = ["get-ready", "rest", "complete"];
+function loadVoice(l) {
+  for (const k of VOICE) if (!(l + "/" + k in buf)) {
+    buf[l + "/" + k] = null;
+    fetch(`assets/voice/${l}/${k}.mp3`).then(r => r.arrayBuffer())
+      .then(a => new Promise((ok, no) => AC.decodeAudioData(a, ok, no)))
+      .then(b => { buf[l + "/" + k] = b; }).catch(() => {});
+  }
+}
+const vlang = () => ["de", "en", "ar", "tr"].includes(D.settings.lang) ? D.settings.lang : "en";
+function say(k, delay = 0) {
+  if (!AC || D.settings.voices === false) return;
+  const l = vlang(); if (!buf[l + "/" + k]) { loadVoice(l); return; }
+  file(l + "/" + k, 1, delay);
 }
 function file(k, vol = .9, delay = 0) {
   if (!AC || !buf[k]) return false;
@@ -115,7 +132,10 @@ export const snd = {
   set() { P().set(); },
   rest() { P().rest(); },
   done() { P().done(); },
-  finish() { P().done(); },        // Training geschafft
+  finish() { P().done(); say("complete", 1.1); },   // Training geschafft
+  restStart() { P().set(); say("rest", .5); },     // Satz fertig, Pause beginnt
+  getReady() { say("get-ready"); },                // kurz vor Ende der Pause
+  voicePreview() { say("get-ready"); },
   plan() { calm(.07); },           // Plan erstellt oder übernommen
   preview() { P().tick(); setTimeout(() => P().go(), 450); setTimeout(() => P().set(), 1500); }
 };

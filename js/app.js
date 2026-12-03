@@ -207,7 +207,7 @@ async function coachAsk(text) {
   try {
     const r = await askGrok(c, text);
     c.say = r.say; c.ask = r.plan ? null : r.ask;
-    if (r.plan) { c.plan = r.plan; c.src = "ai"; }
+    if (r.plan) { c.plan = r.plan; c.src = "ai"; snd.plan(); }
   } catch (e) {
     c.err = t("ai_err_" + (["key", "limit"].includes(e.message) ? e.message : "net"));
     if (!c.plan) { c.plan = localPlan(c.a); c.src = "local"; c.ask = null; }
@@ -218,7 +218,7 @@ function coachRun() {
   const c = C(); c.msgs = []; c.say = ""; c.ask = null; c.plan = null;
   D.profile.goal = ["muscle", "strength", "lose", "fit", "power"].includes(c.a.goal) ? c.a.goal : D.profile.goal; D.profile.lvl = c.a.lvl;
   if (hasAI()) return coachAsk(c.a.note);
-  c.plan = localPlan(c.a); c.src = "local"; snd.set(); render();
+  c.plan = localPlan(c.a); c.src = "local"; snd.plan(); render();
 }
 
 /* ===== Klicks ===== */
@@ -302,7 +302,7 @@ document.addEventListener("click", e => {
   else if (d.pickcat) U.pickCat = d.pickcat;
   else if (d.range) U.range = +d.range;
   else if (d.feel) setFeel(d.feel);
-  else if (d.tog) { D.settings[d.tog] = !D.settings[d.tog]; if (d.tog === "applause" && D.settings.applause) snd.applause(); }
+  else if (d.tog) { D.settings[d.tog] = !D.settings[d.tog]; }
   else if (d.set) { const [k, v] = d.set.split("|"); D.settings[k] = v; if (k === "sfx") snd.preview(); }
   else if (d.radj) adjustRest(+d.radj);
   else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
@@ -353,7 +353,7 @@ function action(a, el, p) {
     case "coachReset": U.coach = newCoach(); return;
     case "coachAdopt": {
       const c = C(); if (!c.plan) return;
-      const made = adoptPlan(c.plan); U.coach = null; U.ptab = "mine"; snd.finish(); toast(t("plan_added")); go(made.length === 1 ? "prog/" + made[0].id : "programs"); return false;
+      const made = adoptPlan(c.plan); U.coach = null; U.ptab = "mine"; snd.plan(); toast(t("plan_added")); go(made.length === 1 ? "prog/" + made[0].id : "programs"); return false;
     }
     case "aiSave": {
       const k = (U.aiDraft || "").trim(); if (!k) return;

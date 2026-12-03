@@ -8,6 +8,7 @@ src2 = json.load(open(P('exercisedb-selected-2.json'), encoding='utf-8'))
 src3 = json.load(open(P('exercisedb-selected-3.json'), encoding='utf-8'))
 src4 = json.load(open(P('exercisedb-selected-4.json'), encoding='utf-8'))  # Version 3.1, Animation direkt in 360 px
 src5 = json.load(open(P('exercisedb-selected-5.json'), encoding='utf-8'))  # Version 3.2, Zuhause: Kurz-/Langhantel, Bank, Bänder
+src6 = json.load(open(P('exercisedb-selected-6.json'), encoding='utf-8'))  # Version 3.3, Bänder und Zusatzgewicht
 
 def lines(f):
     for line in open(P(f), encoding='utf-8'):
@@ -22,8 +23,8 @@ for f in ('translations-tr-1.txt', 'translations-tr-2.txt'):    # id|tr|tr-Schri
 for f in ('translations-3.txt', 'translations-4.txt', 'translations-5.txt', 'translations-6.txt'):  # id|de|ar|tr|de|ar|tr
     for i, de, ar, t, sde, sar, st in lines(f):
         tr[i] = dict(de=de, ar=ar, tr_=t, sde=sde.split('~'), sar=sar.split('~'), str_=st.split('~'))
-O2ID = {o['omer']: o['id'] for o in src4 + src5}
-for f in ('translations-7.txt', 'translations-8.txt', 'translations-9.txt'):   # Schlüssel = Nummer der 360-px-Animation
+O2ID = {o['omer']: o['id'] for o in src4 + src5 + src6}
+for f in ('translations-7.txt', 'translations-8.txt', 'translations-9.txt', 'translations-10.txt'):   # Schlüssel = Nummer der 360-px-Animation
     for o, de, ar, t, sde, sar, st in lines(f):
         tr[O2ID[o]] = dict(de=de, ar=ar, tr_=t, sde=sde.split('~'), sar=sar.split('~'), str_=st.split('~'))
 
@@ -32,8 +33,8 @@ EQ = {'bodyweight': 'body', 'warmup': 'body', 'stretch': 'body', 'dumbbell': 'db
 EQ_OTHER = {'medicine ball': 'mb', 'stability ball': 'ball', 'rope': 'rope'}
 BP = {'back': 'back', 'chest': 'chest', 'shoulders': 'shoulders', 'upper arms': 'arms', 'lower arms': 'arms',
       'upper legs': 'legs', 'lower legs': 'legs', 'waist': 'core', 'cardio': 'full', 'neck': 'shoulders'}
-NEEDS_BAR = {'72BC5Za', '0V2YQjW', 'uTBt1HV', 'BaE7O6U', 'HMzLjXx', 'Gk1r408', 'QOA0FD0', 'JsOV1SU', 'YAk5dIw', 'lBDjFxJ', 'dVeWXf2', 'I3tsCnC', '9WTm7dq', '1YUWDNZ', 'r1XNRYB', 'Qqi7bko', 'VnfUNW7', 'VPPtusI', '4Ml7QFO'}
-NEEDS_BENCH = {'o0320', 'o0324', 'o0326', 'o3541', 'o3542', 'o0337', 'o0352', 'o0292', 'o0369', 'o0368', 'o0374', 'o0404', 'o0436', 'o0291', 'o0339', 'o1379', 'o0073', 'o0088', 'o0092', 'o0099', 'o0114', 'o1412', 'o1411', 'o0026', 'o1719', 'o0060', 'o0454', 'o2432', 'o0449', 'o3010', 'o3523', 'o1423', 'o0620', 'o0570', 'o1775', 'o0756', 'qx4fgX7', '7vG5o25', 'SpYC0Kp', 'yz9nUhF', 'ESOd5Pl', '9XjtHvS', 'EIeI8Vf', 'qOgPVf6', 'EMpUwRI', 'B3Rxp6L', 'mpKZGWz', 'DwhEmmE',
+NEEDS_BAR = {'o3313', 'o1767', '72BC5Za', '0V2YQjW', 'uTBt1HV', 'BaE7O6U', 'HMzLjXx', 'Gk1r408', 'QOA0FD0', 'JsOV1SU', 'YAk5dIw', 'lBDjFxJ', 'dVeWXf2', 'I3tsCnC', '9WTm7dq', '1YUWDNZ', 'r1XNRYB', 'Qqi7bko', 'VnfUNW7', 'VPPtusI', '4Ml7QFO'}
+NEEDS_BENCH = {'o0320', 'o0324', 'o0326', 'o3541', 'o3542', 'o0337', 'o0352', 'o0292', 'o0369', 'o0368', 'o0374', 'o0404', 'o0436', 'o0291', 'o0339', 'o1379', 'o0073', 'o0088', 'o0092', 'o0099', 'o0114', 'o1412', 'o1411', 'o0026', 'o1719', 'o0060', 'o0454', 'o2432', 'o0449', 'o3010', 'o3523', 'o1423', 'o0620', 'o0570', 'o1775', 'o0756', 'o3670', 'o1754', 'qx4fgX7', '7vG5o25', 'SpYC0Kp', 'yz9nUhF', 'ESOd5Pl', '9XjtHvS', 'EIeI8Vf', 'qOgPVf6', 'EMpUwRI', 'B3Rxp6L', 'mpKZGWz', 'DwhEmmE',
                '7jGOBF3', 'F3xgbjF', '3TZduzM', 'J6Dx1Mu', 'GrO65fd', 'kTbSH9h', '9RT8oQW', 'MU9HnE7'}
 # Explosivkraft (Sprünge, Würfe, Reißen, Umsetzen)
 POWER = {'o0371', 'o0640', 'o1750', 'LIlE5Tn', 'dK9394r', 'SiWCcTN', 'UHJlbu3', 'aXcUyKb', 'ktf3nvW', 'wigSg76', 'PM1PZjg', 'uZKq7lo', '1gFNTZV',
@@ -44,7 +45,7 @@ WARM = {'mr7pkqP'}
 KG = {'dumbbell': 10, 'barbell': 30, 'kettlebell': 12, 'cable': 15, 'machine': 25, 'other': 5, 'vest': 10}
 
 out = []; warm_n = 0
-for o in src1 + src2 + src3 + src4 + src5:
+for o in src1 + src2 + src3 + src4 + src5 + src6:
     t = tr.get(o['id']); assert t and 'tr_' in t, ('Übersetzung fehlt', o['id'], o['en'])
     g = o['g']
     eq0 = EQ_OTHER.get(o['eq'][0]) or EQ.get(g, 'body')
@@ -65,6 +66,22 @@ for o in src1 + src2 + src3 + src4 + src5:
                     gif=f"assets/anim/{o['id']}.webp",
                     name=dict(en=o['en'], de=t['de'], ar=t['ar'], tr=t['tr_']),
                     steps=dict(en=[s for s in o['ins'] if s][:5], de=t['sde'], ar=t['sar'], tr=t['str_']), def_=d))
+# Gewichtsweste: Varianten der Körpergewichtsübungen (gleiche Animation, Weste wird nur angezogen)
+VEST_TAG = dict(en=' (weighted vest)', ar=' (بسترة أثقال)', tr=' (ağırlık yeleği ile)')
+VEST_STEP = dict(en='Put the weighted vest on snugly so it does not bounce. Start light and add weight only when every rep stays clean.',
+                 de='Gewichtsweste eng anlegen, sie darf nicht wackeln. Leicht anfangen und erst steigern, wenn jede Wiederholung sauber bleibt.',
+                 ar='ارتدِ سترة الأثقال بإحكام حتى لا تهتز. ابدأ بوزن خفيف وزِد فقط عندما يبقى كل تكرار نظيفًا.',
+                 tr='Ağırlık yeleğini sallanmayacak şekilde sıkıca giy. Hafif başla, her tekrar temiz kalınca ağırlığı artır.')
+by_id = {e['id']: e for e in out}
+for base, de, kg in lines('vest-variants.txt'):
+    b = by_id[base]; bd = b['def_']; kg = int(kg)
+    if bd['mode'] == 'time': d = dict(bd, w=True, kg=kg, rest=60)
+    elif b['cat'] == 'power': d = dict(bd, w=True, kg=kg, reps=6)
+    else: d = dict(mode='reps', w=True, sets=3, reps=8, t=30, kg=kg, rest=90)
+    eq = ['vest'] + [q for q in b['eq'] if q in ('bar', 'bench')]
+    out.append(dict(b, id='v' + base, g='vest', eq=eq, def_=d,
+                    name=dict(de=de, **{l: b['name'][l] + VEST_TAG[l] for l in ('en', 'ar', 'tr')}),
+                    steps={l: [VEST_STEP[l]] + b['steps'][l] for l in ('en', 'de', 'ar', 'tr')}))
 assert len({e['id'] for e in out}) == len(out)
 js = "// Automatisch erzeugt von tools/build-exercises.py – nicht von Hand ändern.\n" \
      "// Quelle: ExerciseDB (oss.exercisedb.dev), Übersetzungen DE/AR/TR: tools/translations-*.txt\n" \

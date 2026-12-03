@@ -478,7 +478,7 @@ export const views = {
           ${sw("vib", t("vibration"))}${sw("wake", t("keep_awake"))}</div>
         ${sec(t("sounds"))}<div class="card set-list">
           <div class="sfx-grid">${SOUND_PACKS.map(k => `<button class="sfx ${s.sfx === k ? "on" : ""}" data-set="sfx|${k}">${ic(s.sfx === k ? "check" : "play")}<b>${t("sfx_" + k)}</b><small>${t("sfx_" + k + "_d")}</small></button>`).join("")}</div>
-          ${sw("sound", t("tap_sounds"))}${sw("applause", t("applause"))}</div>
+          ${sw("sound", t("tap_sounds"))}</div>
         ${sec(t("ai_title"))}<div class="card set-list ai-set">
           ${AI.key ? `<div class="set-row"><span>${ic("spark")} ${t("ai_ok")}</span><button class="btn sm danger" data-act="aiRemove">${t("ai_remove")}</button></div>
             ${(AI.models || []).length ? `<small class="eyebrow">${t("ai_model")}</small><div class="chips">${AI.models.slice(0, 6).map(m => `<button class="chip ${AI.model === m ? "on" : ""}" data-aimodel="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : ""}`
@@ -490,7 +490,9 @@ export const views = {
           <input type="file" id="importFile" accept="application/json,.json" hidden>
           <button class="set-row plain danger" data-act="reset"><span>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</span>${ic("trash")}</button></div></div>
       </div>
-      <p class="muted small center">${t("about")} · ${t("version")} 3.2</p>`, null);
+      <div class="sig"><img src="icons/icon-192.png" alt="" width="44" height="44">
+        <div><small>${t("designed_by")}</small><b>Fares Badawi</b><span>${t("built_with")}</span></div></div>
+      <p class="muted small center">${t("about")} · ${t("version")} 3.3</p>`, null);
   }
 };
 

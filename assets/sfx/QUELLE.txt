@@ -1,3 +1,3 @@
-applause.mp3 und gong.mp3 stammen aus der Klang-Galerie von LibreOffice
-(share/gallery/sounds/applause.wav, gong.wav), Lizenz: Mozilla Public License 2.0.
+gong.mp3 stammt aus der Klang-Galerie von LibreOffice
+(share/gallery/sounds/gong.wav), Lizenz: Mozilla Public License 2.0.
 Gekürzt, lauter gemacht und in MP3 umgewandelt.

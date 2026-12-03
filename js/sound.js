@@ -1,5 +1,5 @@
-// Töne und Vibration. Vier Klangpakete (in den Einstellungen wählbar) plus echter Applaus am Ende.
-// Applaus und Gong: LibreOffice-Galerie (MPL 2.0), siehe assets/sfx/QUELLE.txt
+// Töne und Vibration. Vier Klangpakete (in den Einstellungen wählbar), ruhiger Abschluss-Klang.
+// Gong: LibreOffice-Galerie (MPL 2.0), siehe assets/sfx/QUELLE.txt
 import { D } from "./store.js";
 
 let AC = null, master = null;
@@ -9,7 +9,7 @@ export function unlockAudio() {
     if (!AC) {
       AC = new (window.AudioContext || window.webkitAudioContext)();
       master = AC.createDynamicsCompressor(); master.connect(AC.destination);
-      for (const k of ["applause", "gong"]) load(k);
+      load("gong");
     }
     if (AC.state === "suspended") AC.resume();
   } catch (e) { AC = null; }
@@ -27,71 +27,81 @@ function file(k, vol = .9, delay = 0) {
   return true;
 }
 
-// Ein Ton. o: { type, delay, to (Gleitton), lp (Tiefpass), force (auch wenn Tippgeräusche aus) }
+// Ein Ton. o: { type, delay, to (Gleitton), lp (Tiefpass), att (Anstieg s), force (auch wenn Tippgeräusche aus) }
 function tone(freq, dur = .08, vol = .12, o = {}) {
   if (!AC || (!o.force && !D.settings.sound)) return;
   const osc = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + (o.delay || 0);
   osc.type = o.type || "sine"; osc.frequency.setValueAtTime(freq, t0);
   if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t0 + dur * .8);
   g.gain.setValueAtTime(0, t0);
-  g.gain.linearRampToValueAtTime(vol, t0 + .006);
+  g.gain.linearRampToValueAtTime(vol, t0 + (o.att || .006));
   g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
   let node = osc.connect(g);
   if (o.lp) { const f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = o.lp; node = node.connect(f); }
   node.connect(master); osc.start(t0); osc.stop(t0 + dur + .03);
 }
 const sig = (f, d, v, o = {}) => tone(f, d, v, { ...o, force: true });
+// Piepton wie an der Intervall-Uhr im Studio: Sinus mit etwas Obertönen, sauberer Anfang
+const beep = (f, d, v = .16, delay = 0) => { sig(f, d, v, { delay, att: .004 }); sig(f * 2, d * .7, v * .18, { delay, att: .004 }); };
 // Glocke wie im Boxring: Grundton mit unharmonischen Obertönen
 const bell = (f, delay = 0, v = .16) => [[1, 1, 1.6], [2.76, .45, .9], [5.4, .22, .5], [8.9, .1, .3]]
   .forEach(([m, a, d]) => sig(f * m, d, v * a, { delay }));
-const chord = (fs, d, v, o) => fs.forEach(f => sig(f, d, v, o));
+// Trainerpfiff: hoher Ton mit schnellem Trillern
+function whistle(dur = .4, delay = 0, v = .1) {
+  if (!AC) return;
+  const t0 = AC.currentTime + delay, o = AC.createOscillator(), lfo = AC.createOscillator(), depth = AC.createGain(), g = AC.createGain();
+  o.type = "sine"; o.frequency.value = 2650; lfo.frequency.value = 32; depth.gain.value = 110;
+  lfo.connect(depth).connect(o.frequency);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .015);
+  g.gain.setValueAtTime(v, t0 + dur - .05); g.gain.linearRampToValueAtTime(0, t0 + dur);
+  o.connect(g).connect(master); o.start(t0); lfo.start(t0); o.stop(t0 + dur + .02); lfo.stop(t0 + dur + .02);
+}
+// Ruhiger Abschluss (Training fertig, Plan erstellt): weiche Glocken, die langsam ausklingen
+function calm(v = .085) {
+  [[523, 0], [659, .14], [784, .28]].forEach(([f, d]) => { sig(f, 1.8, v, { delay: d, att: .02 }); sig(f * 2, .9, v * .25, { delay: d, att: .02 }); });
+  sig(1046, 2.4, v * .7, { delay: .46, att: .05 }); sig(262, 2.4, v * .5, { delay: .28, att: .2 });
+}
 
 const PACKS = {
-  // Kräftig und treibend: Sägezahn durch Tiefpass, schnelle Anstiege
+  // Klassische Intervall-Uhr: kurze Pieptöne beim Countdown, langer Ton zum Start
   sport: {
-    tap() { tone(160, .05, .14, { to: 70 }); tone(2600, .012, .03, { type: "triangle" }); },
-    toggle() { tone(700, .05, .07, { type: "triangle" }); tone(1050, .06, .07, { type: "triangle", delay: .05 }); },
-    tick() { sig(1046, .11, .2, { type: "triangle" }); sig(2093, .05, .05, { delay: .005 }); },
-    go() {
-      [523, 659, 784].forEach((f, i) => sig(f, .12, .12, { type: "sawtooth", lp: 2600, delay: i * .07 }));
-      chord([1046, 1568], .5, .1, { type: "sawtooth", lp: 3200, delay: .21 }); sig(130, .35, .25, { to: 60, delay: .21 });
-    },
-    set() { sig(1318, .16, .14, { type: "triangle" }); sig(1760, .3, .14, { type: "triangle", delay: .09 }); },
-    rest() { sig(880, .35, .12, { type: "triangle", to: 520 }); sig(440, .3, .08, { delay: .12 }); },
-    done() {
-      [392, 523, 659].forEach((f, i) => sig(f, .14, .12, { type: "sawtooth", lp: 2400, delay: i * .12 }));
-      chord([523, 659, 784, 1046], 1.1, .08, { type: "sawtooth", lp: 2800, delay: .38 }); sig(98, .6, .25, { to: 55, delay: .38 });
-    }
+    tap() { tone(1800, .018, .04, { type: "triangle" }); },
+    toggle() { tone(1100, .04, .06, { type: "triangle" }); tone(1650, .05, .05, { type: "triangle", delay: .05 }); },
+    tick() { beep(880, .12, .17); },
+    go() { beep(1320, .6, .18); },
+    set() { beep(1047, .1, .13); beep(1568, .22, .13, .11); },
+    rest() { beep(988, .14, .13); beep(740, .3, .12, .16); },
+    done() { calm(); }
   },
-  // 8-Bit wie alte Spielkonsolen
-  arcade: {
-    tap() { tone(1400, .025, .045, { type: "square" }); },
-    toggle() { tone(880, .04, .05, { type: "square" }); tone(1320, .05, .05, { type: "square", delay: .045 }); },
-    tick() { sig(660, .09, .09, { type: "square" }); },
-    go() { sig(988, .08, .09, { type: "square" }); sig(1319, .35, .09, { type: "square", delay: .08 }); },
-    set() { [784, 988, 1175, 1568].forEach((f, i) => sig(f, .07, .07, { type: "square", delay: i * .05 })); },
-    rest() { sig(784, .5, .08, { type: "square", to: 196 }); },
-    done() { [523, 659, 784, 1046, 784, 1046, 1319, 1568].forEach((f, i) => sig(f, i === 7 ? .5 : .1, .08, { type: "square", delay: i * .09 })); }
+  // Trainerpfiff wie auf dem Platz oder der Matte
+  whistle: {
+    tap() { tone(1800, .018, .04, { type: "triangle" }); },
+    toggle() { tone(1100, .04, .06, { type: "triangle" }); tone(1650, .05, .05, { type: "triangle", delay: .05 }); },
+    tick() { beep(880, .1, .15); },
+    go() { whistle(.7); },
+    set() { whistle(.14); whistle(.14, .2); },
+    rest() { whistle(.45, 0, .08); },
+    done() { calm(); }
   },
-  // Boxring: Glocke, Holzschlag und Gong
+  // Boxring: Glocke und Gong
   boxing: {
-    tap() { tone(820, .035, .1, { type: "triangle", to: 600 }); },
-    toggle() { tone(620, .04, .09, { type: "triangle" }); tone(900, .04, .08, { type: "triangle", delay: .05 }); },
-    tick() { sig(1200, .05, .22, { type: "triangle", to: 700 }); },
+    tap() { tone(820, .035, .08, { type: "triangle", to: 600 }); },
+    toggle() { tone(620, .04, .08, { type: "triangle" }); tone(900, .04, .07, { type: "triangle", delay: .05 }); },
+    tick() { sig(1200, .05, .2, { type: "triangle", to: 700 }); },
     go() { bell(880, 0); bell(880, .32); bell(880, .64); },
     set() { bell(1175, 0, .12); },
-    rest() { bell(660, 0, .18); },
-    done() { if (!file("gong", 1)) bell(220, 0, .3); }
+    rest() { bell(660, 0, .16); },
+    done() { if (!file("gong", .6)) calm(); }
   },
-  // Leise und weich (bisheriger Klang)
+  // Leise und weich
   soft: {
-    tap() { tone(1700, .03, .05, { type: "triangle" }); },
-    toggle() { tone(1200, .04, .06, { type: "triangle" }); tone(1600, .04, .05, { type: "triangle", delay: .045 }); },
-    tick() { sig(880, .12, .16); },
-    go() { sig(1320, .45, .18); },
-    set() { sig(990, .2, .12); },
-    rest() { sig(660, .2, .14); sig(520, .3, .14, { delay: .18 }); },
-    done() { [523, 659, 784, 1047].forEach((f, i) => sig(f, .35, .13, { delay: i * .11 })); }
+    tap() { tone(1700, .03, .04, { type: "triangle" }); },
+    toggle() { tone(1200, .04, .05, { type: "triangle" }); tone(1600, .04, .04, { type: "triangle", delay: .045 }); },
+    tick() { sig(880, .12, .12, { att: .01 }); },
+    go() { sig(1320, .5, .14, { att: .01 }); },
+    set() { sig(990, .25, .1, { att: .01 }); },
+    rest() { sig(660, .2, .1); sig(520, .3, .1, { delay: .18 }); },
+    done() { calm(.07); }
   }
 };
 export const SOUND_PACKS = Object.keys(PACKS);
@@ -105,10 +115,9 @@ export const snd = {
   set() { P().set(); },
   rest() { P().rest(); },
   done() { P().done(); },
-  // Ende des Trainings: Fanfare des Pakets und danach Applaus
-  finish() { P().done(); if (D.settings.applause) file("applause", .9, D.settings.sfx === "boxing" ? 1.2 : .9); },
-  preview() { P().go(); setTimeout(() => P().set(), 900); },
-  applause() { file("applause", .9); }
+  finish() { P().done(); },        // Training geschafft
+  plan() { calm(.07); },           // Plan erstellt oder übernommen
+  preview() { P().tick(); setTimeout(() => P().go(), 450); setTimeout(() => P().set(), 1500); }
 };
 export function buzz(p) {
   if (!D.settings.vib || !navigator.userActivation?.hasBeenActive) return;

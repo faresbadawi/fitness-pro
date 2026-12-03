@@ -1,5 +1,5 @@
 // Offline-Speicher. Nach Änderungen VERSION erhöhen (oder tools/update-sw.mjs ausführen).
-const VERSION = "fp-v8";
+const VERSION = "fp-v9";
 const MEDIA = "fp-media-360";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/style.css", "css/fonts.css",

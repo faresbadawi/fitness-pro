@@ -1,0 +1,400 @@
+[
+{
+"id": "o0969",
+"omer": "0969",
+"g": "band",
+"en": "Band alternating v-up",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Lie flat on your back with your legs straight and your arms extended overhead, holding the band.",
+"Engage your abs and lift your legs and upper body off the ground simultaneously, reaching your hands towards your toes.",
+"As you lower your legs and upper body back down, switch the position of your legs, crossing one over the other.",
+"Repeat the movement, alternating the position of your legs with each repetition.",
+"Continue for the desired number of repetitions."
+]
+},
+{
+"id": "o3116",
+"omer": "3116",
+"g": "band",
+"en": "Band fixed back underhand pulldown",
+"bp": [
+"back"
+],
+"tm": [
+"lats"
+],
+"sm": [
+"biceps",
+"rhomboids",
+"rear deltoids"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Attach the band to a sturdy anchor point above your head.",
+"Stand facing the anchor point with your feet shoulder-width apart.",
+"Grasp the band with an underhand grip, hands slightly wider than shoulder-width apart.",
+"Step back to create tension in the band, keeping your arms fully extended.",
+"Engage your core and squeeze your shoulder blades together.",
+"Pull the band down towards your chest, leading with your elbows.",
+"Pause for a moment at the bottom of the movement, feeling the contraction in your lats.",
+"Slowly release the tension in the band and return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0987",
+"omer": "0987",
+"g": "band",
+"en": "Band one arm single leg split squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"glutes",
+"hamstrings"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Stand with your feet hip-width apart and place a resistance band around your ankles.",
+"Extend one leg forward and rest the top of your foot on a bench or step behind you.",
+"Hold onto a support with one hand for balance.",
+"Bend your standing leg and lower your body down into a squat position, keeping your knee in line with your toes.",
+"Push through your heel to return to the starting position.",
+"Repeat for the desired number of repetitions, then switch legs."
+]
+},
+{
+"id": "o0992",
+"omer": "0992",
+"g": "band",
+"en": "Band push sit-up",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"shoulders",
+"chest"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Attach the band securely to a stable anchor point.",
+"Lie flat on your back with your knees bent and feet flat on the ground.",
+"Hold the band with both hands and extend your arms straight up towards the ceiling.",
+"Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle.",
+"Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1000",
+"omer": "1000",
+"g": "band",
+"en": "Band single leg reverse calf raise",
+"bp": [
+"lower legs"
+],
+"tm": [
+"calves"
+],
+"sm": [
+"hamstrings",
+"glutes"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Stand with your feet hip-width apart and place the band around the ball of your foot.",
+"Hold onto a stable object for balance.",
+"Slowly raise your heel off the ground, lifting your body weight onto the ball of your foot.",
+"Pause for a moment at the top, then slowly lower your heel back down to the starting position.",
+"Repeat for the desired number of repetitions, then switch to the other leg."
+]
+},
+{
+"id": "o1010",
+"omer": "1010",
+"g": "band",
+"en": "Band straight leg deadlift",
+"bp": [
+"back"
+],
+"tm": [
+"spine"
+],
+"sm": [
+"hamstrings",
+"glutes"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and place the band around your feet.",
+"Hold the band with both hands, palms facing your body, and keep your arms straight.",
+"Engage your core and maintain a slight bend in your knees.",
+"Slowly hinge forward at your hips, keeping your back straight and chest lifted.",
+"Lower the band towards the ground while keeping your legs straight.",
+"Pause for a moment at the bottom, then squeeze your glutes and hamstrings to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0971",
+"omer": "0971",
+"g": "band",
+"en": "Band assisted wheel rollerout",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"lower back"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Kneel on the floor and hold the handles of the band with both hands, palms facing down.",
+"Place the band on the ground in front of you and position your hands shoulder-width apart.",
+"Engage your core and slowly roll the wheel forward, extending your body as far as you can while maintaining control.",
+"Pause for a moment at the furthest point, then slowly roll the wheel back towards your knees to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3670",
+"omer": "3670",
+"g": "vest",
+"en": "Weighted decline sit-up",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors",
+"lower back"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Lie flat on a decline bench with your feet secured under the foot pads.",
+"Place your hands behind your head or across your chest.",
+"Engage your abs and slowly lift your upper body off the bench, curling forward until your torso is perpendicular to the ground.",
+"Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0845",
+"omer": "0845",
+"g": "vest",
+"en": "Weighted russian twist (legs up)",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"obliques",
+"hip flexors"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Sit on the ground with your knees bent and feet lifted off the ground, keeping your legs together.",
+"Hold the weight with both hands in front of your chest, keeping your elbows slightly bent.",
+"Lean back slightly to engage your core muscles.",
+"Twist your torso to the right, bringing the weight towards the ground on your right side.",
+"Pause for a moment, then twist your torso to the left, bringing the weight towards the ground on your left side.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o0851",
+"omer": "0851",
+"g": "vest",
+"en": "Weighted sissy squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"glutes",
+"hamstrings",
+"calves"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and your toes pointing slightly outward.",
+"Hold a weight in front of your chest with both hands, or place a barbell across your upper back.",
+"Keeping your chest up and your core engaged, slowly lower your body down by bending at the knees and hips.",
+"Continue lowering until your thighs are parallel to the ground or as low as you can comfortably go.",
+"Pause for a moment at the bottom, then push through your heels to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3313",
+"omer": "3313",
+"g": "vest",
+"en": "Weighted straight bar dip",
+"bp": [
+"chest"
+],
+"tm": [
+"pectorals"
+],
+"sm": [
+"triceps",
+"shoulders"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Position yourself between parallel bars with your arms fully extended and your body straight.",
+"Lower your body by bending your elbows until your upper arms are parallel to the ground.",
+"Pause for a moment, then push yourself back up to the starting position by straightening your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1767",
+"omer": "1767",
+"g": "vest",
+"en": "Weighted triceps dip on high parallel bars",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Position yourself between two parallel bars with your hands gripping the bars and your arms fully extended.",
+"Bend your elbows and lower your body until your upper arms are parallel to the ground.",
+"Pause for a moment, then push through your palms to straighten your arms and return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0641",
+"omer": "0641",
+"g": "vest",
+"en": "Otis up",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors",
+"lower back"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Lie flat on your back with your knees bent and feet flat on the ground.",
+"Place your hands behind your head with your elbows pointing outwards.",
+"Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle.",
+"Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1754",
+"omer": "1754",
+"g": "vest",
+"en": "Weighted three bench dips",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Sit on the edge of a bench with your hands gripping the edge, fingers pointing forward.",
+"Walk your feet forward, sliding your butt off the bench and supporting your weight with your arms.",
+"Lower your body by bending your elbows, keeping your back close to the bench.",
+"Pause for a moment at the bottom, then push yourself back up to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0835",
+"omer": "0835",
+"g": "vest",
+"en": "Weighted hyperextension (on stability ball)",
+"bp": [
+"back"
+],
+"tm": [
+"spine"
+],
+"sm": [
+"glutes",
+"hamstrings"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Position yourself face down on a stability ball with your hips resting on the ball and your feet against a wall for stability.",
+"Place your hands behind your head or cross them over your chest.",
+"Engage your core and slowly lift your upper body off the ball, extending your back until your body forms a straight line.",
+"Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+}
+]

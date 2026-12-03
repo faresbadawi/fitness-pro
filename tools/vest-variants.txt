@@ -1,0 +1,28 @@
+# Version 3.3: Körpergewichtsübungen mit Gewichtsweste. Animation = die der Grundübung.
+# Grund-ID|deutscher Name|Startgewicht kg
+I4hDWkc|Liegestütz mit Gewichtsweste|10
+soIB2rj|Diamant-Liegestütz mit Gewichtsweste|8
+JmMVpR3|Breiter Liegestütz mit Gewichtsweste|10
+B1EVP9F|Schräger Liegestütz mit Gewichtsweste|10
+i5cEhka|Liegestütz mit erhöhten Füßen und Weste|8
+lBDjFxJ|Klimmzug mit Gewichtsweste|8
+dVeWXf2|Klimmzug im Untergriff mit Gewichtsweste|8
+Qqi7bko|Breiter Klimmzug mit Gewichtsweste|6
+0V2YQjW|Klimmzug im Neutralgriff mit Gewichtsweste|8
+1YUWDNZ|Umgekehrtes Rudern mit Gewichtsweste|10
+9WTm7dq|Brust-Dips mit Gewichtsweste|10
+iqH55N8|Ausfallschritt mit Gewichtsweste|10
+IZVHb27|Gehende Ausfallschritte mit Gewichtsweste|10
+9E25EOx|Split Squat mit Gewichtsweste|10
+gUjqdei|Curtsy Squat mit Gewichtsweste|10
+C31LMnP|Einbeinige Kniebeuge mit Gewichtsweste|5
+LIlE5Tn|Sprungkniebeuge mit Gewichtsweste|5
+PM1PZjg|Ausfallschritt-Sprünge mit Gewichtsweste|5
+dK9394r|Burpee mit Gewichtsweste|5
+u0cNiij|Glute Bridge mit Gewichtsweste|10
+rmEukuS|Einbeinige Brücke mit Gewichtsweste|8
+bJYHBIN|Wadenheben mit Gewichtsweste|10
+sVQCCeG|Wandsitzen mit Gewichtsweste|10
+h1ezqSu|Plank mit Schultertippen und Weste|8
+9c6T1YX|Bergsteiger mit Gewichtsweste|5
+Bn6TXyO|Sit-up mit Gewichtsweste|8

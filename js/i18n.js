@@ -468,3 +468,9 @@ export function muscle(m) {
 }
 // Text in der aktuellen Sprache aus einem {de,en,ar,tr}-Objekt
 export const L = o => (o && (o[cur] ?? o.en ?? o.de)) || "";
+
+// Version 3.3
+Object.assign(de, { designed_by: "Idee und Design", built_with: "Entwickelt mit Claude", sfx_sport_d: "Piepen wie die Intervall-Uhr", sfx_whistle: "Trainerpfiff", sfx_whistle_d: "Pfeife wie auf der Matte", sfx_soft_d: "Leise und weich" });
+Object.assign(en, { designed_by: "Concept and design", built_with: "Built with Claude", sfx_sport_d: "Interval timer beeps", sfx_whistle: "Coach whistle", sfx_whistle_d: "Whistle like on the mat", sfx_soft_d: "Quiet and gentle" });
+Object.assign(ar, { designed_by: "الفكرة والتصميم", built_with: "طُوّر بمساعدة Claude", sfx_sport_d: "صفير مثل ساعة التمارين", sfx_whistle: "صافرة المدرب", sfx_whistle_d: "صافرة مثل التدريب على البساط", sfx_soft_d: "هادئ وناعم" });
+Object.assign(tr, { designed_by: "Fikir ve tasarım", built_with: "Claude ile geliştirildi", sfx_sport_d: "Interval saati bip sesleri", sfx_whistle: "Antrenör düdüğü", sfx_whistle_d: "Minderdeki gibi düdük", sfx_soft_d: "Sessiz ve yumuşak" });

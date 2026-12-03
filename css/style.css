@@ -709,3 +709,12 @@ em.up { color: var(--ok); } em.down { color: var(--muted); }
 @media (min-width: 1024px) { .page.coach .wrap { max-width: 760px; } }
 .card .coach-in .inp { background: var(--s2); }
 .coach-in .btn { font-size: 1.05rem; }
+
+/* Signatur am Ende der Einstellungen */
+.sig { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 28px auto 6px; padding: 14px 20px; width: fit-content;
+  border: 1px solid var(--line, rgba(255,255,255,.08)); border-radius: 18px; background: var(--s1, transparent); }
+.sig img { width: 44px; height: 44px; border-radius: 12px; }
+.sig div { display: grid; line-height: 1.25; text-align: start; }
+.sig small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #999); }
+.sig b { font-size: 17px; font-weight: 800; letter-spacing: .01em; }
+.sig span { font-size: 12px; color: var(--muted, #999); }

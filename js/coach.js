@@ -1,4 +1,4 @@
-// KI-Coach: Fragen beantworten → Plan. Mit Grok-Schlüssel plant Grok (xAI), sonst ein eigener Planer nach festen Regeln.
+// KI-Coach: Fragen beantworten → Plan. Mit Groq-Schlüssel (groq.com) plant ein offenes Sprachmodell bei Groq, sonst ein eigener Planer nach festen Regeln.
 // Der Schlüssel liegt nur auf diesem Gerät (eigener Speicher, nicht in der Sicherung).
 import { D, EX, save, uid, itemFromEx, DAY } from "./store.js";
 import { EXERCISES } from "./data/exercises.js";
@@ -8,6 +8,8 @@ import { lang } from "./i18n.js";
 const AIKEY = "fitnesspro.ai";
 export const AI = (() => { try { return JSON.parse(localStorage.getItem(AIKEY)) || {}; } catch (e) { return {}; } })();
 export const saveAI = () => { try { localStorage.setItem(AIKEY, JSON.stringify(AI)); } catch (e) { /* voll */ } };
+// Früher war hier xAI (Grok) eingebaut: alte Schlüssel und Modelle verwerfen
+if (AI.prov !== "groq") { if (/^xai-/.test(AI.key || "")) delete AI.key; delete AI.model; delete AI.models; AI.prov = "groq"; try { localStorage.setItem(AIKEY, JSON.stringify(AI)); } catch (e) { /* voll */ } }
 export const hasAI = () => !!AI.key;
 
 /* ===== Fragen ===== */
@@ -175,22 +177,32 @@ export function historySummary() {
   };
 }
 
-/* ===== Grok (xAI) ===== */
-const API = "https://api.x.ai/v1";
+/* ===== Groq (groq.com, OpenAI-kompatibel, auch direkt aus dem Browser erreichbar) ===== */
+const API = "https://api.groq.com/openai/v1";
+// Bevorzugte Modelle: gut in Deutsch/Arabisch/Türkisch und zuverlässig mit JSON
+const PREF = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "moonshotai/kimi-k2", "meta-llama/llama-4-maverick", "qwen/qwen3-32b", "openai/gpt-oss-20b", "meta-llama/llama-4-scout", "llama-3.1-8b-instant"];
 export async function loadModels() {
   const r = await fetch(API + "/models", { headers: { Authorization: "Bearer " + AI.key } });
   if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "key" : "net");
-  const ids = (await r.json()).data.map(m => m.id).filter(id => /grok/i.test(id) && !/image|vision|imagine|tts|voice|embed/i.test(id));
-  const rank = id => (/fast/i.test(id) ? 4 : 0) + (/mini/i.test(id) ? 2 : 0) + (/grok-4/i.test(id) ? 3 : 0) + (/latest/i.test(id) ? 1 : 0) - (/code/i.test(id) ? 5 : 0);
-  ids.sort((a, b) => rank(b) - rank(a) || b.localeCompare(a));
+  const ids = (await r.json()).data.filter(m => m.active !== false).map(m => m.id)
+    .filter(id => !/whisper|tts|guard|playai|orpheus|compound|embed|vision|safeguard/i.test(id));
+  const rank = id => { const k = PREF.findIndex(p => id.startsWith(p)); return k < 0 ? 99 : k; };
+  ids.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   AI.models = ids; if (!AI.model || !ids.includes(AI.model)) AI.model = ids[0];
   saveAI(); return ids;
 }
 const LANGNAME = { de: "Deutsch", en: "English", ar: "العربية", tr: "Türkçe" };
+// Höchstens ~240 Übungen schicken: alle Aufwärm-/Dehnübungen gekürzt, Kraft gleichmäßig über Muskelgruppen
+function catalog(a) {
+  const P = pool(a); if (P.length <= 240) return P;
+  const out = [], per = {};
+  const cap = e => e.cat === "warmup" || e.cat === "stretch" ? 14 : 34;
+  for (const e of P) { const k = e.cat === "warmup" || e.cat === "stretch" ? e.cat : e.mu; per[k] = (per[k] || 0) + 1; if (per[k] <= cap(e)) out.push(e); }
+  return out;
+}
 function systemPrompt(a) {
-  const P = pool(a);
   const L = lang();
-  const cat = P.map(e => `${e.id}|${e.name[L] || e.name.en}|${e.cat}|${e.mu}|${e.eq.join("+")}`).join("\n");
+  const cat = catalog(a).map(e => `${e.id}|${e.name.en}|${e.cat[0]}|${e.mu}|${e.eq.join("+")}`).join("\n");
   return `You are the personal training coach inside the app "Fitness Pro". Always answer in ${LANGNAME[L]}.
 Reply with ONE JSON object only, no markdown:
 {"say": "short friendly text for the user (max 3 sentences)",
@@ -199,10 +211,11 @@ Reply with ONE JSON object only, no markdown:
 Rules: use ONLY exercise ids from the catalog below. For timed exercises set reps 0 and sec > 0. Fit each workout into the user's minutes.
 Respect injuries/limits. Ask at most 2 follow-up questions in total, only if really needed; otherwise return the plan right away.
 When the user asks for analysis, put it in "say" and give a concrete suggestion.
-Catalog (id|name|category|muscle group|equipment):
+Exercise names in the catalog are English; write the plan and workout names in ${LANGNAME[L]}.
+Catalog (id|name|category w=warm-up s=stretch t=strength p=power|muscle group|equipment):
 ${cat}`;
 }
-export async function askGrok(c, userText) {
+export async function askAI(c, userText) {
   if (!AI.model) await loadModels();
   const ctx = { answers: c.a, profile: { bodyweightKg: D.profile.bw, heightCm: D.profile.height, level: D.profile.lvl }, history: historySummary(), currentPlan: c.plan };
   if (!c.msgs.length) c.msgs.push({ role: "user", content: `My answers and data: ${JSON.stringify(ctx)}\n${userText || "Create my plan."}` });
@@ -210,7 +223,7 @@ export async function askGrok(c, userText) {
   const body = { model: AI.model, temperature: 0.4, messages: [{ role: "system", content: systemPrompt(c.a) }, ...c.msgs.slice(-12)], response_format: { type: "json_object" } };
   let r = await fetch(API + "/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + AI.key }, body: JSON.stringify(body) });
   if (r.status === 400) { delete body.response_format; r = await fetch(API + "/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + AI.key }, body: JSON.stringify(body) }); }
-  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "key" : r.status === 429 ? "limit" : "net");
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "key" : r.status === 429 || r.status === 413 ? "limit" : "net");
   const txt = (await r.json()).choices?.[0]?.message?.content || "";
   c.msgs.push({ role: "assistant", content: txt });
   let j; try { j = JSON.parse(txt); } catch (e) { const m = txt.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : { say: txt }; }

@@ -6,7 +6,7 @@ import { snd, buzz, unlockAudio } from "./sound.js";
 import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet, segFrac } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
 import { toast, fmtClock, fmtKg } from "./ui.js";
-import { QUESTIONS, newCoach, localPlan, askGrok, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
+import { QUESTIONS, newCoach, localPlan, askAI, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
 
 const app = document.getElementById("app");
 let lastRoute = "", lastRunKey = "";
@@ -205,7 +205,7 @@ function coachAnswer() { const c = C(); const txt = c.sel.map(i => c.ask.options
 async function coachAsk(text) {
   const c = C(); c.busy = true; c.err = ""; render();
   try {
-    const r = await askGrok(c, text);
+    const r = await askAI(c, text);
     c.say = r.say; c.ask = r.plan ? null : r.ask;
     if (r.plan) { c.plan = r.plan; c.src = "ai"; snd.plan(); }
   } catch (e) {

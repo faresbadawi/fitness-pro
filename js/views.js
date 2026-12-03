@@ -67,7 +67,7 @@ export const views = {
     } else if (c.plan) {
       const p = c.plan;
       body = `${c.err ? `<div class="note warn">${esc(c.err)}</div>` : ""}${c.say ? `<div class="bubble">${esc(c.say)}</div>` : ""}
-        <div class="coach-plan"><small class="eyebrow">${c.src === "ai" ? "Grok" : t("without_ai")}</small><h2 class="disp">${esc(p.name)}</h2>
+        <div class="coach-plan"><small class="eyebrow">${c.src === "ai" ? "Groq" : t("without_ai")}</small><h2 class="disp">${esc(p.name)}</h2>
         ${p.workouts.map(w => `<div class="card cw"><div class="cw-head"><b>${esc(w.name)}</b><span class="chip on sm">${w.day === null ? t("day_free") : t("days_long")[w.day]}</span></div>
           ${w.main.map(m => `<div class="cw-row">${thumb(m.ex)}<span class="grow">${esc(exName(m.ex))}</span><small class="num">${m.sets}×${m.sec ? m.sec + " " + t("sec_short") : m.reps}</small></div>`).join("")}
           <small class="muted">${t("warm_cool_n", { a: w.warm.length, b: w.cool.length })}</small></div>`).join("")}</div>
@@ -488,13 +488,13 @@ export const views = {
           <div class="set-list ai-set">
           ${AI.key ? `<div class="set-row"><span>${ic("spark")} ${t("ai_ok")}</span><button class="btn sm danger" data-act="aiRemove">${t("ai_remove")}</button></div>
             ${(AI.models || []).length ? `<small class="eyebrow">${t("ai_model")}</small><div class="chips">${AI.models.slice(0, 6).map(m => `<button class="chip ${AI.model === m ? "on" : ""}" data-aimodel="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : ""}`
-          : `<p class="muted small">${t("ai_what")}</p><ol class="ai-steps">${[1, 2, 3, 4].map(k => `<li>${t("ai_step" + k)}</li>`).join("")}</ol><p class="muted small">${t("ai_info")}</p><div class="coach-in"><input class="inp" id="aiKey" type="password" data-input="aikey" placeholder="xai-…" autocomplete="off" value="${esc(U.aiDraft || "")}"><button class="btn go" data-act="aiSave">${t("save")}</button></div>`}
+          : `<p class="muted small">${t("ai_what")}</p><ol class="ai-steps">${[1, 2, 3, 4].map(k => `<li>${t("ai_step" + k)}</li>`).join("")}</ol><p class="muted small">${t("ai_info")}</p><div class="coach-in"><input class="inp" id="aiKey" type="password" data-input="aikey" placeholder="gsk_…" autocomplete="off" value="${esc(U.aiDraft || "")}"><button class="btn go" data-act="aiSave">${t("save")}</button></div>`}
           ${U.aiMsg && U.aiMsg !== "ok" ? `<div class="note ${U.aiMsg === "…" ? "" : "warn"}">${U.aiMsg === "…" ? t("thinking") : t("ai_err_" + U.aiMsg)}</div>` : ""}</div></details>
 </div>
       </div>
       <div class="sig"><img src="icons/icon-192.png" alt="" width="44" height="44">
         <div><small>${t("designed_by")}</small><b>Fares Badawi</b><span>${t("built_with")}</span></div></div>
-      <p class="muted small center">${t("about")} · ${t("voice_credit")} · ${t("version")} 3.4</p>`, null);
+      <p class="muted small center">${t("about")} · ${t("voice_credit")} · ${t("version")} 3.5</p>`, null);
   }
 };
 
@@ -723,7 +723,7 @@ function runList() {
       <span class="rl-st">${st === "done" ? ic("check") : st === "cur" ? ic("play") : st === "skipped" ? "–" : ""}</span></button>`;
   }).join("")}</div>`;
 }
-// Kleine, zugeklappte Anleitung: was der KI-Coach kann und wie man Grok verbindet
+// Kleine, zugeklappte Anleitung: was der KI-Coach kann und wie man Groq verbindet
 function aiGuide() {
   const li = (pre, n) => Array.from({ length: n }, (_, k) => `<li>${t(pre + (k + 1))}</li>`).join("");
   return `<details class="adv guide"><summary>${ic("info")}<span class="grow"><b>${t("guide_title")}</b><small>${t("guide_sub")}</small></span>${ic("chev")}</summary>

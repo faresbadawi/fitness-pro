@@ -416,38 +416,38 @@ Object.assign(de, { apply: "Übernehmen", back: "Zurück", coach: "KI-Coach", co
   cq_goal: "Was ist dein Ziel?", cq_days: "Wie oft pro Woche willst du trainieren?", cq_min: "Wie lange pro Training?", cq_eq: "Was hast du zur Verfügung?", cq_lvl: "Wie viel Erfahrung hast du?",
   cq_focus: "Worauf willst du den Schwerpunkt legen?", cq_limits: "Gibt es Beschwerden oder Einschränkungen?", cq_note: "Sonst noch Wünsche?", note_ph: "z. B. „Judo am Dienstag und Donnerstag“ oder „mehr Bauch“",
   multi_ok: "Mehrere Antworten möglich", per_week: "{n}× pro Woche", cardio: "Ausdauer", lim_none: "Keine", lim_knee: "Knie", lim_lowback: "Unterer Rücken", lim_shoulder: "Schulter", lim_nojump: "Keine Sprünge (Nachbarn)",
-  make_plan: "Plan erstellen", with_grok: "Mit Grok", without_ai: "Ohne KI (feste Regeln)", ai_connect: "Grok verbinden", ai_hint: "Mit Grok kann der Coach nachfragen, dein Training auswerten und den Plan nach deinen Wünschen ändern.",
+  make_plan: "Plan erstellen", with_grok: "Mit Groq", without_ai: "Ohne KI (feste Regeln)", ai_connect: "Groq verbinden", ai_hint: "Mit Groq kann der Coach nachfragen, dein Training auswerten und den Plan nach deinen Wünschen ändern.",
   thinking: "Einen Moment …", adopt: "Plan übernehmen", again: "Neu starten", refine_ph: "Ändern, z. B. „kürzer“ oder „mehr Beine“", send: "Senden", analyze: "Mein Training auswerten",
   day_free: "Freier Tag", warm_cool_n: "+ {a} Aufwärmen · {b} Dehnen", plan_added: "Plan übernommen",
-  ai_title: "KI-Coach (Grok)", ai_info: "API-Schlüssel von console.x.ai einfügen. Er bleibt nur auf diesem Gerät und kommt nicht in die Sicherung.", ai_ok: "Grok ist verbunden", ai_remove: "Entfernen", ai_model: "Modell",
-  ai_err_key: "Der Schlüssel wurde nicht angenommen.", ai_err_net: "Keine Verbindung zu Grok. Ich habe den Plan ohne KI erstellt.", ai_err_limit: "Grok-Limit erreicht. Später nochmal versuchen." });
+  ai_title: "KI-Coach (Groq)", ai_info: "API-Schlüssel von console.x.ai einfügen. Er bleibt nur auf diesem Gerät und kommt nicht in die Sicherung.", ai_ok: "Groq ist verbunden", ai_remove: "Entfernen", ai_model: "Modell",
+  ai_err_key: "Der Schlüssel wurde nicht angenommen.", ai_err_net: "Keine Verbindung zu Groq. Ich habe den Plan ohne KI erstellt.", ai_err_limit: "Groq-Limit erreicht. Später nochmal versuchen." });
 Object.assign(en, { apply: "Apply", back: "Back", coach: "AI coach", coach_cta: "Answer a few questions, get a matching plan", coach_sub: "A few quick questions, then I'll put a plan together for you.",
   cq_goal: "What's your goal?", cq_days: "How many days a week?", cq_min: "How long per workout?", cq_eq: "What equipment do you have?", cq_lvl: "How experienced are you?",
   cq_focus: "What should the focus be?", cq_limits: "Any pain or limitations?", cq_note: "Anything else?", note_ph: "e.g. “judo on Tuesday and Thursday” or “more abs”",
   multi_ok: "Pick as many as you like", per_week: "{n}× a week", cardio: "Cardio", lim_none: "None", lim_knee: "Knees", lim_lowback: "Lower back", lim_shoulder: "Shoulder", lim_nojump: "No jumping (neighbours)",
-  make_plan: "Create plan", with_grok: "With Grok", without_ai: "Without AI (fixed rules)", ai_connect: "Connect Grok", ai_hint: "With Grok the coach can ask follow-up questions, analyse your training and change the plan the way you want.",
+  make_plan: "Create plan", with_grok: "With Groq", without_ai: "Without AI (fixed rules)", ai_connect: "Connect Groq", ai_hint: "With Groq the coach can ask follow-up questions, analyse your training and change the plan the way you want.",
   thinking: "One moment …", adopt: "Use this plan", again: "Start over", refine_ph: "Change it, e.g. “shorter” or “more legs”", send: "Send", analyze: "Analyse my training",
   day_free: "Any day", warm_cool_n: "+ {a} warm-up · {b} stretches", plan_added: "Plan added",
-  ai_title: "AI coach (Grok)", ai_info: "Paste an API key from console.x.ai. It stays on this device only and is not included in backups.", ai_ok: "Grok is connected", ai_remove: "Remove", ai_model: "Model",
-  ai_err_key: "The key was not accepted.", ai_err_net: "Couldn't reach Grok. I made the plan without AI.", ai_err_limit: "Grok limit reached. Try again later." });
+  ai_title: "AI coach (Groq)", ai_info: "Paste an API key from console.x.ai. It stays on this device only and is not included in backups.", ai_ok: "Groq is connected", ai_remove: "Remove", ai_model: "Model",
+  ai_err_key: "The key was not accepted.", ai_err_net: "Couldn't reach Groq. I made the plan without AI.", ai_err_limit: "Groq limit reached. Try again later." });
 Object.assign(ar, { apply: "تطبيق", back: "رجوع", coach: "المدرب الذكي", coach_cta: "أجب عن بعض الأسئلة واحصل على خطة مناسبة", coach_sub: "بضعة أسئلة قصيرة، ثم أجهّز لك خطة.",
   cq_goal: "ما هدفك؟", cq_days: "كم مرة في الأسبوع تريد التدريب؟", cq_min: "كم مدة كل تمرين؟", cq_eq: "ما الأدوات المتوفرة لديك؟", cq_lvl: "ما مستوى خبرتك؟",
   cq_focus: "على ماذا تريد التركيز؟", cq_limits: "هل لديك آلام أو قيود؟", cq_note: "هل لديك رغبات أخرى؟", note_ph: "مثلاً «جودو يومي الثلاثاء والخميس» أو «تمارين بطن أكثر»",
   multi_ok: "يمكنك اختيار أكثر من إجابة", per_week: "{n} مرات في الأسبوع", cardio: "تحمّل", lim_none: "لا شيء", lim_knee: "الركبة", lim_lowback: "أسفل الظهر", lim_shoulder: "الكتف", lim_nojump: "بدون قفز (الجيران)",
-  make_plan: "إنشاء الخطة", with_grok: "مع Grok", without_ai: "بدون ذكاء اصطناعي (قواعد ثابتة)", ai_connect: "ربط Grok", ai_hint: "مع Grok يستطيع المدرب طرح أسئلة إضافية وتحليل تدريبك وتعديل الخطة حسب رغبتك.",
+  make_plan: "إنشاء الخطة", with_grok: "مع Groq", without_ai: "بدون ذكاء اصطناعي (قواعد ثابتة)", ai_connect: "ربط Groq", ai_hint: "مع Groq يستطيع المدرب طرح أسئلة إضافية وتحليل تدريبك وتعديل الخطة حسب رغبتك.",
   thinking: "لحظة …", adopt: "اعتماد الخطة", again: "البدء من جديد", refine_ph: "عدّل، مثلاً «أقصر» أو «ساقان أكثر»", send: "إرسال", analyze: "تحليل تدريبي",
   day_free: "يوم حر", warm_cool_n: "+ {a} إحماء · {b} تمدد", plan_added: "تمت إضافة الخطة",
-  ai_title: "المدرب الذكي (Grok)", ai_info: "الصق مفتاح API من console.x.ai. يبقى على هذا الجهاز فقط ولا يُحفظ في النسخة الاحتياطية.", ai_ok: "Grok متصل", ai_remove: "إزالة", ai_model: "النموذج",
-  ai_err_key: "لم يُقبل المفتاح.", ai_err_net: "تعذّر الاتصال بـ Grok. أنشأت الخطة بدون ذكاء اصطناعي.", ai_err_limit: "تم بلوغ حد Grok. حاول لاحقاً." });
+  ai_title: "المدرب الذكي (Groq)", ai_info: "الصق مفتاح API من console.x.ai. يبقى على هذا الجهاز فقط ولا يُحفظ في النسخة الاحتياطية.", ai_ok: "Groq متصل", ai_remove: "إزالة", ai_model: "النموذج",
+  ai_err_key: "لم يُقبل المفتاح.", ai_err_net: "تعذّر الاتصال بـ Groq. أنشأت الخطة بدون ذكاء اصطناعي.", ai_err_limit: "تم بلوغ حد Groq. حاول لاحقاً." });
 Object.assign(tr, { apply: "Uygula", back: "Geri", coach: "Yapay zekâ koçu", coach_cta: "Birkaç soruyu yanıtla, sana uygun planı al", coach_sub: "Birkaç kısa soru, sonra sana bir plan hazırlıyorum.",
   cq_goal: "Hedefin ne?", cq_days: "Haftada kaç gün?", cq_min: "Antrenman başına ne kadar süre?", cq_eq: "Hangi ekipmanların var?", cq_lvl: "Ne kadar deneyimlisin?",
   cq_focus: "Ağırlık neye verilsin?", cq_limits: "Ağrı ya da kısıtlaman var mı?", cq_note: "Başka istek var mı?", note_ph: "ör. “salı ve perşembe judo” ya da “daha çok karın”",
   multi_ok: "Birden fazla seçebilirsin", per_week: "Haftada {n}×", cardio: "Kondisyon", lim_none: "Yok", lim_knee: "Diz", lim_lowback: "Bel", lim_shoulder: "Omuz", lim_nojump: "Zıplama yok (komşular)",
-  make_plan: "Plan oluştur", with_grok: "Grok ile", without_ai: "Yapay zekâsız (sabit kurallar)", ai_connect: "Grok'u bağla", ai_hint: "Grok ile koç ek sorular sorabilir, antrenmanını analiz edebilir ve planı isteğine göre değiştirebilir.",
+  make_plan: "Plan oluştur", with_grok: "Groq ile", without_ai: "Yapay zekâsız (sabit kurallar)", ai_connect: "Groq'u bağla", ai_hint: "Groq ile koç ek sorular sorabilir, antrenmanını analiz edebilir ve planı isteğine göre değiştirebilir.",
   thinking: "Bir saniye …", adopt: "Planı kullan", again: "Baştan başla", refine_ph: "Değiştir, ör. “daha kısa” ya da “daha çok bacak”", send: "Gönder", analyze: "Antrenmanımı analiz et",
   day_free: "Serbest gün", warm_cool_n: "+ {a} ısınma · {b} esneme", plan_added: "Plan eklendi",
-  ai_title: "Yapay zekâ koçu (Grok)", ai_info: "console.x.ai'den bir API anahtarı yapıştır. Sadece bu cihazda kalır ve yedeğe girmez.", ai_ok: "Grok bağlı", ai_remove: "Kaldır", ai_model: "Model",
-  ai_err_key: "Anahtar kabul edilmedi.", ai_err_net: "Grok'a ulaşılamadı. Planı yapay zekâsız oluşturdum.", ai_err_limit: "Grok sınırına ulaşıldı. Sonra tekrar dene." });
+  ai_title: "Yapay zekâ koçu (Groq)", ai_info: "console.x.ai'den bir API anahtarı yapıştır. Sadece bu cihazda kalır ve yedeğe girmez.", ai_ok: "Groq bağlı", ai_remove: "Kaldır", ai_model: "Model",
+  ai_err_key: "Anahtar kabul edilmedi.", ai_err_net: "Groq'a ulaşılamadı. Planı yapay zekâsız oluşturdum.", ai_err_limit: "Groq sınırına ulaşıldı. Sonra tekrar dene." });
 
 export const LANGS = { de, en, ar, tr };
 export const LANG_LIST = [["de", "Deutsch", "German"], ["en", "English", "English"], ["ar", "العربية", "Arabic"], ["tr", "Türkçe", "Turkish"]];
@@ -477,44 +477,62 @@ Object.assign(tr, { designed_by: "Fikir ve tasarım", built_with: "Claude ile ge
 
 // Version 3.4
 Object.assign(de, { running_now: "Läuft", voices: "Sprachansagen (Bereit, Pause, Geschafft)", ai_optional: "Optional · für Rückfragen und Auswertung",
-  ai_what: "Ohne Schlüssel erstellt der Coach Pläne nach festen Regeln. Mit Grok stellt er Rückfragen, wertet dein Training aus und ändert Pläne, wenn du ihm schreibst.",
+  ai_what: "Ohne Schlüssel erstellt der Coach Pläne nach festen Regeln. Mit Groq stellt er Rückfragen, wertet dein Training aus und ändert Pläne, wenn du ihm schreibst.",
   ai_step1: "Auf console.x.ai anmelden (mit X-, Google- oder E-Mail-Konto).", ai_step2: "Unter „Billing“ etwas Guthaben aufladen. Ein Plan kostet meist nur Bruchteile eines Cents.",
-  ai_step3: "Unter „API Keys“ auf „Create API Key“ tippen und den Schlüssel kopieren (beginnt mit xai-).", ai_step4: "Hier einfügen und speichern. Fertig: Im KI-Coach steht dann „mit Grok“.",
+  ai_step3: "Unter „API Keys“ auf „Create API Key“ tippen und den Schlüssel kopieren (beginnt mit xai-).", ai_step4: "Hier einfügen und speichern. Fertig: Im KI-Coach steht dann „mit Groq“.",
   voice_credit: "Arabische Stimme: ElevenLabs" });
 Object.assign(en, { running_now: "Running", voices: "Voice cues (get ready, rest, done)", ai_optional: "Optional · for follow-up questions and analysis",
-  ai_what: "Without a key the coach builds plans from fixed rules. With Grok it asks follow-up questions, reviews your training and changes plans when you write to it.",
+  ai_what: "Without a key the coach builds plans from fixed rules. With Groq it asks follow-up questions, reviews your training and changes plans when you write to it.",
   ai_step1: "Sign in at console.x.ai (with an X, Google or email account).", ai_step2: "Add a little credit under “Billing”. One plan usually costs a fraction of a cent.",
-  ai_step3: "Under “API Keys” tap “Create API Key” and copy the key (starts with xai-).", ai_step4: "Paste it here and save. Done: the AI coach then says “with Grok”.",
+  ai_step3: "Under “API Keys” tap “Create API Key” and copy the key (starts with xai-).", ai_step4: "Paste it here and save. Done: the AI coach then says “with Groq”.",
   voice_credit: "Arabic voice: ElevenLabs" });
 Object.assign(ar, { running_now: "يعمل", voices: "تنبيهات صوتية (استعد، استراحة، أحسنت)", ai_optional: "اختياري · للأسئلة والتحليل",
-  ai_what: "بدون مفتاح يصنع المدرب الخطط وفق قواعد ثابتة. مع Grok يطرح أسئلة ويحلل تدريبك ويعدّل الخطط عندما تكتب له.",
+  ai_what: "بدون مفتاح يصنع المدرب الخطط وفق قواعد ثابتة. مع Groq يطرح أسئلة ويحلل تدريبك ويعدّل الخطط عندما تكتب له.",
   ai_step1: "سجّل الدخول في console.x.ai (بحساب X أو Google أو بريد إلكتروني).", ai_step2: "أضف رصيدًا بسيطًا في قسم “Billing”. الخطة الواحدة تكلف عادةً جزءًا صغيرًا من السنت.",
-  ai_step3: "في “API Keys” اضغط “Create API Key” وانسخ المفتاح (يبدأ بـ xai-).", ai_step4: "الصقه هنا واحفظ. سيظهر في المدرب الذكي “مع Grok”.",
+  ai_step3: "في “API Keys” اضغط “Create API Key” وانسخ المفتاح (يبدأ بـ xai-).", ai_step4: "الصقه هنا واحفظ. سيظهر في المدرب الذكي “مع Groq”.",
   voice_credit: "الصوت العربي: ElevenLabs" });
 Object.assign(tr, { running_now: "Çalışıyor", voices: "Sesli uyarılar (hazırlan, mola, bitti)", ai_optional: "İsteğe bağlı · sorular ve analiz için",
-  ai_what: "Anahtar olmadan koç planları sabit kurallarla oluşturur. Grok ile soru sorar, antrenmanını değerlendirir ve yazdığında planları değiştirir.",
+  ai_what: "Anahtar olmadan koç planları sabit kurallarla oluşturur. Groq ile soru sorar, antrenmanını değerlendirir ve yazdığında planları değiştirir.",
   ai_step1: "console.x.ai'de oturum aç (X, Google veya e-posta hesabıyla).", ai_step2: "“Billing” altında biraz bakiye yükle. Bir plan genelde bir sentin küçük bir kısmına mal olur.",
-  ai_step3: "“API Keys” altında “Create API Key”e dokun ve anahtarı kopyala (xai- ile başlar).", ai_step4: "Buraya yapıştır ve kaydet. Yapay zekâ koçunda “Grok ile” yazar.",
+  ai_step3: "“API Keys” altında “Create API Key”e dokun ve anahtarı kopyala (xai- ile başlar).", ai_step4: "Buraya yapıştır ve kaydet. Yapay zekâ koçunda “Groq ile” yazar.",
   voice_credit: "Arapça ses: ElevenLabs" });
 
 // Version 3.4: Anleitung zum KI-Coach
-Object.assign(de, { guide_title: "So funktioniert der KI-Coach", guide_sub: "Was er kann und wie du Grok verbindest", guide_setup: "Grok verbinden",
+Object.assign(de, { guide_title: "So funktioniert der KI-Coach", guide_sub: "Was er kann und wie du Groq verbindest", guide_setup: "Groq verbinden",
   can_free1: "Stellt dir Fragen zu Ziel, Tagen, Zeit, Geräten, Niveau und Beschwerden.", can_free2: "Baut daraus nach festen Regeln einen Wochenplan mit Aufwärmen und Dehnen.", can_free3: "Mit einem Tipp übernehmen – danach kannst du jede Übung selbst ändern.",
   can_ai1: "Stellt Rückfragen, wenn etwas unklar ist.", can_ai2: "Beachtet deine Notizen, z. B. „Judo am Dienstag, Knie schonen“.", can_ai3: "Wertet dein Training der letzten 4 Wochen aus und schlägt Verbesserungen vor.",
   can_ai4: "Ändert den Plan, wenn du ihm schreibst, z. B. „mach Tag 2 kürzer“.", can_ai5: "Nimmt nur Übungen aus der App – jede mit Bild und Anleitung.",
   guide_safe: "Der Schlüssel bleibt nur auf diesem Gerät und kommt nicht in die Sicherung. Gib ihn niemandem weiter." });
-Object.assign(en, { guide_title: "How the AI coach works", guide_sub: "What it can do and how to connect Grok", guide_setup: "Connect Grok",
+Object.assign(en, { guide_title: "How the AI coach works", guide_sub: "What it can do and how to connect Groq", guide_setup: "Connect Groq",
   can_free1: "Asks about your goal, days, time, equipment, level and limitations.", can_free2: "Builds a weekly plan with warm-up and stretching from fixed rules.", can_free3: "Adopt it with one tap – then change any exercise yourself.",
   can_ai1: "Asks follow-up questions when something is unclear.", can_ai2: "Respects your notes, e.g. “judo on Tuesday, go easy on the knee”.", can_ai3: "Reviews your last 4 weeks of training and suggests improvements.",
   can_ai4: "Changes the plan when you write to it, e.g. “make day 2 shorter”.", can_ai5: "Uses only exercises from the app – each with picture and instructions.",
   guide_safe: "The key stays on this device only and is not included in backups. Never share it." });
-Object.assign(ar, { guide_title: "كيف يعمل المدرب الذكي", guide_sub: "ماذا يستطيع وكيف تربط Grok", guide_setup: "ربط Grok",
+Object.assign(ar, { guide_title: "كيف يعمل المدرب الذكي", guide_sub: "ماذا يستطيع وكيف تربط Groq", guide_setup: "ربط Groq",
   can_free1: "يسألك عن هدفك وأيامك ووقتك وأدواتك ومستواك وأي آلام.", can_free2: "يبني خطة أسبوعية مع إحماء وتمدد وفق قواعد ثابتة.", can_free3: "اعتمدها بلمسة واحدة، ثم عدّل أي تمرين بنفسك.",
   can_ai1: "يطرح أسئلة إضافية عندما يكون شيء غير واضح.", can_ai2: "يراعي ملاحظاتك، مثل „جودو يوم الثلاثاء، حافظ على الركبة“.", can_ai3: "يحلل تدريبك في آخر 4 أسابيع ويقترح تحسينات.",
   can_ai4: "يعدّل الخطة عندما تكتب له، مثل „اجعل اليوم الثاني أقصر“.", can_ai5: "يستخدم تمارين التطبيق فقط، وكل تمرين بصورة وشرح.",
   guide_safe: "يبقى المفتاح على هذا الجهاز فقط ولا يدخل في النسخة الاحتياطية. لا تشاركه مع أحد." });
-Object.assign(tr, { guide_title: "Yapay zekâ koçu nasıl çalışır", guide_sub: "Neler yapabilir ve Grok nasıl bağlanır", guide_setup: "Grok'u bağla",
+Object.assign(tr, { guide_title: "Yapay zekâ koçu nasıl çalışır", guide_sub: "Neler yapabilir ve Groq nasıl bağlanır", guide_setup: "Groq'u bağla",
   can_free1: "Hedefini, günlerini, süreni, ekipmanını, seviyeni ve şikâyetlerini sorar.", can_free2: "Sabit kurallarla ısınma ve esnemeli haftalık plan oluşturur.", can_free3: "Tek dokunuşla al – sonra her egzersizi kendin değiştir.",
   can_ai1: "Bir şey belirsizse ek sorular sorar.", can_ai2: "Notlarını dikkate alır, ör. „Salı judo, dizi koru“.", can_ai3: "Son 4 haftalık antrenmanını değerlendirir ve öneriler sunar.",
   can_ai4: "Yazdığında planı değiştirir, ör. „2. günü kısalt“.", can_ai5: "Yalnızca uygulamadaki egzersizleri kullanır – her biri resimli ve açıklamalı.",
   guide_safe: "Anahtar sadece bu cihazda kalır ve yedeğe girmez. Kimseyle paylaşma." });
+
+// Version 3.5: Groq (groq.com) statt Grok (xAI)
+Object.assign(de, { ai_info: "Schlüssel von console.groq.com einfügen (beginnt mit gsk_). Er bleibt nur auf diesem Gerät und kommt nicht in die Sicherung.",
+  ai_step1: "Auf console.groq.com anmelden (mit Google-, GitHub- oder E-Mail-Konto).", ai_step2: "Kostenlos: Groq hat eine Gratis-Stufe, eine Karte ist nicht nötig. Es gibt nur ein Limit pro Minute und Tag.",
+  ai_step3: "Links auf „API Keys“ → „Create API Key“, einen Namen eingeben und den Schlüssel kopieren (beginnt mit gsk_).", ai_step4: "Hier einfügen und speichern. Fertig: Im KI-Coach steht dann „mit Groq“.",
+  ai_optional: "Optional · kostenlos mit Groq" });
+Object.assign(en, { ai_info: "Paste a key from console.groq.com (starts with gsk_). It stays on this device only and is not included in backups.",
+  ai_step1: "Sign in at console.groq.com (with a Google, GitHub or email account).", ai_step2: "Free: Groq has a free tier, no card needed. There is only a limit per minute and per day.",
+  ai_step3: "Open “API Keys” → “Create API Key”, enter a name and copy the key (starts with gsk_).", ai_step4: "Paste it here and save. Done: the AI coach then says “with Groq”.",
+  ai_optional: "Optional · free with Groq" });
+Object.assign(ar, { ai_info: "الصق مفتاحًا من console.groq.com (يبدأ بـ gsk_). يبقى على هذا الجهاز فقط ولا يُحفظ في النسخة الاحتياطية.",
+  ai_step1: "سجّل الدخول في console.groq.com (بحساب Google أو GitHub أو بريد إلكتروني).", ai_step2: "مجاني: لدى Groq خطة مجانية ولا تحتاج بطاقة. يوجد فقط حد لكل دقيقة ولكل يوم.",
+  ai_step3: "افتح “API Keys” ثم “Create API Key”، اكتب اسمًا وانسخ المفتاح (يبدأ بـ gsk_).", ai_step4: "الصقه هنا واحفظ. سيظهر في المدرب الذكي “مع Groq”.",
+  ai_optional: "اختياري · مجاني مع Groq" });
+Object.assign(tr, { ai_info: "console.groq.com'dan bir anahtar yapıştır (gsk_ ile başlar). Sadece bu cihazda kalır ve yedeğe girmez.",
+  ai_step1: "console.groq.com'da oturum aç (Google, GitHub veya e-posta hesabıyla).", ai_step2: "Ücretsiz: Groq'un ücretsiz bir katmanı var, kart gerekmez. Sadece dakika ve gün başına bir sınır vardır.",
+  ai_step3: "“API Keys” → “Create API Key”, bir ad gir ve anahtarı kopyala (gsk_ ile başlar).", ai_step4: "Buraya yapıştır ve kaydet. Yapay zekâ koçunda “Groq ile” yazar.",
+  ai_optional: "İsteğe bağlı · Groq ile ücretsiz" });

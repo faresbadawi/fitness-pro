@@ -536,3 +536,29 @@ Object.assign(tr, { ai_info: "console.groq.com'dan bir anahtar yapıştır (gsk_
   ai_step1: "console.groq.com'da oturum aç (Google, GitHub veya e-posta hesabıyla).", ai_step2: "Ücretsiz: Groq'un ücretsiz bir katmanı var, kart gerekmez. Sadece dakika ve gün başına bir sınır vardır.",
   ai_step3: "“API Keys” → “Create API Key”, bir ad gir ve anahtarı kopyala (gsk_ ile başlar).", ai_step4: "Buraya yapıştır ve kaydet. Yapay zekâ koçunda “Groq ile” yazar.",
   ai_optional: "İsteğe bağlı · Groq ile ücretsiz" });
+
+// Version 3.6: Abgleich über das eigene Google Drive
+Object.assign(de, { drive_title: "Abgleich mit Google Drive", drive_info: "Deine Pläne und Trainings werden in deinem eigenen Google Drive gespeichert, in einem versteckten App-Ordner. So hast du sie auf Handy, Tablet und PC. Niemand außer dir hat Zugriff, auch nicht der Entwickler. Die App sieht nur diesen einen Ordner, nicht deine anderen Dateien.",
+  drive_connect: "Mit Google verbinden", drive_busy: "Wird abgeglichen …", drive_on: "Verbunden", drive_last: "Zuletzt abgeglichen", drive_now: "Jetzt abgleichen", drive_off: "Trennen", drive_off_confirm: "Wirklich trennen?",
+  drive_auto: "Solange die App offen ist, wird jede Änderung nach ein paar Sekunden hochgeladen. Nach längerer Pause einmal auf „Jetzt abgleichen“ tippen.",
+  drive_tap: "Mit Google Drive abgleichen", drive_restore: "Schon Nutzer? Daten aus Google Drive holen", drive_synced: "Abgeglichen", drive_empty: "Verbunden. Noch keine Daten im Drive – richte die App jetzt ein.",
+  drive_err_denied: "Google hat keinen Zugriff erlaubt. Bitte beim Verbinden den Haken für die App-Daten setzen.", drive_err_closed: "Das Google-Fenster wurde geschlossen.", drive_err_popup: "Das Google-Fenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.",
+  drive_err_auth: "Anmeldung bei Google hat nicht geklappt.", drive_err_net: "Keine Verbindung zu Google Drive. Später nochmal versuchen." });
+Object.assign(en, { drive_title: "Sync with Google Drive", drive_info: "Your plans and workouts are stored in your own Google Drive, in a hidden app folder, so you have them on phone, tablet and PC. Nobody but you has access, not even the developer. The app only sees this one folder, not your other files.",
+  drive_connect: "Connect with Google", drive_busy: "Syncing …", drive_on: "Connected", drive_last: "Last synced", drive_now: "Sync now", drive_off: "Disconnect", drive_off_confirm: "Really disconnect?",
+  drive_auto: "While the app is open, every change is uploaded after a few seconds. After a longer break, tap “Sync now” once.",
+  drive_tap: "Sync with Google Drive", drive_restore: "Already a user? Get your data from Google Drive", drive_synced: "Synced", drive_empty: "Connected. No data in Drive yet – set up the app now.",
+  drive_err_denied: "Google did not allow access. Please tick the box for app data when connecting.", drive_err_closed: "The Google window was closed.", drive_err_popup: "The Google window was blocked. Please allow pop-ups for this site.",
+  drive_err_auth: "Signing in to Google did not work.", drive_err_net: "Could not reach Google Drive. Try again later." });
+Object.assign(ar, { drive_title: "المزامنة مع Google Drive", drive_info: "تُحفظ خططك وتدريباتك في Google Drive الخاص بك داخل مجلد مخفي للتطبيق، فتجدها على الهاتف والجهاز اللوحي والكمبيوتر. لا يصل إليها أحد غيرك، ولا حتى المطوّر. يرى التطبيق هذا المجلد فقط وليس ملفاتك الأخرى.",
+  drive_connect: "الربط مع Google", drive_busy: "جارٍ المزامنة …", drive_on: "متصل", drive_last: "آخر مزامنة", drive_now: "زامِن الآن", drive_off: "فصل", drive_off_confirm: "فصل فعلاً؟",
+  drive_auto: "ما دام التطبيق مفتوحًا تُرفع كل تغييراتك بعد ثوانٍ. بعد استراحة طويلة اضغط مرة على “زامِن الآن”.",
+  drive_tap: "مزامنة مع Google Drive", drive_restore: "مستخدم سابق؟ استرجع بياناتك من Google Drive", drive_synced: "تمت المزامنة", drive_empty: "تم الربط. لا توجد بيانات في Drive بعد – جهّز التطبيق الآن.",
+  drive_err_denied: "لم يسمح Google بالوصول. فعّل خيار بيانات التطبيق عند الربط.", drive_err_closed: "تم إغلاق نافذة Google.", drive_err_popup: "تم حظر نافذة Google. اسمح بالنوافذ المنبثقة لهذا الموقع.",
+  drive_err_auth: "لم ينجح تسجيل الدخول إلى Google.", drive_err_net: "تعذّر الاتصال بـ Google Drive. حاول لاحقًا." });
+Object.assign(tr, { drive_title: "Google Drive ile eşitleme", drive_info: "Planların ve antrenmanların kendi Google Drive'ında gizli bir uygulama klasöründe saklanır; böylece telefonda, tablette ve bilgisayarda olur. Senden başka kimse, geliştirici bile erişemez. Uygulama yalnızca bu klasörü görür, diğer dosyalarını görmez.",
+  drive_connect: "Google ile bağlan", drive_busy: "Eşitleniyor …", drive_on: "Bağlı", drive_last: "Son eşitleme", drive_now: "Şimdi eşitle", drive_off: "Bağlantıyı kes", drive_off_confirm: "Gerçekten kesilsin mi?",
+  drive_auto: "Uygulama açıkken her değişiklik birkaç saniye sonra yüklenir. Uzun bir aradan sonra bir kez “Şimdi eşitle”ye dokun.",
+  drive_tap: "Google Drive ile eşitle", drive_restore: "Zaten kullanıcı mısın? Verilerini Google Drive'dan al", drive_synced: "Eşitlendi", drive_empty: "Bağlandı. Drive'da henüz veri yok – uygulamayı şimdi kur.",
+  drive_err_denied: "Google erişime izin vermedi. Bağlanırken uygulama verileri kutusunu işaretle.", drive_err_closed: "Google penceresi kapatıldı.", drive_err_popup: "Google penceresi engellendi. Bu site için açılır pencerelere izin ver.",
+  drive_err_auth: "Google'da oturum açılamadı.", drive_err_net: "Google Drive'a ulaşılamadı. Daha sonra tekrar dene." });

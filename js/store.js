@@ -41,9 +41,17 @@ function migrate(d) {
   delete d.settings.voice;
   return d;
 }
-export function save() {
+let afterSave = () => {};
+export function onSave(fn) { afterSave = fn; }
+// quiet: nur speichern, ohne Abgleich anzustoßen (z. B. nach dem Zusammenführen)
+export function save(quiet) {
+  D.mod = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* Speicher voll oder gesperrt */ }
+  if (!quiet) afterSave();
 }
+// Gelöschte Programme/Trainings merken, damit der Abgleich sie nicht zurückholt
+export function forget(id) { (D.gone ||= []).push(id); }
+export function fillFrom(data) { fill(migrate(merge(fresh(), data))); save(true); }
 // D wird nie neu zugewiesen, sondern nur befüllt: alle Module behalten so denselben Stand
 function fill(next) { for (const k of Object.keys(D)) delete D[k]; Object.assign(D, next); }
 export function replaceAll(data) {

@@ -592,7 +592,6 @@ em.up { color: var(--ok); } em.down { color: var(--muted); }
 /* ===== Kleine Handys ===== */
 @media (max-width: 360px) {
   .wrap { padding-inline: 14px; }
-  .tile .kp-val { font-size: 2.4rem; }
   .hero h2, .display { font-size: 1.8rem; }
   .wd-m { width: 26px; height: 26px; }
 }
@@ -746,3 +745,30 @@ em.up { color: var(--ok); } em.down { color: var(--muted); }
 .guide-in { padding: 0 16px 16px; display: grid; gap: 6px; }
 .guide-in .eyebrow { margin-top: 6px; }
 .guide-in ul.ai-steps { list-style: "–  "; }
+
+/* Google-Drive-Abgleich (3.6) */
+.sync-bar { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--rest) 14%, var(--s1)); border: 1px solid color-mix(in srgb, var(--rest) 35%, transparent); color: var(--text); font-weight: 700; font-size: .92rem; text-align: start; }
+.sync-bar .ico { color: var(--rest); }
+.drive-set .btn { width: 100%; }
+.drive-btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 4px 0; }
+.drive-btns .btn.sm { width: auto; }
+.ob-drive { margin-top: 6px; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--s3); color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.spin.sm { width: 18px; height: 18px; border-width: 2px; }
+
+/* ± und Wert passen immer in die Kachel: Knöpfe und Zahl richten sich nach der Kachelbreite und der Länge der Zahl (3.6) */
+.tile { --btn: 42px; grid-template-columns: var(--btn) minmax(0, 1fr) var(--btn); column-gap: 4px; padding: 8px 6px; }
+.tiles .tile { container-type: inline-size; }
+.tile-btns button { width: var(--btn); height: var(--btn); }
+.tile .kp-val { min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; padding-inline: 1px; letter-spacing: -.01em;
+  font-size: clamp(1.05rem, calc((100cqi - 96px) / (var(--l, 3) * .56)), 2.7rem); }
+/* Sehr schmale Kacheln (kleine Handys): Zahl oben über die ganze Breite, − Einheit + darunter */
+.tiles { container: tiles / inline-size; }
+@container tiles (max-width: 400px) {
+  .tiles:not(.one) .tile { --btn: 36px; grid-template-areas: "v v v" "m u p"; row-gap: 4px; padding: 8px; }
+  .tiles:not(.one) .tile .kp-val { font-size: clamp(1.4rem, calc((100cqi - 8px) / (var(--l, 3) * .56)), 2.6rem); }
+}
+.stp-in { container-type: inline-size; gap: 4px; }
+.stp-in button { flex: none; }
+.stp-in .kp-val, .stp-in output { min-width: 0; overflow: hidden; white-space: nowrap; padding-inline: 2px;
+  font-size: clamp(.95rem, calc((100cqi - 100px) / (var(--l, 3) * .58)), 1.35rem); }
+.stp.big .stp-in .kp-val { font-size: clamp(1rem, calc((100cqi - 104px) / (var(--l, 3) * .58)), 1.6rem); }

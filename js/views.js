@@ -7,6 +7,7 @@ import { t, tt, lang, muscle, L, LANG_LIST } from "./i18n.js";
 import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
 import { SOUND_PACKS } from "./sound.js";
 import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
+import { DRIVE, driveReady, driveOn, hasToken, state as DS } from "./drive.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
 // Zustand der Oberfläche
@@ -36,7 +37,7 @@ const page = (body, tab, cls = "") => `<div class="page ${cls}"><div class="wrap
 const head = (title, back, right = "") => `<header class="hdr">${back ? `<button class="ib" data-back="${back}" aria-label="Zurück">${ic("back", "flip")}</button>` : ""}<h1>${title}</h1>${right}</header>`;
 const sec = (title, right = "") => `<div class="sec"><h2>${title}</h2>${right}</div>`;
 const stepper = (attr, val, step, label, cls = "") =>
-  `<div class="stp ${cls}">${label ? `<small>${label}</small>` : ""}<div class="stp-in"><button data-${attr}="-${step}" data-hold aria-label="−">${ic("minus")}</button><button class="kp-val num" data-kp="${attr}|${step.split("|").slice(0, -1).join("|") || attr}|${esc(label)}">${fmtNum(val, 1)}</button><button data-${attr}="${step}" data-hold aria-label="+">${ic("plus")}</button></div></div>`;
+  `<div class="stp ${cls}">${label ? `<small>${label}</small>` : ""}<div class="stp-in"><button data-${attr}="-${step}" data-hold aria-label="−">${ic("minus")}</button><button class="kp-val num" style="--l:${Math.max(2, fmtNum(val, 1).length)}" data-kp="${attr}|${step.split("|").slice(0, -1).join("|") || attr}|${esc(label)}">${fmtNum(val, 1)}</button><button data-${attr}="${step}" data-hold aria-label="+">${ic("plus")}</button></div></div>`;
 const liveBanner = () => W.active ? `<button class="live" data-go="run"><span class="live-dot"></span><span>${t("live")}</span>${ic("chev", "flip")}</button>` : "";
 const media = (id, cls = "") => `<div class="media ${cls}">${gif(id)}</div>`;
 
@@ -94,6 +95,7 @@ export const views = {
     return `<div class="ob">${dots(1)}<div class="brand-mark">${ic("dumbbell")}</div>
       <h1 class="display">${t("ob_welcome")}</h1><p class="lead">${t("ob_lang")}</p>
       <div class="opts">${LANG_LIST.map(([l, nm, s]) => optBtn(D.settings.lang === l, `data-lang="${l}"`, "globe", nm, s)).join("")}</div>
+      ${driveReady() ? `<button class="ob-drive" data-act="driveRestore">${ic("cloud")} ${DS.busy ? t("drive_busy") : t("drive_restore")}</button>${DS.err ? `<div class="note warn">${t("drive_err_" + DS.err)}</div>` : ""}` : ""}
       ${obFoot("obp")}</div>`;
   },
   obp() {
@@ -164,7 +166,7 @@ export const views = {
     return page(`
       <header class="hello"><div><small class="eyebrow">${esc(dateTxt)}</small><h1 class="disp">${name ? `${t("hello")}${lang() === "ar" ? " يا " : ", "}${esc(name)}` : t("ready")}</h1></div>
         <button class="ib round" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></header>
-      ${W.active ? liveBanner() : ""}
+      ${W.active ? liveBanner() : ""}${driveOn() && !hasToken() && !DS.synced ? `<button class="sync-bar" data-act="driveSync">${ic("cloud")}<span class="grow">${t("drive_tap")}</span>${DS.busy ? `<span class="spin sm"></span>` : ic("refresh")}</button>` : ""}
       <div class="home-grid"><div class="col">${hero}
         ${`<button class="coach-card" data-go="coach"><span class="cc-ic">${ic("spark")}</span><span class="grow"><b>${t("coach")}</b><small>${t("coach_cta")}</small></span>${ic("chev", "flip")}</button>`}
         <div class="week-box">${sec(t("this_week_n", { a: n(thisW.length), b: n(goalN) }), `<span class="streak">${ic("flame")} ${n(weekStreak())} ${t("streak_weeks")}</span>`)}${weekBar()}</div>
@@ -479,6 +481,7 @@ export const views = {
         ${sec(t("sounds"))}<div class="card set-list">
           <div class="sfx-grid">${SOUND_PACKS.map(k => `<button class="sfx ${s.sfx === k ? "on" : ""}" data-set="sfx|${k}">${ic(s.sfx === k ? "check" : "play")}<b>${t("sfx_" + k)}</b><small>${t("sfx_" + k + "_d")}</small></button>`).join("")}</div>
           ${sw("voices", t("voices"))}${sw("sound", t("tap_sounds"))}</div>
+        ${driveReady() ? `${sec(t("drive_title"))}<div class="card set-list drive-set">${driveCard()}</div>` : ""}
         ${sec(t("backup"))}<div class="card set-list">
           <button class="set-row plain" data-act="export"><span>${t("export")}</span>${ic("download")}</button>
           <label class="set-row plain" for="importFile"><span>${t("import")}</span>${ic("upload")}</label>
@@ -494,7 +497,7 @@ export const views = {
       </div>
       <div class="sig"><img src="icons/icon-192.png" alt="" width="44" height="44">
         <div><small>${t("designed_by")}</small><b>Fares Badawi</b><span>${t("built_with")}</span></div></div>
-      <p class="muted small center">${t("about")} · ${t("voice_credit")} · ${t("version")} 3.5</p>`, null);
+      <p class="muted small center">${t("about")} · ${t("voice_credit")} · ${t("version")} 3.6</p>`, null);
   }
 };
 
@@ -508,7 +511,7 @@ function lvlSeg() {
 const eqChips = () => `<div class="chips">${ALL_EQ.map(k => `<button class="chip ${D.profile.eq.includes(k) ? "on" : ""}" data-eq="${k}" ${k === "body" ? "disabled" : ""}>${tt("eq", k)}</button>`).join("")}</div>`;
 const mainCount = p => p.items.filter(x => x.b === "main").length || p.items.length;
 const delta = (a, b, f = v => v) => { const d = a - b; return d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${f(Math.abs(d))}</em>` : ""; };
-const valTile = (k, v, step, unit) => `<div class="tile"><small>${unit}</small><button class="kp-val num" data-kp="cur|${k}|${esc(unit)}">${fmtNum(v, 1)}</button>
+const valTile = (k, v, step, unit) => `<div class="tile"><small>${unit}</small><button class="kp-val num" style="--l:${Math.max(2, fmtNum(v, 1).length)}" data-kp="cur|${k}|${esc(unit)}">${fmtNum(v, 1)}</button>
   <div class="tile-btns"><button data-cur="-${k}|${step}" data-hold aria-label="−">${ic("minus")}</button><button data-cur="${k}|${step}" data-hold aria-label="+">${ic("plus")}</button></div></div>`;
 
 export function programGroups() {
@@ -722,6 +725,18 @@ function runList() {
       <span class="grow"><b>${esc(exName(y.ex))}</b><small class="num">${itemTxt(y, W.vals[i]?.kg ?? kgFor(y))}</small></span>
       <span class="rl-st">${st === "done" ? ic("check") : st === "cur" ? ic("play") : st === "skipped" ? "–" : ""}</span></button>`;
   }).join("")}</div>`;
+}
+// Google-Drive-Abgleich in den Einstellungen
+function driveCard() {
+  const err = DS.err ? `<div class="note warn">${t("drive_err_" + DS.err)}</div>` : "";
+  if (!driveOn()) return `<p class="muted small">${t("drive_info")}</p>
+    <button class="btn go" data-act="driveConnect" ${DS.busy ? "disabled" : ""}>${ic("cloud")} ${DS.busy ? t("drive_busy") : t("drive_connect")}</button>${err}`;
+  const last = DRIVE.last ? fmtDate(DRIVE.last, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–";
+  return `<div class="set-row"><span class="grow"><b>${ic("cloud")} ${t("drive_on")}</b><small class="muted block">${esc(DRIVE.email || "")}</small></span></div>
+    <div class="set-row"><span>${t("drive_last")}</span><span class="num muted">${DS.busy ? t("drive_busy") : last}</span></div>
+    <div class="drive-btns"><button class="btn" data-act="driveSync" ${DS.busy ? "disabled" : ""}>${ic("refresh")} ${t("drive_now")}</button>
+      <button class="btn sm danger" data-act="driveOff">${U.confirm === "driveOff" ? t("drive_off_confirm") : t("drive_off")}</button></div>
+    <p class="muted small">${t("drive_auto")}</p>${err}`;
 }
 // Kleine, zugeklappte Anleitung: was der KI-Coach kann und wie man Groq verbindet
 function aiGuide() {

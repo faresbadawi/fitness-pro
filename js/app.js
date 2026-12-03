@@ -1,8 +1,9 @@
 // Start der App: Navigation (über #hash), Klicks, Eingaben, Timer-Schleife
-import { D, EX, save, uid, PRESETS, itemFromEx, replaceAll, resetAll, canDo, addPlan, planByKey, planFits, estimatedMax } from "./store.js";
+import { D, EX, save, uid, forget, PRESETS, itemFromEx, replaceAll, resetAll, canDo, addPlan, planByKey, planFits, estimatedMax } from "./store.js";
 import { EXERCISES } from "./data/exercises.js";
 import { setLang, t } from "./i18n.js";
 import { snd, buzz, unlockAudio } from "./sound.js";
+import { connect as driveConnect, resume as driveResume, disconnect as driveOff, onDriveChange, state as DS } from "./drive.js";
 import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet, segFrac } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
 import { toast, fmtClock, fmtKg } from "./ui.js";
@@ -309,7 +310,7 @@ document.addEventListener("click", e => {
   else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
   else if (d.delh) {
     if (U.confirm !== "h" + d.delh) U.confirm = "h" + d.delh;
-    else { D.history = D.history.filter(h => h.id !== d.delh); U.confirm = null; toast(t("deleted")); }
+    else { D.history = D.history.filter(h => h.id !== d.delh); forget(d.delh); U.confirm = null; toast(t("deleted")); }
   }
   else if (d.act) rerender = action(d.act, el, p) !== false;
   save();
@@ -336,7 +337,7 @@ function action(a, el, p) {
     case "allPlans": U.allPlans = !U.allPlans; return;
     case "deleteProgram":
       if (U.confirm !== "del") { U.confirm = "del"; return; }
-      D.programs = D.programs.filter(x => x !== p); U.confirm = null; save(); toast(t("deleted")); go("programs"); return false;
+      D.programs = D.programs.filter(x => x !== p); forget(p.id); U.confirm = null; save(); toast(t("deleted")); go("programs"); return false;
     case "saveProgram": save(); toast(t("saved")); go("programs"); return false;
     case "eqOnly": U.eqOnly = !U.eqOnly; return;
     case "setDone": setDone(); return;
@@ -349,6 +350,10 @@ function action(a, el, p) {
       U.confirm = null; finish(); if (!W.result || !W.result.sets) { go("home"); return false; } return false;
     case "coachRun": coachRun(); return false;
     case "coachAnswer": coachAnswer(); return false;
+    case "driveConnect": driveConnect().then(ch => { if (ch) toast(t("drive_synced")); }); return false;
+    case "driveSync": driveResume().then(ch => { if (ch) toast(t("drive_synced")); }); return false;
+    case "driveRestore": driveConnect().then(() => { if (D.profile.onboarded) { toast(t("drive_synced")); go("home"); } else if (!DS.err) toast(t("drive_empty")); }); return false;
+    case "driveOff": if (U.confirm !== "driveOff") { U.confirm = "driveOff"; return; } driveOff(); U.confirm = null; return;
     case "aiOpen": U.aiOpen = true; go("settings"); setTimeout(() => document.getElementById("aiBox")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120); return false;
     case "coachSend": { const c = C(), m = (c.draft || "").trim(); if (m) coachAsk(m); return false; }
     case "coachAnalyze": C().msgs = []; coachAsk("Analyze my training of the last 4 weeks and give me concrete suggestions. If useful, propose an improved plan."); return false;
@@ -368,7 +373,7 @@ function action(a, el, p) {
     case "export": download(`fitness-pro-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(D, null, 1)); return false;
     case "reset":
       if (U.confirm !== "reset") { U.confirm = "reset"; return; }
-      resetAll(); discard(); U.confirm = null; go("ob1"); return false;
+      driveOff(); resetAll(); discard(); U.confirm = null; go("ob1"); return false;
   }
 }
 
@@ -456,6 +461,7 @@ document.addEventListener("change", e => {
 });
 
 /* ===== Timer-Schleife ===== */
+onDriveChange(() => { if (!W.active || location.hash !== "#run") render(); });
 onWorkoutChange(kind => { if (kind === "finish") go("finish"); else render(); });
 setInterval(() => {
   if (!W.active) return;

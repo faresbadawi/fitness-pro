@@ -1,7 +1,7 @@
 // Prüft Syntax aller Module, Vorlagen und Übungsdaten: node tools/check.mjs
 import { readdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-const files = ["js/app.js", "js/views.js", "js/workout.js", "js/store.js", "js/plans.js", "js/i18n.js", "js/sound.js", "js/ui.js", "js/data/exercises.js", "sw.js"];
+const files = ["js/app.js", "js/drive.js", "js/config.js", "js/coach.js", "js/views.js", "js/workout.js", "js/store.js", "js/plans.js", "js/i18n.js", "js/sound.js", "js/ui.js", "js/data/exercises.js", "sw.js"];
 for (const f of files) execFileSync(process.execPath, ["--check", f]);
 const { EXERCISES } = await import("../js/data/exercises.js");
 const { PLANS } = await import("../js/plans.js");

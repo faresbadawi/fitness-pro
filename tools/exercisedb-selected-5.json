@@ -1,0 +1,3130 @@
+[
+{
+"id": "o0285",
+"omer": "0285",
+"g": "dumbbell",
+"en": "Dumbbell alternate biceps curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand up straight with a dumbbell in each hand, palms facing forward and arms fully extended.",
+"Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+"Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale and slowly begin to lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions, alternating arms."
+]
+},
+{
+"id": "o0298",
+"omer": "0298",
+"g": "dumbbell",
+"en": "Dumbbell cross-body hammer curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand up straight with a dumbbell in each hand, palms facing your body.",
+"Keep your elbows close to your torso and your upper arms stationary.",
+"Exhale and curl the weights while contracting your biceps, bringing the dumbbells across your body towards your opposite shoulder.",
+"Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale and slowly begin to lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0320",
+"omer": "0320",
+"g": "dumbbell",
+"en": "Dumbbell incline hammer curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on an incline bench with a dumbbell in each hand, palms facing your torso and arms fully extended.",
+"Keep your back against the bench and your feet flat on the floor.",
+"While keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+"Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale and slowly begin to lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0324",
+"omer": "0324",
+"g": "dumbbell",
+"en": "Dumbbell incline neutral-grip press",
+"bp": [
+"chest"
+],
+"tm": [
+"pectorals"
+],
+"sm": [
+"shoulders",
+"triceps"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Set up an incline bench at a 45-degree angle.",
+"Sit on the bench with a dumbbell in each hand, palms facing each other.",
+"Plant your feet firmly on the ground and keep your back straight against the bench.",
+"Start with the dumbbells at shoulder level, elbows bent and palms facing each other.",
+"Press the dumbbells up and away from your body, extending your arms fully.",
+"Pause for a moment at the top, then slowly lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0326",
+"omer": "0326",
+"g": "dumbbell",
+"en": "Dumbbell incline rear delt raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"rhomboids"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Set up an incline bench at a 45-degree angle.",
+"Sit on the bench with your chest against the backrest and hold a dumbbell in each hand.",
+"Extend your arms straight down with your palms facing each other.",
+"Keeping a slight bend in your elbows, raise your arms out to the sides until they are parallel to the ground.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3541",
+"omer": "3541",
+"g": "dumbbell",
+"en": "Dumbbell incline Y-raise",
+"bp": [
+"back"
+],
+"tm": [
+"upper back"
+],
+"sm": [
+"shoulders",
+"rear deltoids"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Set an incline bench to a 45-degree angle and sit on it with a dumbbell in each hand, palms facing inwards.",
+"Lean forward slightly and let your arms hang straight down, keeping a slight bend in your elbows.",
+"Raise your arms out to the sides and up in a Y shape until they are parallel to the ground.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3542",
+"omer": "3542",
+"g": "dumbbell",
+"en": "Dumbbell incline T-raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"rhomboids"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Set an incline bench to a 45-degree angle and sit on it with a dumbbell in each hand, palms facing inwards.",
+"Lean forward and let your arms hang straight down, perpendicular to the floor.",
+"Keeping your arms straight, raise them out to the sides until they are parallel to the floor, forming a 'T' shape with your body.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0335",
+"omer": "0335",
+"g": "dumbbell",
+"en": "Dumbbell lateral to front raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"trapezius",
+"biceps"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing your body.",
+"Keep your back straight and engage your core.",
+"Raise your arms out to the sides until they are parallel to the ground, keeping a slight bend in your elbows.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Next, raise your arms in front of you until they are parallel to the ground, again keeping a slight bend in your elbows.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0337",
+"omer": "0337",
+"g": "dumbbell",
+"en": "Dumbbell skull crusher",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Lie flat on a bench with your feet flat on the ground and your head at the end of the bench.",
+"Hold a dumbbell with both hands and extend your arms straight up above your chest, palms facing each other.",
+"Keeping your upper arms stationary, slowly lower the dumbbell in an arc behind your head until your forearms are parallel to the ground.",
+"Pause for a moment, then contract your triceps to bring the dumbbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0352",
+"omer": "0352",
+"g": "dumbbell",
+"en": "Dumbbell neutral-grip bench press",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Lie flat on a bench with your feet flat on the ground and your back pressed against the bench.",
+"Hold a dumbbell in each hand with a neutral grip (palms facing each other) and your arms extended straight up over your chest.",
+"Slowly lower the dumbbells down towards your chest, keeping your elbows close to your body.",
+"Pause for a moment at the bottom, then push the dumbbells back up to the starting position, fully extending your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0292",
+"omer": "0292",
+"g": "dumbbell",
+"en": "Dumbbell one-arm row",
+"bp": [
+"back"
+],
+"tm": [
+"upper back"
+],
+"sm": [
+"biceps",
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in one hand with your palm facing your body.",
+"Bend your knees slightly and hinge forward at the hips, keeping your back straight and your core engaged.",
+"Let the dumbbell hang straight down towards the floor, with your arm fully extended.",
+"Pull the dumbbell up towards your chest, keeping your elbow close to your body and squeezing your shoulder blades together.",
+"Pause for a moment at the top, then slowly lower the dumbbell back down to the starting position.",
+"Repeat for the desired number of repetitions, then switch sides."
+]
+},
+{
+"id": "o0355",
+"omer": "0355",
+"g": "dumbbell",
+"en": "Dumbbell one arm lateral raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"trapezius",
+"triceps"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in one hand with your palm facing your body.",
+"Keep your back straight and your core engaged throughout the exercise.",
+"Raise the dumbbell to the side, keeping your arm straight and your palm facing down.",
+"Continue lifting until your arm is parallel to the ground.",
+"Pause for a moment at the top, then slowly lower the dumbbell back to the starting position.",
+"Repeat for the desired number of repetitions, then switch to the other arm."
+]
+},
+{
+"id": "o0361",
+"omer": "0361",
+"g": "dumbbell",
+"en": "Dumbbell one arm shoulder press",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"triceps",
+"upper back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and hold a dumbbell in one hand at shoulder level, palm facing forward.",
+"Press the dumbbell upward until your arm is fully extended overhead.",
+"Pause for a moment at the top, then slowly lower the dumbbell back to the starting position.",
+"Repeat for the desired number of repetitions, then switch to the other arm."
+]
+},
+{
+"id": "o0369",
+"omer": "0369",
+"g": "dumbbell",
+"en": "Dumbbell wrist curl over bench",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"biceps",
+"brachialis"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with your forearms resting on the bench and your palms facing up, holding a dumbbell in each hand.",
+"Allow your wrists to hang over the edge of the bench.",
+"Slowly curl your wrists upward, squeezing your forearms at the top of the movement.",
+"Pause for a moment, then slowly lower your wrists back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0368",
+"omer": "0368",
+"g": "dumbbell",
+"en": "Dumbbell reverse wrist curl over bench",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"biceps",
+"brachialis"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with your feet flat on the ground and hold a dumbbell in each hand, palms facing down.",
+"Rest your forearms on the bench, allowing your wrists to hang off the edge.",
+"Slowly curl your wrists upward, bringing the dumbbells towards your body.",
+"Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0374",
+"omer": "0374",
+"g": "dumbbell",
+"en": "Dumbbell spider curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Adjust the bench to a 45-degree incline.",
+"Lie face down on the bench with your chest and stomach resting against it.",
+"Hold a dumbbell in each hand with your palms facing down and your arms fully extended.",
+"Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+"Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale and slowly begin to lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0380",
+"omer": "0380",
+"g": "dumbbell",
+"en": "Dumbbell bent-over lateral raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"rhomboids"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body.",
+"Bend your knees slightly and hinge forward at the hips, keeping your back straight and core engaged.",
+"Raise your arms out to the sides, keeping a slight bend in your elbows, until they are parallel to the floor.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0382",
+"omer": "0382",
+"g": "dumbbell",
+"en": "Dumbbell reverse curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand up straight with a dumbbell in each hand, palms facing down and arms fully extended.",
+"Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+"Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale and slowly begin to lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3547",
+"omer": "3547",
+"g": "dumbbell",
+"en": "Dumbbell curl to press",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with your back straight and feet flat on the ground.",
+"Hold a dumbbell in each hand with your palms facing forward and arms fully extended.",
+"Keeping your elbows close to your sides, curl the dumbbells up towards your shoulders.",
+"Once your forearms are vertical, rotate your wrists so that your palms are facing forward.",
+"Press the dumbbells overhead until your arms are fully extended.",
+"Lower the dumbbells back down to the starting position by reversing the movement.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0396",
+"omer": "0396",
+"g": "dumbbell",
+"en": "Dumbbell seated lateral raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"upper back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with your feet flat on the ground and a dumbbell in each hand, resting on your thighs.",
+"Keep your back straight and core engaged.",
+"Raise the dumbbells to your sides with a slight bend in your elbows, until your arms are parallel to the ground.",
+"Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0404",
+"omer": "0404",
+"g": "dumbbell",
+"en": "Dumbbell seated neutral-grip press",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"triceps",
+"upper back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with a dumbbell in each hand, palms facing inward.",
+"Raise the dumbbells to shoulder height, elbows bent and palms facing forward.",
+"Press the dumbbells upward until your arms are fully extended overhead.",
+"Pause for a moment at the top, then slowly lower the dumbbells back to shoulder height.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o2188",
+"omer": "2188",
+"g": "dumbbell",
+"en": "Dumbbell seated overhead triceps extension",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with your back straight and feet flat on the ground.",
+"Hold a dumbbell with both hands and extend your arms straight up overhead.",
+"Bend your elbows and lower the dumbbell behind your head, keeping your upper arms close to your ears.",
+"Pause for a moment, then straighten your arms and return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0409",
+"omer": "0409",
+"g": "dumbbell",
+"en": "Dumbbell single leg calf raise",
+"bp": [
+"lower legs"
+],
+"tm": [
+"calves"
+],
+"sm": [
+"ankles"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand on the edge of a step or platform with your heels hanging off and your toes on the step.",
+"Hold a dumbbell in one hand and place your other hand on a wall or railing for support.",
+"Raise your heel as high as possible, lifting your body up onto your toes.",
+"Pause for a moment at the top, then slowly lower your heel back down below the step.",
+"Repeat for the desired number of repetitions, then switch to the other leg."
+]
+},
+{
+"id": "o3560",
+"omer": "3560",
+"g": "dumbbell",
+"en": "Dumbbell hammer curl and press",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms",
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand up straight with a dumbbell in each hand, palms facing your body.",
+"Keep your elbows close to your torso and your back straight.",
+"Exhale and curl the dumbbell in your right hand towards your shoulder, keeping your upper arm stationary.",
+"Continue to raise the dumbbell until your biceps are fully contracted and the dumbbell is at shoulder level.",
+"Inhale and slowly lower the dumbbell back to the starting position.",
+"Repeat the curl with your left hand.",
+"After completing the curl with your left hand, exhale and press the dumbbell in your right hand overhead.",
+"Extend your arm fully and hold for a moment at the top.",
+"Inhale and slowly lower the dumbbell back to the starting position.",
+"Repeat the press with your left hand.",
+"Continue alternating between curls and presses for the desired number of repetitions."
+]
+},
+{
+"id": "o0414",
+"omer": "0414",
+"g": "dumbbell",
+"en": "Dumbbell alternating overhead press",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"triceps",
+"core"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level with your palms facing forward.",
+"Press one dumbbell overhead, fully extending your arm.",
+"Lower the dumbbell back to shoulder level.",
+"Repeat with the other arm.",
+"Continue alternating arms for the desired number of repetitions."
+]
+},
+{
+"id": "o0423",
+"omer": "0423",
+"g": "dumbbell",
+"en": "Dumbbell one-arm overhead triceps extension",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in one hand.",
+"Raise the dumbbell overhead, fully extending your arm.",
+"Keep your upper arm close to your head and perpendicular to the ground.",
+"Slowly lower the dumbbell behind your head, bending your elbow.",
+"Pause for a moment, then raise the dumbbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0427",
+"omer": "0427",
+"g": "dumbbell",
+"en": "Dumbbell neutral-grip overhead press",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"triceps",
+"chest"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level with your palms facing inwards.",
+"Keeping your core engaged and your back straight, press the dumbbells upwards until your arms are fully extended overhead.",
+"Pause for a moment at the top, then slowly lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0432",
+"omer": "0432",
+"g": "dumbbell",
+"en": "Dumbbell stiff-leg deadlift",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"lower back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+"Keeping your back straight and your core engaged, hinge at the hips and lower the dumbbells towards the ground, allowing a slight bend in your knees.",
+"Lower the dumbbells until you feel a stretch in your hamstrings, then squeeze your glutes and push through your heels to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0436",
+"omer": "0436",
+"g": "dumbbell",
+"en": "Dumbbell Tate press",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a flat bench with a dumbbell in each hand, palms facing each other.",
+"Raise the dumbbells to shoulder height, then rotate your wrists so that your palms are facing away from you.",
+"Press the dumbbells up until your arms are fully extended, then lower them back down to shoulder height.",
+"Rotate your wrists back to the starting position and repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3548",
+"omer": "3548",
+"g": "dumbbell",
+"en": "Dumbbell single-arm overhead carry",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"core"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand tall with your feet shoulder-width apart, holding a dumbbell in one hand.",
+"Raise the dumbbell overhead, fully extending your arm.",
+"Engage your core and keep your back straight as you walk forward, maintaining the dumbbell overhead.",
+"Continue walking for the desired distance or time.",
+"Switch hands and repeat the exercise."
+]
+},
+{
+"id": "o0291",
+"omer": "0291",
+"g": "dumbbell",
+"en": "Dumbbell box squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Place a dumbbell on the ground in front of a bench.",
+"Stand facing away from the bench with your feet shoulder-width apart.",
+"Bend at the knees and hips to lower yourself down towards the bench, keeping your chest up and back straight.",
+"Once your glutes touch the bench, push through your heels to stand back up to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0299",
+"omer": "0299",
+"g": "dumbbell",
+"en": "Dumbbell Cuban press",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"triceps",
+"upper back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder height with your palms facing down.",
+"Keeping your core engaged and your elbows slightly bent, press the dumbbells up and overhead until your arms are fully extended.",
+"Rotate your wrists so that your palms are facing forward.",
+"Slowly lower the dumbbells back to the starting position, rotating your wrists back to the starting position as you do so.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0863",
+"omer": "0863",
+"g": "dumbbell",
+"en": "Dumbbell side-lying external rotation",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"rotator cuff",
+"triceps"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Lie on your side on a flat bench with your upper arm against your side and your elbow bent 90 degrees.",
+"Hold a dumbbell in your hand with your palm facing down.",
+"Keeping your upper arm against your side, slowly rotate your forearm upward as far as possible.",
+"Pause for a moment at the top, then slowly lower your forearm back down to the starting position.",
+"Repeat for the desired number of repetitions, then switch sides."
+]
+},
+{
+"id": "o0311",
+"omer": "0311",
+"g": "dumbbell",
+"en": "Dumbbell scaption raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"rotator cuff"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing your body.",
+"Keep your back straight and engage your core.",
+"Raise your arms out to the sides, keeping a slight bend in your elbows, until they are parallel to the ground.",
+"Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1379",
+"omer": "1379",
+"g": "dumbbell",
+"en": "Dumbbell seated calf raise",
+"bp": [
+"lower legs"
+],
+"tm": [
+"calves"
+],
+"sm": [
+"hamstrings"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench or chair with your feet flat on the ground and a dumbbell resting on your thighs.",
+"Place the balls of your feet on a raised surface such as a step or block, with your heels hanging off the edge.",
+"Hold onto the dumbbell for stability.",
+"Raise your heels as high as possible, lifting your body weight onto the balls of your feet.",
+"Pause for a moment at the top, then slowly lower your heels back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0777",
+"omer": "0777",
+"g": "dumbbell",
+"en": "Dumbbell spell caster",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"obliques",
+"lower back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and hold a dumbbell in one hand.",
+"Bend your knees slightly and hinge forward at the waist, keeping your back straight.",
+"Extend your arm with the dumbbell towards the opposite foot, rotating your torso as you do so.",
+"Return to the starting position and repeat on the other side.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o1201",
+"omer": "1201",
+"g": "dumbbell",
+"en": "Dumbbell burpee",
+"bp": [
+"cardio"
+],
+"tm": [
+"cardiovascular system"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves",
+"shoulders",
+"triceps",
+"core"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Start in a standing position with your feet shoulder-width apart and a dumbbell in each hand.",
+"Lower your body into a squat position, placing the dumbbells on the ground in front of you.",
+"Kick your feet back into a push-up position, keeping your body in a straight line.",
+"Perform a push-up, bending your elbows and lowering your chest towards the ground.",
+"Jump your feet back towards your hands, landing in a squat position.",
+"Stand up explosively, lifting the dumbbells off the ground and bringing them to your shoulders.",
+"Press the dumbbells overhead, fully extending your arms.",
+"Lower the dumbbells back to your shoulders and repeat the entire sequence for the desired number of repetitions."
+]
+},
+{
+"id": "o0339",
+"omer": "0339",
+"g": "dumbbell",
+"en": "Dumbbell lying leg curl",
+"bp": [
+"upper legs"
+],
+"tm": [
+"hamstrings"
+],
+"sm": [
+"glutes"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Lie flat on your back with your legs extended and a dumbbell resting on your lower abdomen.",
+"Bend your knees and bring the dumbbell towards your glutes, keeping your feet flat on the ground.",
+"Pause for a moment at the top, then slowly lower the dumbbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1678",
+"omer": "1678",
+"g": "dumbbell",
+"en": "Dumbbell seated hammer curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Sit on a bench with a dumbbell in each hand, palms facing your torso and arms extended straight down.",
+"Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+"Continue to raise the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale and slowly begin to lower the dumbbells back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1741",
+"omer": "1741",
+"g": "dumbbell",
+"en": "Dumbbell bent-over triceps extension",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders",
+"back"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",
+"Bend forward at the waist, keeping your back straight and your knees slightly bent.",
+"Extend your arms straight back, keeping your elbows close to your body.",
+"Slowly lower the dumbbells back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0371",
+"omer": "0371",
+"g": "dumbbell",
+"en": "Dumbbell jump squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand at your sides.",
+"Lower your body into a squat position by bending your knees and pushing your hips back.",
+"As you reach the bottom of the squat, explode upward, jumping off the ground.",
+"While in the air, quickly switch the position of your feet, landing with your opposite foot forward.",
+"Immediately lower your body back into a squat position and repeat the jump, switching your feet again.",
+"Continue alternating the position of your feet with each jump for the desired number of repetitions."
+]
+},
+{
+"id": "o1658",
+"omer": "1658",
+"g": "dumbbell",
+"en": "Dumbbell lunge with bicep curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"quadriceps",
+"hamstrings"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing forward.",
+"Take a step forward with your right foot, lowering your body into a lunge position. Your right knee should be bent at a 90-degree angle and your left knee should be hovering just above the ground.",
+"As you lunge forward, simultaneously curl the dumbbells towards your shoulders, keeping your elbows close to your body.",
+"Pause for a moment at the bottom of the lunge, then push through your right heel to return to the starting position, lowering the dumbbells back down to your sides.",
+"Repeat the lunge and bicep curl on the opposite side, stepping forward with your left foot.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o0415",
+"omer": "0415",
+"g": "dumbbell",
+"en": "Dumbbell alternating front raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"forearms"
+],
+"eq": [
+"dumbbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a dumbbell in each hand with your palms facing your body.",
+"Keep your back straight and your core engaged.",
+"Raise one dumbbell to the side, keeping your arm straight and your palm facing down.",
+"Continue lifting until your arm is parallel to the ground.",
+"Pause for a moment at the top, then slowly lower the dumbbell back to the starting position.",
+"Repeat with the other arm.",
+"Alternate between arms for the desired number of repetitions."
+]
+},
+{
+"id": "o0127",
+"omer": "0127",
+"g": "barbell",
+"en": "Barbell Zercher squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves",
+"core"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and toes slightly turned out.",
+"Hold the barbell in the crooks of your elbows, with your hands gripping the bar for stability.",
+"Engage your core and keep your chest lifted as you lower your hips back and down into a squat position.",
+"Keep your knees in line with your toes and your weight in your heels.",
+"Pause for a moment at the bottom of the squat, then push through your heels to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1410",
+"omer": "1410",
+"g": "barbell",
+"en": "Barbell lateral lunge",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a barbell across your upper back.",
+"Take a big step to the side with your right foot, keeping your left foot planted.",
+"Bend your right knee and lower your body down into a lunge position, keeping your left leg straight.",
+"Push off with your right foot and return to the starting position.",
+"Repeat on the other side, stepping with your left foot."
+]
+},
+{
+"id": "o0069",
+"omer": "0069",
+"g": "barbell",
+"en": "Barbell overhead squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"glutes",
+"hamstrings",
+"calves",
+"core"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and toes slightly turned out.",
+"Hold the barbell with a wide grip, positioning it overhead with your arms fully extended.",
+"Engage your core and lower your body down into a squat position, keeping your chest up and knees tracking over your toes.",
+"Pause for a moment at the bottom, then push through your heels to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0073",
+"omer": "0073",
+"g": "barbell",
+"en": "Barbell pullover",
+"bp": [
+"back"
+],
+"tm": [
+"lats"
+],
+"sm": [
+"chest",
+"triceps"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Lie flat on a bench with your head at one end and your feet on the floor.",
+"Hold a barbell with a shoulder-width grip and extend your arms straight above your chest.",
+"Keeping your arms straight, lower the barbell behind your head in a controlled manner until you feel a stretch in your lats.",
+"Pause for a moment, then raise the barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0074",
+"omer": "0074",
+"g": "barbell",
+"en": "Barbell rack pull",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"lower back"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Set up a barbell on a rack at knee height.",
+"Stand with your feet shoulder-width apart, toes pointing slightly outwards.",
+"Bend at the hips and knees to lower yourself down and grip the barbell with an overhand grip, hands shoulder-width apart.",
+"Engage your core and lift the barbell by extending your hips and knees, pulling your shoulders back and squeezing your glutes at the top.",
+"Lower the barbell back down to the starting position by bending at the hips and knees.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0118",
+"omer": "0118",
+"g": "barbell",
+"en": "Barbell underhand row",
+"bp": [
+"back"
+],
+"tm": [
+"upper back"
+],
+"sm": [
+"biceps",
+"forearms"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and knees slightly bent.",
+"Hold a barbell with an overhand grip, palms facing down, and hands slightly wider than shoulder-width apart.",
+"Bend forward at the hips, keeping your back straight and chest up, until your torso is almost parallel to the floor.",
+"Pull the barbell towards your lower chest, squeezing your shoulder blades together.",
+"Pause for a moment at the top, then slowly lower the barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0088",
+"omer": "0088",
+"g": "barbell",
+"en": "Barbell seated calf raise",
+"bp": [
+"lower legs"
+],
+"tm": [
+"calves"
+],
+"sm": [
+"hamstrings",
+"quadriceps"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Sit on a bench with your feet flat on the floor and a barbell resting on your thighs.",
+"Place the balls of your feet on a raised platform, such as a block or step.",
+"Position the barbell across your thighs and hold it securely with your hands.",
+"Keeping your back straight and your core engaged, lift your heels off the ground by extending your ankles.",
+"Pause for a moment at the top, then slowly lower your heels back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0092",
+"omer": "0092",
+"g": "barbell",
+"en": "Barbell seated overhead triceps extension",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Sit on a bench with your back straight and feet flat on the ground.",
+"Hold a barbell with an overhand grip, hands shoulder-width apart, and raise it overhead.",
+"Lower the barbell behind your head by bending your elbows, keeping your upper arms close to your head.",
+"Pause for a moment, then extend your arms to raise the barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1756",
+"omer": "1756",
+"g": "barbell",
+"en": "Barbell single leg deadlift",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"lower back"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet hip-width apart, holding a barbell in front of your thighs with an overhand grip.",
+"Shift your weight onto your left foot and lift your right foot slightly off the ground.",
+"Hinge forward at the hips, keeping your back straight and your right leg extended behind you for balance.",
+"Lower the barbell towards the ground, keeping it close to your body and your left leg slightly bent.",
+"Pause for a moment at the bottom, then engage your glutes and hamstrings to lift your torso back up to the starting position.",
+"Repeat for the desired number of repetitions, then switch sides."
+]
+},
+{
+"id": "o0099",
+"omer": "0099",
+"g": "barbell",
+"en": "Barbell Bulgarian split squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"glutes",
+"hamstrings",
+"calves"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding a barbell across your upper back.",
+"Take a large step forward with one leg, keeping your torso upright.",
+"Lower your body by bending your front knee and hip, while keeping your back leg straight.",
+"Continue lowering until your front thigh is parallel to the ground.",
+"Pause for a moment, then push through your front heel to return to the starting position.",
+"Repeat for the desired number of repetitions, then switch legs."
+]
+},
+{
+"id": "o0106",
+"omer": "0106",
+"g": "barbell",
+"en": "Barbell close-grip curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand up straight with your feet shoulder-width apart and hold a barbell with an underhand grip, hands close together.",
+"Keep your elbows close to your torso and your upper arms stationary throughout the movement.",
+"Exhale as you curl the weights while contracting your biceps. Continue to raise the bar until your biceps are fully contracted and the bar is at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Inhale as you slowly begin to bring the barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0114",
+"omer": "0114",
+"g": "barbell",
+"en": "Barbell step-up",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand in front of a bench or step with a barbell resting on your upper back.",
+"Place one foot on the bench or step, ensuring your entire foot is in contact with the surface.",
+"Push through your heel and step up onto the bench or step, fully extending your hip and knee.",
+"Pause briefly at the top, then lower yourself back down to the starting position.",
+"Repeat with the opposite leg.",
+"Continue alternating legs for the desired number of repetitions."
+]
+},
+{
+"id": "o0124",
+"omer": "0124",
+"g": "barbell",
+"en": "Barbell sumo squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"glutes",
+"hamstrings",
+"calves"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Stand with your feet wider than shoulder-width apart, toes pointing slightly outward.",
+"Hold the barbell across your upper back, resting it on your traps or rear delts.",
+"Engage your core and keep your chest up as you lower your body down into a squat, pushing your hips back and bending your knees.",
+"Lower until your thighs are parallel to the ground, or as low as you can comfortably go.",
+"Pause for a moment at the bottom, then push through your heels to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1412",
+"omer": "1412",
+"g": "barbell",
+"en": "Barbell wrist curl",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"biceps",
+"shoulders"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Sit on a bench with your feet flat on the ground and hold a barbell with an underhand grip, palms facing up.",
+"Rest your forearms on the bench, allowing your wrists to hang off the edge.",
+"Keeping your forearms stationary, exhale and curl your wrists upwards as far as possible.",
+"Hold the contracted position for a brief pause, then inhale and slowly lower the barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1411",
+"omer": "1411",
+"g": "barbell",
+"en": "Barbell reverse wrist curl",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"biceps",
+"brachialis"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Sit on a bench with your feet flat on the ground and your forearms resting on your thighs, palms facing down.",
+"Hold a barbell with an overhand grip, hands shoulder-width apart.",
+"Lower the barbell towards the ground by flexing your wrists, keeping your forearms stationary.",
+"Pause for a moment at the bottom, then slowly raise the barbell back up by extending your wrists.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0811",
+"omer": "0811",
+"g": "barbell",
+"en": "Trap bar deadlift",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"quadriceps",
+"lower back"
+],
+"eq": [
+"trap bar"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and the trap bar on the ground in front of you.",
+"Bend at the hips and knees to lower yourself down and grip the handles of the trap bar with an overhand grip.",
+"Keep your back straight and chest up as you begin to lift the trap bar off the ground by extending your hips and knees.",
+"As you lift, focus on driving through your heels and squeezing your glutes at the top of the movement.",
+"Lower the trap bar back down to the ground by bending at the hips and knees, keeping your back straight throughout the movement.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0026",
+"omer": "0026",
+"g": "barbell",
+"en": "Barbell box squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"glutes",
+"hamstrings",
+"calves"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Set up a barbell on a squat rack at chest height.",
+"Stand facing away from the rack, with your feet shoulder-width apart.",
+"Bend your knees and lower your body down into a squat position, keeping your back straight and chest up.",
+"Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart.",
+"Lift the barbell off the rack and step back, ensuring your feet are still shoulder-width apart.",
+"Lower your body down into a squat, keeping your knees in line with your toes.",
+"Pause for a moment at the bottom, then push through your heels to return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1719",
+"omer": "1719",
+"g": "barbell",
+"en": "Barbell close-grip incline press",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Set up an incline bench at a 45-degree angle.",
+"Lie down on the bench with your feet flat on the ground.",
+"Grasp the barbell with a close grip, slightly narrower than shoulder-width apart.",
+"Unrack the barbell and lower it slowly towards your chest, keeping your elbows close to your body.",
+"Pause for a moment when the barbell touches your chest.",
+"Push the barbell back up to the starting position, fully extending your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0060",
+"omer": "0060",
+"g": "barbell",
+"en": "Barbell skull crusher",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"barbell"
+],
+"ins": [
+"Lie flat on a bench with your feet flat on the ground and your head at the end of the bench.",
+"Hold the barbell with an overhand grip, hands shoulder-width apart, and extend your arms straight up over your chest.",
+"Keeping your upper arms stationary, slowly lower the barbell towards your forehead by bending your elbows.",
+"Pause for a moment when the barbell is just above your forehead, then extend your arms back up to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0446",
+"omer": "0446",
+"g": "barbell",
+"en": "EZ-bar close-grip curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Stand up straight with your feet shoulder-width apart and hold the ez barbell with an underhand grip, hands shoulder-width apart.",
+"Keep your elbows close to your torso and your upper arms stationary throughout the movement.",
+"Curl the barbell up towards your shoulders, contracting your biceps.",
+"Pause for a moment at the top, then slowly lower the barbell back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0451",
+"omer": "0451",
+"g": "barbell",
+"en": "EZ-bar reverse curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Stand up straight with your feet shoulder-width apart and hold the ez barbell with an underhand grip.",
+"Keep your elbows close to your torso and your upper arms stationary throughout the exercise.",
+"Curl the barbell upwards by contracting your biceps, while exhaling.",
+"Continue to raise the barbell until your biceps are fully contracted and the barbell is at shoulder level.",
+"Hold the contracted position for a brief pause as you squeeze your biceps.",
+"Slowly begin to bring the barbell back to the starting position as you inhale.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0454",
+"omer": "0454",
+"g": "barbell",
+"en": "EZ-bar spider curl",
+"bp": [
+"upper arms"
+],
+"tm": [
+"biceps"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and hold the ez barbell with an underhand grip, palms facing up.",
+"Rest your upper arms on a preacher bench or stability ball, allowing your elbows to hang down.",
+"Keeping your upper arms stationary, exhale and curl the barbell up towards your shoulders.",
+"Pause for a moment at the top, squeezing your biceps.",
+"Inhale and slowly lower the barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0453",
+"omer": "0453",
+"g": "barbell",
+"en": "EZ-bar seated overhead extension",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Sit on a bench with your back straight and feet flat on the ground.",
+"Hold the ez barbell with an overhand grip, hands shoulder-width apart.",
+"Raise the barbell overhead, fully extending your arms.",
+"Keeping your upper arms stationary, lower the barbell behind your head by bending your elbows.",
+"Pause for a moment, then raise the barbell back to the starting position by extending your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o2432",
+"omer": "2432",
+"g": "barbell",
+"en": "EZ-bar close-grip bench press",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Lie flat on a bench with your feet flat on the ground and your back pressed against the bench.",
+"Grasp the ez barbell with a close grip, hands shoulder-width apart, palms facing forward.",
+"Lift the barbell off the rack and hold it directly above your chest with your arms fully extended.",
+"Slowly lower the barbell towards your chest, keeping your elbows close to your body.",
+"Pause for a moment when the barbell touches your chest.",
+"Push the barbell back up to the starting position, fully extending your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0449",
+"omer": "0449",
+"g": "barbell",
+"en": "EZ-bar incline triceps extension",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Set up an incline bench at a 45-degree angle.",
+"Sit on the bench with your back against the pad and hold the ez barbell with an overhand grip.",
+"Extend your arms fully overhead, keeping your elbows close to your head.",
+"Lower the barbell behind your head by bending your elbows, keeping your upper arms stationary.",
+"Pause for a moment, then extend your arms back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1344",
+"omer": "1344",
+"g": "barbell",
+"en": "EZ-bar underhand row",
+"bp": [
+"back"
+],
+"tm": [
+"upper back"
+],
+"sm": [
+"biceps",
+"forearms"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and knees slightly bent.",
+"Hold the ez barbell with an underhand grip, palms facing up, and hands shoulder-width apart.",
+"Bend forward at the hips, keeping your back straight and chest up, until your torso is almost parallel to the floor.",
+"Pull the ez barbell towards your lower chest, squeezing your shoulder blades together.",
+"Pause for a moment at the top, then slowly lower the ez barbell back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3010",
+"omer": "3010",
+"g": "barbell",
+"en": "EZ-bar pullover",
+"bp": [
+"back"
+],
+"tm": [
+"lats"
+],
+"sm": [
+"triceps",
+"chest"
+],
+"eq": [
+"ez barbell"
+],
+"ins": [
+"Lie flat on a bench with your head at one end and your feet on the floor.",
+"Hold the EZ barbell with a pronated grip (palms facing away from you) and your hands shoulder-width apart.",
+"Extend your arms straight above your chest, keeping a slight bend in your elbows.",
+"Lower the barbell in an arc motion behind your head, maintaining the slight bend in your elbows.",
+"Pause for a moment, then return the barbell to the starting position by reversing the arc motion.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3117",
+"omer": "3117",
+"g": "band",
+"en": "Band close-grip pulldown",
+"bp": [
+"back"
+],
+"tm": [
+"lats"
+],
+"sm": [
+"biceps",
+"forearms"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Attach the band to a fixed point above you, such as a pull-up bar or sturdy beam.",
+"Sit down on a bench or chair facing the band, with your feet flat on the ground and your knees bent.",
+"Grasp the band with a close grip, palms facing towards you.",
+"Keep your back straight and engage your core.",
+"Pull the band down towards your chest, squeezing your shoulder blades together.",
+"Pause for a moment at the bottom of the movement, feeling the contraction in your lats.",
+"Slowly release the band back to the starting position, maintaining control throughout the movement.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0985",
+"omer": "0985",
+"g": "band",
+"en": "Band kneeling twisting crunch",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"obliques"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Attach the band to a sturdy anchor point at waist height.",
+"Kneel down facing away from the anchor point and hold the band with both hands, keeping your elbows bent and close to your sides.",
+"Engage your abs and slowly twist your torso to one side, bringing your hands towards your opposite hip.",
+"Pause for a moment, then slowly return to the starting position.",
+"Repeat on the other side.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o0990",
+"omer": "0990",
+"g": "band",
+"en": "Band one-arm twisting row",
+"bp": [
+"back"
+],
+"tm": [
+"upper back"
+],
+"sm": [
+"biceps",
+"shoulders"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Sit on a bench or chair with your feet flat on the ground and your back straight.",
+"Hold the band with one hand and extend your arm fully in front of you.",
+"Keeping your back straight, pull the band towards your body by bending your elbow and squeezing your shoulder blades together.",
+"At the same time, twist your torso towards the side of the pulling arm.",
+"Pause for a moment at the top, then slowly release the tension in the band and return to the starting position.",
+"Repeat for the desired number of repetitions, then switch to the other arm."
+]
+},
+{
+"id": "o0994",
+"omer": "0994",
+"g": "band",
+"en": "Band reverse wrist curl",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"forearms"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Sit on a bench or chair with your feet flat on the ground.",
+"Hold the band with an overhand grip, palms facing down, and wrap it around your fingers.",
+"Rest your forearms on your thighs, with your wrists hanging off the edge.",
+"Slowly curl your wrists upward, squeezing your forearms.",
+"Pause for a moment at the top, then slowly lower your wrists back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1007",
+"omer": "1007",
+"g": "band",
+"en": "Band standing twisting crunch",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"obliques"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and place the band around your upper back, crossing it in front of your chest.",
+"Hold the ends of the band with your hands, keeping your elbows bent and close to your sides.",
+"Engage your abs and twist your torso to one side, bringing your elbow towards the opposite knee.",
+"Pause for a moment, then return to the starting position.",
+"Repeat on the other side.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o1369",
+"omer": "1369",
+"g": "band",
+"en": "Band calf raise",
+"bp": [
+"lower legs"
+],
+"tm": [
+"calves"
+],
+"sm": [
+"ankles",
+"feet"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and place a resistance band under both feet.",
+"Hold the ends of the band with your hands for stability.",
+"Raise your heels off the ground as high as possible, using your calves.",
+"Pause for a moment at the top, then slowly lower your heels back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1016",
+"omer": "1016",
+"g": "band",
+"en": "Band wrist curl",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"biceps",
+"triceps"
+],
+"eq": [
+"band"
+],
+"ins": [
+"Sit on a bench or chair with your feet flat on the ground.",
+"Hold the band with both hands, palms facing up, and rest your forearms on your thighs.",
+"Slowly curl your wrists upward, squeezing your forearms.",
+"Pause for a moment at the top, then slowly lower your wrists back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3523",
+"omer": "3523",
+"g": "bodyweight",
+"en": "Glute bridge with feet on bench",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"core"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Sit on the edge of a bench with your back against it and your feet flat on the ground.",
+"Place your hands on the bench beside your hips for support.",
+"Engage your glutes and hamstrings, then lift your hips off the bench until your body forms a straight line from your knees to your shoulders.",
+"Pause for a moment at the top, then slowly lower your hips back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1423",
+"omer": "1423",
+"g": "bodyweight",
+"en": "Bench reverse hyper",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"lower back"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie face down on a flat bench with your hips at the edge and your legs hanging off the bench.",
+"Hold onto the bench for stability.",
+"Keeping your legs straight, raise them up towards the ceiling as high as you can.",
+"Squeeze your glutes at the top of the movement.",
+"Slowly lower your legs back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0620",
+"omer": "0620",
+"g": "bodyweight",
+"en": "Bench leg raise",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie flat on a flat bench with your back pressed against it.",
+"Place your hands under your glutes for support.",
+"Keep your legs straight and together, and lift them up towards the ceiling.",
+"Pause for a moment at the top, then slowly lower your legs back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0570",
+"omer": "0570",
+"g": "bodyweight",
+"en": "Bench knee tuck",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors",
+"lower back"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Sit on a flat bench with your legs extended straight out in front of you.",
+"Place your hands on the bench beside your hips for support.",
+"Engage your abs and lift your legs off the ground, bringing your knees towards your chest.",
+"Pause for a moment at the top, then slowly lower your legs back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3016",
+"omer": "3016",
+"g": "bodyweight",
+"en": "Curl-up",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie flat on your back with your knees bent and feet flat on the ground.",
+"Place your hands behind your head with your elbows pointing outwards.",
+"Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle.",
+"Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3662",
+"omer": "3662",
+"g": "bodyweight",
+"en": "Pike-to-cobra push-up",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"core",
+"shoulders",
+"triceps"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Start in a push-up position with your hands slightly wider than shoulder-width apart and your feet together.",
+"Engage your core and lift your hips up towards the ceiling, forming an inverted V shape with your body.",
+"Lower your upper body towards the ground by bending your elbows, keeping them close to your body.",
+"As you lower down, shift your weight forward and transition into a cobra pose by straightening your arms and lifting your chest up.",
+"Reverse the movement by bending your elbows and lowering your chest back down towards the ground.",
+"Push through your hands to return to the inverted V position.",
+"Continue the movement by lowering your hips back down towards the ground, returning to the starting push-up position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3145",
+"omer": "3145",
+"g": "bodyweight",
+"en": "Push-up plus",
+"bp": [
+"chest"
+],
+"tm": [
+"pectorals"
+],
+"sm": [
+"triceps",
+"shoulders"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Start in a high plank position with your hands slightly wider than shoulder-width apart and your body in a straight line from head to heels.",
+"Lower your body towards the ground by bending your elbows, keeping them close to your sides.",
+"Once your chest is just above the ground, push through your hands to extend your arms and lift your upper body up.",
+"At the top of the movement, protract your shoulder blades by pushing your upper back towards the ceiling.",
+"Pause for a moment, then reverse the movement by retracting your shoulder blades and lowering your body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3671",
+"omer": "3671",
+"g": "bodyweight",
+"en": "Ski step",
+"bp": [
+"cardio"
+],
+"tm": [
+"cardiovascular system"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"glutes",
+"calves"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand with your feet shoulder-width apart.",
+"Bend your knees slightly and keep your back straight.",
+"Jump to the right, landing on your right foot while swinging your left leg behind your right leg.",
+"Immediately jump to the left, landing on your left foot while swinging your right leg behind your left leg.",
+"Continue alternating jumps from side to side, mimicking a skiing motion.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3672",
+"omer": "3672",
+"g": "bodyweight",
+"en": "Forward-back step",
+"bp": [
+"cardio"
+],
+"tm": [
+"cardiovascular system"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"glutes",
+"calves"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand with your feet shoulder-width apart.",
+"Step forward with your right foot, bending your knee and lowering your body into a lunge position.",
+"Push off with your right foot and step back to the starting position.",
+"Repeat the movement with your left foot, alternating legs with each step.",
+"Continue stepping back and forth, maintaining a steady pace.",
+"Repeat for the desired duration or number of repetitions."
+]
+},
+{
+"id": "o3552",
+"omer": "3552",
+"g": "bodyweight",
+"en": "Quick feet",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"calves",
+"hamstrings"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and your arms by your sides.",
+"Begin by rapidly moving your feet up and down, as if you were running in place.",
+"Keep your movements quick and light, focusing on staying on the balls of your feet.",
+"Continue for the desired duration or number of repetitions."
+]
+},
+{
+"id": "o1774",
+"omer": "1774",
+"g": "bodyweight",
+"en": "Side plank with leg raise",
+"bp": [
+"upper legs"
+],
+"tm": [
+"abductors"
+],
+"sm": [
+"glutes",
+"obliques"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie on your side with your legs extended and stacked on top of each other.",
+"Prop yourself up on your forearm, keeping your elbow directly below your shoulder.",
+"Engage your core and lift your hips off the ground, creating a straight line from your head to your feet.",
+"While keeping your core engaged, lift your top leg as high as possible without rotating your hips.",
+"Pause for a moment at the top, then lower your leg back down.",
+"Repeat for the desired number of repetitions, then switch sides."
+]
+},
+{
+"id": "o1775",
+"omer": "1775",
+"g": "bodyweight",
+"en": "Copenhagen plank",
+"bp": [
+"upper legs"
+],
+"tm": [
+"adductors"
+],
+"sm": [
+"obliques",
+"glutes"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Start by lying on your side with your legs extended and stacked on top of each other.",
+"Prop yourself up on your forearm, keeping your elbow directly below your shoulder.",
+"Engage your core and lift your hips off the ground, creating a straight line from your head to your feet.",
+"While maintaining the side plank position, lift your top leg towards the ceiling, keeping it straight.",
+"Slowly lower your leg back down to the starting position.",
+"Repeat for the desired number of repetitions, then switch sides."
+]
+},
+{
+"id": "o1422",
+"omer": "1422",
+"g": "bodyweight",
+"en": "Pelvic tilt into bridge",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"core"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie on your back with your knees bent and feet flat on the ground.",
+"Place your arms by your sides with your palms facing down.",
+"Engage your glutes and core muscles.",
+"Tilt your pelvis upward, lifting your hips off the ground.",
+"Hold the bridge position for a few seconds.",
+"Slowly lower your hips back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o2398",
+"omer": "2398",
+"g": "bodyweight",
+"en": "Kneeling close-grip push-up",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Start by getting on your hands and knees, with your hands shoulder-width apart and your knees hip-width apart.",
+"Lower your upper body towards the ground by bending your elbows, keeping them close to your sides.",
+"Pause for a moment when your chest is just above the ground.",
+"Push through your palms to straighten your arms and return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0551",
+"omer": "0551",
+"g": "kettlebell",
+"en": "Kettlebell Turkish get-up",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"core"
+],
+"eq": [
+"kettlebell"
+],
+"ins": [
+"Start by lying on your back with your legs extended and the kettlebell held in your right hand, arm fully extended above your shoulder.",
+"Bend your right knee and place your right foot flat on the ground, keeping your left leg extended.",
+"Pressing through your right foot, lift your hips off the ground, coming into a bridge position.",
+"Slide your left leg underneath your body, bending your left knee and placing your left foot flat on the ground.",
+"Rotate your torso to the left, bringing your left hand to the ground for support.",
+"Pressing through your right foot and left hand, lift your torso off the ground, coming into a kneeling position.",
+"From the kneeling position, stand up, keeping the kettlebell extended overhead.",
+"Reverse the movement to return to the starting position.",
+"Repeat the exercise on the other side, starting with the kettlebell in your left hand."
+]
+},
+{
+"id": "o0519",
+"omer": "0519",
+"g": "kettlebell",
+"en": "Kettlebell alternating floor press",
+"bp": [
+"chest"
+],
+"tm": [
+"pectorals"
+],
+"sm": [
+"shoulders",
+"triceps"
+],
+"eq": [
+"kettlebell"
+],
+"ins": [
+"Start by lying on your back on the floor with your knees bent and feet flat on the ground.",
+"Hold a kettlebell in each hand, with your palms facing towards your feet and your arms extended straight up towards the ceiling.",
+"Lower one kettlebell down towards your shoulder while keeping the other kettlebell extended straight up.",
+"Press the lowered kettlebell back up to the starting position while simultaneously lowering the other kettlebell down towards your shoulder.",
+"Continue alternating the press motion with each kettlebell for the desired number of repetitions."
+]
+},
+{
+"id": "o0640",
+"omer": "0640",
+"g": "other",
+"en": "Medicine ball one-arm slam",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"shoulders",
+"back"
+],
+"eq": [
+"medicine ball"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, holding the medicine ball with one hand in front of your waist.",
+"Bend your knees slightly and engage your core.",
+"Raise the medicine ball above your head, fully extending your arm.",
+"Forcefully slam the medicine ball down to the ground, using your core and shoulders to generate power.",
+"Catch the medicine ball on the bounce and repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1750",
+"omer": "1750",
+"g": "other",
+"en": "Medicine ball supine throw",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"medicine ball"
+],
+"ins": [
+"Lie flat on your back on a bench with your knees bent and feet flat on the ground.",
+"Hold the medicine ball with both hands, extending your arms straight up above your chest.",
+"Lower the medicine ball towards your chest, keeping your elbows close to your body.",
+"Explosively push the medicine ball upwards, extending your arms fully and throwing the ball as high as possible.",
+"Catch the medicine ball and repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1701",
+"omer": "1701",
+"g": "other",
+"en": "Medicine ball one-hand push-up",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"medicine ball"
+],
+"ins": [
+"Start in a high plank position with your hands on the medicine ball, shoulder-width apart.",
+"Lower your body towards the ground by bending your elbows, keeping them close to your sides.",
+"Push back up to the starting position, fully extending your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0271",
+"omer": "0271",
+"g": "other",
+"en": "Stability ball crunch",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors"
+],
+"eq": [
+"stability ball"
+],
+"ins": [
+"Sit on the stability ball with your feet flat on the ground and your knees bent at a 90-degree angle.",
+"Lie back on the ball until your lower back is supported and your upper body is parallel to the floor.",
+"Place your hands behind your head or across your chest.",
+"Engage your abs and lift your upper body towards your knees, curling your torso forward.",
+"Pause for a moment at the top of the movement, then slowly lower your upper body back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0650",
+"omer": "0650",
+"g": "other",
+"en": "Stability ball knee tuck",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"hip flexors"
+],
+"eq": [
+"stability ball"
+],
+"ins": [
+"Start by sitting on the stability ball with your feet flat on the ground and your knees bent at a 90-degree angle.",
+"Place your hands on the sides of the stability ball for support.",
+"Engage your abs and slowly roll your hips forward, bringing your knees towards your chest.",
+"Pause for a moment at the top of the movement, then slowly extend your legs back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0655",
+"omer": "0655",
+"g": "other",
+"en": "Stability ball push-up",
+"bp": [
+"chest"
+],
+"tm": [
+"pectorals"
+],
+"sm": [
+"triceps",
+"shoulders",
+"core"
+],
+"eq": [
+"stability ball"
+],
+"ins": [
+"Place the stability ball on the ground and position yourself facing down with your hands on the ball, shoulder-width apart.",
+"Extend your legs straight out behind you, balancing on your toes.",
+"Engage your core and lower your chest towards the ball by bending your elbows, keeping your body in a straight line.",
+"Pause for a moment at the bottom, then push yourself back up to the starting position by straightening your arms.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0675",
+"omer": "0675",
+"g": "other",
+"en": "Stability ball reverse hyper",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"lower back"
+],
+"eq": [
+"stability ball"
+],
+"ins": [
+"Lie face down on a stability ball with your hips resting on the ball and your legs extended straight behind you.",
+"Place your hands on the ground in front of you for stability.",
+"Engaging your glutes and hamstrings, lift your legs up towards the ceiling as high as you can.",
+"Pause for a moment at the top, then slowly lower your legs back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0859",
+"omer": "0859",
+"g": "vest",
+"en": "Wrist roller",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"biceps",
+"triceps"
+],
+"eq": [
+"weighted"
+],
+"ins": [
+"Attach a weight to one end of a rope or bar.",
+"Hold the other end of the rope or bar with both hands, palms facing down.",
+"Stand with your feet shoulder-width apart and your arms fully extended in front of you.",
+"Slowly roll the weight up towards your hands by flexing your wrists.",
+"Pause for a moment at the top, then slowly lower the weight back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0613",
+"omer": "0613",
+"g": "stretch",
+"en": "Side-lying quad stretch",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"hamstrings"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie on your side with your legs straight.",
+"Bend your top leg and grab your ankle or foot with your hand.",
+"Gently pull your ankle or foot towards your glutes until you feel a stretch in your quads.",
+"Hold the stretch for 20-30 seconds.",
+"Release the stretch and repeat on the other side."
+]
+},
+{
+"id": "o1418",
+"omer": "1418",
+"g": "stretch",
+"en": "Knees to chest",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"quadriceps"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Start by standing with your feet shoulder-width apart.",
+"Bend your knees and lower your body down into a squat position.",
+"As you squat down, bring your knees up towards your chest and hug them with your arms.",
+"Hold this position for a moment, then slowly return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o1587",
+"omer": "1587",
+"g": "stretch",
+"en": "Seated straddle stretch",
+"bp": [
+"upper legs"
+],
+"tm": [
+"hamstrings"
+],
+"sm": [
+"quadriceps",
+"calves"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Sit on the ground with your legs extended in a wide angle.",
+"Flex your feet and engage your quadriceps.",
+"Place your hands on the ground behind you for support.",
+"Keeping your back straight, lean forward from your hips.",
+"Continue leaning forward until you feel a stretch in your hamstrings.",
+"Hold this position for a few breaths.",
+"Slowly release the stretch and return to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0721",
+"omer": "0721",
+"g": "stretch",
+"en": "Wrist stretch",
+"bp": [
+"lower arms"
+],
+"tm": [
+"forearms"
+],
+"sm": [
+"wrists",
+"hands"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and your arms extended in front of you.",
+"Extend your right arm out to the side, parallel to the ground, with your palm facing down.",
+"With your left hand, grab your right hand and gently pull it towards your body, feeling a stretch in your right forearm.",
+"Hold the stretch for 15-30 seconds, then release.",
+"Repeat on the other side."
+]
+},
+{
+"id": "o1362",
+"omer": "1362",
+"g": "stretch",
+"en": "Sphinx stretch",
+"bp": [
+"back"
+],
+"tm": [
+"spine"
+],
+"sm": [
+"glutes",
+"hamstrings"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie face down on the ground with your forearms flat on the floor, elbows directly under your shoulders.",
+"Engage your core and lift your chest off the ground, keeping your forearms and toes on the floor.",
+"Hold this position for a few seconds, making sure to keep your neck in a neutral position.",
+"Slowly lower your chest back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o2329",
+"omer": "2329",
+"g": "stretch",
+"en": "Seated spine twist",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"obliques",
+"lower back"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Sit on the ground with your legs extended in front of you.",
+"Bend your knees and place your feet flat on the ground, hip-width apart.",
+"Place your hands behind your head with your elbows pointing outwards.",
+"Engage your abs and slowly twist your torso to the right, bringing your right elbow towards your left knee.",
+"Pause for a moment at the end of the twist, then slowly return to the starting position.",
+"Repeat the twist to the left side, bringing your left elbow towards your right knee.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o1564",
+"omer": "1564",
+"g": "stretch",
+"en": "Strap hip flexor and quad stretch",
+"bp": [
+"upper legs"
+],
+"tm": [
+"quads"
+],
+"sm": [
+"hamstrings",
+"glutes"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand upright with your feet shoulder-width apart.",
+"Hold onto a stable object for support.",
+"Bend your right knee and bring your right foot towards your glutes, grabbing the rope with your right hand.",
+"Slowly pull your right foot towards your glutes, feeling a stretch in your right quad.",
+"Hold the stretch for 20-30 seconds.",
+"Release the stretch and repeat on the left side."
+]
+},
+{
+"id": "o1599",
+"omer": "1599",
+"g": "stretch",
+"en": "Strap hamstring and calf stretch",
+"bp": [
+"upper legs"
+],
+"tm": [
+"hamstrings"
+],
+"sm": [
+"calves"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand upright with your feet shoulder-width apart.",
+"Hold the strap with both hands and place it around the ball of your foot.",
+"Keep your leg straight and slowly lean forward from your hips, keeping your back straight.",
+"Feel the stretch in your hamstring and calf muscles.",
+"Hold the stretch for 20-30 seconds.",
+"Release the stretch and repeat with the other leg.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o3639",
+"omer": "3639",
+"g": "stretch",
+"en": "Lying knee twist",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"obliques",
+"hip flexors"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Lie flat on your back with your knees bent and feet flat on the ground.",
+"Extend your arms out to the sides, perpendicular to your body.",
+"Keeping your knees together, slowly lower them to one side, aiming to touch the ground with your knees.",
+"Pause for a moment, then engage your core and slowly lift your knees back to the starting position.",
+"Repeat the movement to the other side.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o1407",
+"omer": "1407",
+"g": "stretch",
+"en": "Wall calf stretch",
+"bp": [
+"lower legs"
+],
+"tm": [
+"calves"
+],
+"sm": [
+"hamstrings"
+],
+"eq": [
+"body weight"
+],
+"ins": [
+"Stand facing a wall with your feet hip-width apart.",
+"Place your hands against the wall at shoulder height.",
+"Step back with one foot, keeping your heel on the ground and your leg straight.",
+"Bend your front knee slightly and lean forward, feeling a stretch in your calf.",
+"Hold the stretch for 20-30 seconds.",
+"Switch legs and repeat the stretch."
+]
+},
+{
+"id": "o0192",
+"omer": "0192",
+"g": "cable",
+"en": "Cable one-arm lateral raise",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"traps",
+"triceps"
+],
+"eq": [
+"cable"
+],
+"ins": [
+"Stand with your feet shoulder-width apart, facing the cable machine.",
+"Hold the cable handle with one hand, palm facing down, and stand far enough away from the machine so that there is tension on the cable.",
+"Keep your arm straight and slowly raise it out to the side until it is parallel to the ground.",
+"Pause for a moment at the top, then slowly lower your arm back down to the starting position.",
+"Repeat for the desired number of repetitions, then switch sides."
+]
+},
+{
+"id": "o0228",
+"omer": "0228",
+"g": "cable",
+"en": "Cable glute kickback",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"hamstrings",
+"quadriceps"
+],
+"eq": [
+"cable"
+],
+"ins": [
+"Attach a cable to a low pulley and stand facing away from the machine.",
+"Place the cable around your ankle and stand with your feet shoulder-width apart.",
+"Keep your core engaged and your back straight throughout the exercise.",
+"Slowly extend your leg straight back, squeezing your glutes at the top of the movement.",
+"Pause for a moment, then return to the starting position.",
+"Repeat for the desired number of repetitions.",
+"Switch sides and repeat with the other leg."
+]
+},
+{
+"id": "o0174",
+"omer": "0174",
+"g": "cable",
+"en": "Cable judo throw",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"obliques",
+"shoulders"
+],
+"eq": [
+"cable"
+],
+"ins": [
+"Stand facing the cable machine with your feet shoulder-width apart.",
+"Hold the cable handle with both hands at chest level, palms facing down.",
+"Engage your core and rotate your torso to the right, pulling the cable across your body.",
+"As you rotate, pivot your back foot and allow your hips to rotate naturally.",
+"Extend your arms fully and finish the movement by flipping the cable handle over your shoulder.",
+"Return to the starting position by reversing the movement, rotating your torso back to the center.",
+"Repeat the movement on the opposite side.",
+"Continue alternating sides for the desired number of repetitions."
+]
+},
+{
+"id": "o1270",
+"omer": "1270",
+"g": "cable",
+"en": "Cable low-to-high fly",
+"bp": [
+"chest"
+],
+"tm": [
+"pectorals"
+],
+"sm": [
+"deltoids",
+"triceps"
+],
+"eq": [
+"cable"
+],
+"ins": [
+"Attach the handles to the cables at chest height.",
+"Stand in the center of the cable machine with one foot slightly in front of the other.",
+"Grasp the handles with your palms facing down and your arms extended out to the sides.",
+"Keep a slight bend in your elbows and engage your core.",
+"Pull the cables together in front of your chest, crossing them over each other.",
+"Squeeze your chest muscles at the peak of the movement.",
+"Slowly release the cables back to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0774",
+"omer": "0774",
+"g": "machine",
+"en": "Smith standing overhead press",
+"bp": [
+"shoulders"
+],
+"tm": [
+"delts"
+],
+"sm": [
+"triceps",
+"upper back"
+],
+"eq": [
+"smith machine"
+],
+"ins": [
+"Stand with your feet shoulder-width apart and your knees slightly bent.",
+"Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart.",
+"Lift the barbell off the rack and bring it down to shoulder level, with your palms facing forward.",
+"Press the barbell upward until your arms are fully extended overhead.",
+"Pause for a moment at the top, then slowly lower the barbell back down to shoulder level.",
+"Repeat for the desired number of repetitions."
+]
+},
+{
+"id": "o0756",
+"omer": "0756",
+"g": "machine",
+"en": "Smith hip thrust",
+"bp": [
+"waist"
+],
+"tm": [
+"abs"
+],
+"sm": [
+"glutes",
+"hamstrings"
+],
+"eq": [
+"smith machine"
+],
+"ins": [
+"Position yourself on the smith machine with your back against the pad and your feet shoulder-width apart.",
+"Place your hands on the barbell, slightly wider than shoulder-width apart.",
+"Engage your core and glutes, then push through your heels to raise your hips off the ground.",
+"Continue lifting until your body forms a straight line from your knees to your shoulders.",
+"Hold for a moment at the top, then slowly lower your hips back down to the starting position.",
+"Repeat for the desired number of repetitions."
+]
+}
+]

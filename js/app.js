@@ -6,6 +6,7 @@ import { snd, buzz, unlockAudio } from "./sound.js";
 import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
 import { toast, fmtClock, fmtKg } from "./ui.js";
+import { QUESTIONS, newCoach, localPlan, askGrok, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
 
 const app = document.getElementById("app");
 let lastRoute = "", lastRunKey = "";
@@ -121,10 +122,110 @@ function suggest(p, block, cat, k) {
   list.sort((a, b) => score(b) - score(a)).slice(0, k).forEach(e => addItem(p, e.id, block));
 }
 
+
+/* ===== Eigene Zahlentastatur ===== */
+const KP_RANGE = { sets: [1, 20], reps: [0, 200], t: [5, 3600], rest: [0, 600], pct: [30, 100], kg: [0, 500], bw: [20, 300], height: [100, 250], calcKg: [2.5, 500], calcReps: [1, 12] };
+function kpGet(attr, key) {
+  if (attr === "cur") return W[key];
+  if (attr === "st") { const [i, k] = key.split("|"); return curProg()?.items[+i]?.[k] ?? 0; }
+  if (attr === "pf") return D.profile[key];
+  if (attr === "bw") return D.profile.bw;
+  if (attr === "max") return D.maxes[key] || estimatedMax(key) || 0;
+  if (attr === "calc") return U[key];
+  return 0;
+}
+function kpSet(attr, key, v) {
+  const k = attr === "st" ? key.split("|")[1] : attr === "bw" ? "bw" : attr === "max" ? "kg" : key;
+  const [lo, hi] = KP_RANGE[k] || [0, 1e4];
+  v = Math.min(hi, Math.max(lo, Math.round(v * 10) / 10));
+  if (attr === "cur") adjust(key, v - W[key]);
+  else if (attr === "st") { const [i, kk] = key.split("|"); const x = curProg()?.items[+i]; if (x) x[kk] = v; }
+  else if (attr === "pf") D.profile[key] = v;
+  else if (attr === "bw") D.profile.bw = v;
+  else if (attr === "max") { if (v) D.maxes[key] = v; else delete D.maxes[key]; }
+  else if (attr === "calc") U[key] = v;
+}
+function kpOpen(spec) {
+  const parts = spec.split("|"), attr = parts[0], label = parts.at(-1), key = parts.slice(1, -1).join("|");
+  const k = attr === "st" ? key.split("|")[1] : attr === "bw" ? "bw" : attr === "max" ? "kg" : key;
+  const heavy = ["kg", "bw", "calcKg"].includes(k);
+  const quick = heavy ? [-5, -2.5, 2.5, 5, 10] : ["t", "rest"].includes(k) ? [-15, 15, 30, 60] : k === "pct" ? [-5, -2.5, 2.5, 5] : k === "height" ? [-5, -1, 1, 5] : [-1, 1, 2, 5];
+  const v = kpGet(attr, key);
+  U.kp = { attr, key, label, unit: "", dec: heavy || k === "pct", quick, val: String(+(+v).toFixed(1)).replace(".", ","), fresh: true };
+  U.sheet = "kp"; U.sheetNew = true;
+}
+function kpKey(c) {
+  const k = U.kp; if (!k) return;
+  if (c === "del") { k.val = k.fresh ? "" : k.val.slice(0, -1); k.fresh = false; return; }
+  if (c === ",") { if (!k.dec) return; if (k.fresh) { k.val = "0"; k.fresh = false; } if (!k.val.includes(",")) k.val = (k.val || "0") + ","; return; }
+  if (k.fresh) { k.val = ""; k.fresh = false; }
+  if (k.val.includes(",") && k.val.split(",")[1].length >= 2) return;
+  if (k.val.replace(",", "").length >= 5) return;
+  k.val = (k.val === "0" ? "" : k.val) + c;
+}
+const kpNum = () => parseFloat((U.kp.val || "0").replace(",", ".")) || 0;
+function kpApply() { const k = U.kp; if (!k) return; kpSet(k.attr, k.key, kpNum()); U.kp = null; U.sheet = null; save(); render(); }
+
+/* Halten auf + / − zählt immer schneller */
+let hold = null, swallowClick = false;
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest("[data-hold]"); if (!b) return;
+  const name = Object.keys(b.dataset).find(k => k !== "hold"), val = b.dataset[name];
+  const attr = "data-" + name.replace(/[A-Z]/g, m => "-" + m.toLowerCase());
+  let n = 0;
+  const fire = () => { const el = document.querySelector(`[${attr}="${CSS.escape(val)}"]`); if (!el) return stopHold(); swallowClick = false; el.click(); swallowClick = true; n++; hold.t = setTimeout(fire, n < 6 ? 140 : n < 20 ? 70 : 35); };
+  hold = { t: setTimeout(fire, 380) };
+});
+function stopHold() { if (hold) { clearTimeout(hold.t); hold = null; } }
+document.addEventListener("pointerup", stopHold);
+document.addEventListener("pointercancel", stopHold);
+document.addEventListener("contextmenu", e => { if (e.target.closest("[data-hold],.kp-val")) e.preventDefault(); });
+
+/* ===== KI-Coach ===== */
+const C = () => U.coach || (U.coach = newCoach());
+function coachClick(d) {
+  const c = C(); c.err = "";
+  if (d.cstep !== undefined) { c.step = Math.max(0, Math.min(QUESTIONS.length - 1, +d.cstep)); return; }
+  if (d.copt !== undefined) {
+    const q = QUESTIONS[c.step], k = q.k, v = ["days", "min"].includes(k) ? +d.copt : d.copt;
+    if (!q.multi) { c.a[k] = v; c.step++; return; }
+    let arr = c.a[k];
+    if (k === "limits") arr = v === "none" ? ["none"] : arr.filter(x => x !== "none");
+    c.a[k] = arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+    if (k === "limits" && !c.a[k].length) c.a[k] = ["none"];
+    return;
+  }
+  if (d.cask !== undefined) {
+    const i = +d.cask;
+    if (c.ask.multi) { c.sel = c.sel.includes(i) ? c.sel.filter(x => x !== i) : [...c.sel, i]; return; }
+    c.sel = [i]; coachAnswer();
+  }
+}
+function coachAnswer() { const c = C(); const txt = c.sel.map(i => c.ask.options[i]).join(", "); c.sel = []; coachAsk(txt); }
+async function coachAsk(text) {
+  const c = C(); c.busy = true; c.err = ""; render();
+  try {
+    const r = await askGrok(c, text);
+    c.say = r.say; c.ask = r.plan ? null : r.ask;
+    if (r.plan) { c.plan = r.plan; c.src = "ai"; }
+  } catch (e) {
+    c.err = t("ai_err_" + (["key", "limit"].includes(e.message) ? e.message : "net"));
+    if (!c.plan) { c.plan = localPlan(c.a); c.src = "local"; c.ask = null; }
+  }
+  c.busy = false; c.draft = ""; render();
+}
+function coachRun() {
+  const c = C(); c.msgs = []; c.say = ""; c.ask = null; c.plan = null;
+  D.profile.goal = ["muscle", "strength", "lose", "fit", "power"].includes(c.a.goal) ? c.a.goal : D.profile.goal; D.profile.lvl = c.a.lvl;
+  if (hasAI()) return coachAsk(c.a.note);
+  c.plan = localPlan(c.a); c.src = "local"; snd.set(); render();
+}
+
 /* ===== Klicks ===== */
-const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump]";
+const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("click", e => {
+  if (swallowClick) { swallowClick = false; return; }
   const el = e.target.closest(SEL);
   if (!el || el.disabled) return;
   const d = el.dataset;
@@ -134,7 +235,13 @@ document.addEventListener("click", e => {
   const p = curProg();
   let rerender = true;
 
-  if (d.closesheet !== undefined) { U.sheet = null; render(); return; }
+  if (d.closesheet !== undefined) { U.sheet = null; U.kp = null; render(); return; }
+  if (d.kp) { kpOpen(d.kp); render(); return; }
+  if (d.kk) { kpKey(d.kk); render(); return; }
+  if (d.kq) { U.kp.val = String(Math.max(0, +(kpNum() + +d.kq).toFixed(1))).replace(".", ","); U.kp.fresh = true; render(); return; }
+  if (d.kok !== undefined) { kpApply(); return; }
+  if (d.copt !== undefined || d.cstep !== undefined || d.cask !== undefined) { coachClick(d); render(); return; }
+  if (d.aimodel) { AI.model = d.aimodel; saveAI(); render(); return; }
   if (d.go !== undefined) { go(d.go); return; }
   if (d.back !== undefined) { if (d.back === "back") history.length > 1 ? history.back() : go("library"); else go(d.back); return; }
 
@@ -239,6 +346,22 @@ function action(a, el, p) {
     case "endWorkout":
       if (U.confirm !== "end") { U.confirm = "end"; return; }
       U.confirm = null; finish(); if (!W.result || !W.result.sets) { go("home"); return false; } return false;
+    case "coachRun": coachRun(); return false;
+    case "coachAnswer": coachAnswer(); return false;
+    case "coachSend": { const c = C(), m = (c.draft || "").trim(); if (m) coachAsk(m); return false; }
+    case "coachAnalyze": C().msgs = []; coachAsk("Analyze my training of the last 4 weeks and give me concrete suggestions. If useful, propose an improved plan."); return false;
+    case "coachReset": U.coach = newCoach(); return;
+    case "coachAdopt": {
+      const c = C(); if (!c.plan) return;
+      const made = adoptPlan(c.plan); U.coach = null; U.ptab = "mine"; snd.finish(); toast(t("plan_added")); go(made.length === 1 ? "prog/" + made[0].id : "programs"); return false;
+    }
+    case "aiSave": {
+      const k = (U.aiDraft || "").trim(); if (!k) return;
+      AI.key = k; AI.model = ""; saveAI(); U.aiDraft = ""; U.aiMsg = "…"; render();
+      loadModels().then(() => { U.aiMsg = "ok"; render(); }).catch(e => { U.aiMsg = e.message === "key" ? "key" : "net"; if (e.message === "key") { delete AI.key; saveAI(); } render(); });
+      return false;
+    }
+    case "aiRemove": delete AI.key; delete AI.model; delete AI.models; saveAI(); U.aiMsg = ""; return;
     case "addBw": D.bwLog.push({ d: Date.now(), kg: D.profile.bw }); toast(t("saved")); return;
     case "export": download(`fitness-pro-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(D, null, 1)); return false;
     case "reset":
@@ -300,7 +423,15 @@ document.addEventListener("pointercancel", endDrag);
 
 /* ===== Zoom sperren, Handy hochkant ===== */
 document.addEventListener("gesturestart", e => e.preventDefault());
-document.addEventListener("keydown", e => { if (e.key === "Escape" && U.sheet) { U.sheet = null; render(); } });
+document.addEventListener("keydown", e => {
+  if (U.sheet === "kp" && U.kp) {
+    if (/^[0-9]$/.test(e.key)) kpKey(e.key); else if (e.key === "," || e.key === ".") kpKey(",");
+    else if (e.key === "Backspace") kpKey("del"); else if (e.key === "Enter") return kpApply(); else if (e.key !== "Escape") return;
+    if (e.key !== "Escape") { e.preventDefault(); return render(); }
+  }
+  if (e.key === "Enter" && e.target.id === "coachMsg") { e.preventDefault(); const m = (C().draft || "").trim(); if (m) coachAsk(m); return; }
+  if (e.key === "Escape" && U.sheet) { U.sheet = null; U.kp = null; render(); }
+});
 if (matchMedia("(pointer: coarse) and (max-width: 600px)").matches) screen.orientation?.lock?.("portrait").catch(() => {});
 
 /* ===== Eingaben ===== */
@@ -308,6 +439,9 @@ document.addEventListener("input", e => {
   const el = e.target, k = el.dataset?.input; if (!k) return;
   if (k === "name") { D.profile.name = el.value.slice(0, 30); save(); }
   else if (k === "pgname") { const p = curProg(); if (p) { p.name = el.value.slice(0, 40); p.renamed = true; save(); } }
+  else if (k === "coachnote") { C().a.note = el.value.slice(0, 400); }
+  else if (k === "coachmsg") { C().draft = el.value.slice(0, 300); }
+  else if (k === "aikey") { U.aiDraft = el.value; }
   else if (k === "libq") { U.q = el.value; const box = document.getElementById("libList"); if (box) box.innerHTML = libGrid(); }
   else if (k === "pickq") { U.pickQ = el.value; const [pid, b] = route().arg.split("/"); const box = document.getElementById("pickList"); if (box) box.innerHTML = pickRows(pickList(pid, b), pid, b); }
 });

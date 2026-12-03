@@ -7,6 +7,7 @@ src1 = json.load(open(P('exercisedb-selected.json'), encoding='utf-8'))
 src2 = json.load(open(P('exercisedb-selected-2.json'), encoding='utf-8'))
 src3 = json.load(open(P('exercisedb-selected-3.json'), encoding='utf-8'))
 src4 = json.load(open(P('exercisedb-selected-4.json'), encoding='utf-8'))  # Version 3.1, Animation direkt in 360 px
+src5 = json.load(open(P('exercisedb-selected-5.json'), encoding='utf-8'))  # Version 3.2, Zuhause: Kurz-/Langhantel, Bank, Bänder
 
 def lines(f):
     for line in open(P(f), encoding='utf-8'):
@@ -21,9 +22,10 @@ for f in ('translations-tr-1.txt', 'translations-tr-2.txt'):    # id|tr|tr-Schri
 for f in ('translations-3.txt', 'translations-4.txt', 'translations-5.txt', 'translations-6.txt'):  # id|de|ar|tr|de|ar|tr
     for i, de, ar, t, sde, sar, st in lines(f):
         tr[i] = dict(de=de, ar=ar, tr_=t, sde=sde.split('~'), sar=sar.split('~'), str_=st.split('~'))
-O2ID = {o['omer']: o['id'] for o in src4}
-for o, de, ar, t, sde, sar, st in lines('translations-7.txt'):      # Schlüssel = Nummer der 360-px-Animation
-    tr[O2ID[o]] = dict(de=de, ar=ar, tr_=t, sde=sde.split('~'), sar=sar.split('~'), str_=st.split('~'))
+O2ID = {o['omer']: o['id'] for o in src4 + src5}
+for f in ('translations-7.txt', 'translations-8.txt', 'translations-9.txt'):   # Schlüssel = Nummer der 360-px-Animation
+    for o, de, ar, t, sde, sar, st in lines(f):
+        tr[O2ID[o]] = dict(de=de, ar=ar, tr_=t, sde=sde.split('~'), sar=sar.split('~'), str_=st.split('~'))
 
 EQ = {'bodyweight': 'body', 'warmup': 'body', 'stretch': 'body', 'dumbbell': 'db', 'barbell': 'bb', 'kettlebell': 'kb',
       'band': 'band', 'cable': 'cable', 'machine': 'mach', 'vest': 'vest'}
@@ -31,18 +33,18 @@ EQ_OTHER = {'medicine ball': 'mb', 'stability ball': 'ball', 'rope': 'rope'}
 BP = {'back': 'back', 'chest': 'chest', 'shoulders': 'shoulders', 'upper arms': 'arms', 'lower arms': 'arms',
       'upper legs': 'legs', 'lower legs': 'legs', 'waist': 'core', 'cardio': 'full', 'neck': 'shoulders'}
 NEEDS_BAR = {'72BC5Za', '0V2YQjW', 'uTBt1HV', 'BaE7O6U', 'HMzLjXx', 'Gk1r408', 'QOA0FD0', 'JsOV1SU', 'YAk5dIw', 'lBDjFxJ', 'dVeWXf2', 'I3tsCnC', '9WTm7dq', '1YUWDNZ', 'r1XNRYB', 'Qqi7bko', 'VnfUNW7', 'VPPtusI', '4Ml7QFO'}
-NEEDS_BENCH = {'qx4fgX7', '7vG5o25', 'SpYC0Kp', 'yz9nUhF', 'ESOd5Pl', '9XjtHvS', 'EIeI8Vf', 'qOgPVf6', 'EMpUwRI', 'B3Rxp6L', 'mpKZGWz', 'DwhEmmE',
+NEEDS_BENCH = {'o0320', 'o0324', 'o0326', 'o3541', 'o3542', 'o0337', 'o0352', 'o0292', 'o0369', 'o0368', 'o0374', 'o0404', 'o0436', 'o0291', 'o0339', 'o1379', 'o0073', 'o0088', 'o0092', 'o0099', 'o0114', 'o1412', 'o1411', 'o0026', 'o1719', 'o0060', 'o0454', 'o2432', 'o0449', 'o3010', 'o3523', 'o1423', 'o0620', 'o0570', 'o1775', 'o0756', 'qx4fgX7', '7vG5o25', 'SpYC0Kp', 'yz9nUhF', 'ESOd5Pl', '9XjtHvS', 'EIeI8Vf', 'qOgPVf6', 'EMpUwRI', 'B3Rxp6L', 'mpKZGWz', 'DwhEmmE',
                '7jGOBF3', 'F3xgbjF', '3TZduzM', 'J6Dx1Mu', 'GrO65fd', 'kTbSH9h', '9RT8oQW', 'MU9HnE7'}
 # Explosivkraft (Sprünge, Würfe, Reißen, Umsetzen)
-POWER = {'LIlE5Tn', 'dK9394r', 'SiWCcTN', 'UHJlbu3', 'aXcUyKb', 'ktf3nvW', 'wigSg76', 'PM1PZjg', 'uZKq7lo', '1gFNTZV',
+POWER = {'o0371', 'o0640', 'o1750', 'LIlE5Tn', 'dK9394r', 'SiWCcTN', 'UHJlbu3', 'aXcUyKb', 'ktf3nvW', 'wigSg76', 'PM1PZjg', 'uZKq7lo', '1gFNTZV',
          'SGY8Zui', 'dG5Smob', '6pTkI99', '7Hg55JG', 'M74kdvm', '7Ba7bQ2', 'S37C94C', 'oHg8eop', 'PsVS1QP', 'LHWF7us', 'Qoujh3Q', 'JsOV1SU'}
-TIMED = {'XooAdhl': 20, 'ZuXu4Eq': 20, 'sVQCCeG': 30, 'RKjH6Lt': 30, 'qPEzJjA': 40, 'hCjGsRQ': 45, 'CosupLu': 30, 'UVo2Qs2': 30, 'VBAWRPG': 45, 'UpWmA5E': 20, '0Yz8WdV': 30}
+TIMED = {'o3548': 30, 'o1775': 20, 'XooAdhl': 20, 'ZuXu4Eq': 20, 'sVQCCeG': 30, 'RKjH6Lt': 30, 'qPEzJjA': 40, 'hCjGsRQ': 45, 'CosupLu': 30, 'UVo2Qs2': 30, 'VBAWRPG': 45, 'UpWmA5E': 20, '0Yz8WdV': 30}
 STRETCH = {'01qpYSe'}
 WARM = {'mr7pkqP'}
 KG = {'dumbbell': 10, 'barbell': 30, 'kettlebell': 12, 'cable': 15, 'machine': 25, 'other': 5, 'vest': 10}
 
 out = []; warm_n = 0
-for o in src1 + src2 + src3 + src4:
+for o in src1 + src2 + src3 + src4 + src5:
     t = tr.get(o['id']); assert t and 'tr_' in t, ('Übersetzung fehlt', o['id'], o['en'])
     g = o['g']
     eq0 = EQ_OTHER.get(o['eq'][0]) or EQ.get(g, 'body')

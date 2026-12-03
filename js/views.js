@@ -6,6 +6,7 @@ import { EXERCISES } from "./data/exercises.js";
 import { t, tt, lang, muscle, L, LANG_LIST } from "./i18n.js";
 import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
 import { SOUND_PACKS } from "./sound.js";
+import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
 // Zustand der Oberfläche
@@ -15,7 +16,7 @@ export const U = { cat: "all", mu: "all", eqOnly: true, eqF: "all", q: "", range
 /* ===== Namen von Programmen ===== */
 const workoutOf = p => planByKey(p.planKey)?.workouts.find(w => w.key === p.wkey);
 export const progName = p => (!p.planKey || p.renamed) ? (p.name || t("mine")) : L(workoutOf(p)?.name) || L(planByKey(p.planKey)?.name);
-export const planName = p => p.planKey ? L(planByKey(p.planKey)?.name) : "";
+export const planName = p => p.planKey ? L(planByKey(p.planKey)?.name) : (p.groupName || "");
 export function fullName(p) {
   if (!p.planKey || p.renamed) return progName(p);
   const pl = planByKey(p.planKey);
@@ -35,7 +36,7 @@ const page = (body, tab, cls = "") => `<div class="page ${cls}"><div class="wrap
 const head = (title, back, right = "") => `<header class="hdr">${back ? `<button class="ib" data-back="${back}" aria-label="Zurück">${ic("back", "flip")}</button>` : ""}<h1>${title}</h1>${right}</header>`;
 const sec = (title, right = "") => `<div class="sec"><h2>${title}</h2>${right}</div>`;
 const stepper = (attr, val, step, label, cls = "") =>
-  `<div class="stp ${cls}">${label ? `<small>${label}</small>` : ""}<div class="stp-in"><button data-${attr}="-${step}" aria-label="−">${ic("minus")}</button><output class="num">${fmtNum(val, 1)}</output><button data-${attr}="${step}" aria-label="+">${ic("plus")}</button></div></div>`;
+  `<div class="stp ${cls}">${label ? `<small>${label}</small>` : ""}<div class="stp-in"><button data-${attr}="-${step}" data-hold aria-label="−">${ic("minus")}</button><button class="kp-val num" data-kp="${attr}|${step.split("|").slice(0, -1).join("|") || attr}|${esc(label)}">${fmtNum(val, 1)}</button><button data-${attr}="${step}" data-hold aria-label="+">${ic("plus")}</button></div></div>`;
 const liveBanner = () => W.active ? `<button class="live" data-go="run"><span class="live-dot"></span><span>${t("live")}</span>${ic("chev", "flip")}</button>` : "";
 const media = (id, cls = "") => `<div class="media ${cls}">${gif(id)}</div>`;
 
@@ -44,9 +45,51 @@ const dots = k => `<div class="ob-dots">${[1, 2, 3, 4].map(i => `<i class="${i <
 const obFoot = next => D.profile.onboarded
   ? `<div class="ob-foot"><button class="btn primary lg" data-back="settings">${t("save")}</button></div>`
   : `<div class="ob-foot"><button class="btn primary lg" data-go="${next}">${t("cont")}</button></div>`;
+const coachInput = c => `<div class="coach-in"><input class="inp" id="coachMsg" data-input="coachmsg" placeholder="${t("refine_ph")}" value="${esc(c.draft || "")}" maxlength="300" enterkeyhint="send">
+  <button class="btn go" data-act="coachSend" aria-label="${t("send")}">${ic("send")}</button></div>`;
 const optBtn = (on, attr, icon, title, sub = "") => `<button class="opt ${on ? "on" : ""}" ${attr}><span class="opt-ic">${ic(icon)}</span><span class="grow">${title}${sub ? `<small>${sub}</small>` : ""}</span>${on ? `<span class="opt-ck">${ic("check")}</span>` : ""}</button>`;
 
 export const views = {
+
+  /* ===== KI-Coach ===== */
+  coach() {
+    const c = U.coach || (U.coach = newCoach()), a = c.a;
+    const top = `<header class="hdr">${c.step > 0 && !c.plan && !c.busy ? `<button class="ib" data-cstep="${c.step - 1}" aria-label="${t("back")}">${ic("back", "flip")}</button>` : `<button class="ib" data-back="home" aria-label="${t("back")}">${ic("back", "flip")}</button>`}
+      <h1>${ic("spark")} ${t("coach")}</h1>${c.step > 0 || c.plan ? `<button class="ib" data-act="coachReset" aria-label="${t("again")}">${ic("refresh")}</button>` : ""}</header>`;
+    const badge = `<div class="ai-badge ${hasAI() ? "on" : ""}">${ic("spark")} ${hasAI() ? t("with_grok") : t("without_ai")}${hasAI() ? "" : ` · <a data-go="settings">${t("ai_connect")}</a>`}</div>`;
+    let body;
+    if (c.busy) body = `<div class="coach-busy"><div class="spin"></div><p>${t("thinking")}</p></div>`;
+    else if (c.ask && !c.plan) {
+      body = `${c.say ? `<div class="bubble">${esc(c.say)}</div>` : ""}<h2 class="disp cq">${esc(c.ask.q)}</h2>
+        <div class="opts">${c.ask.options.map((o, i) => `<button class="opt ${c.sel.includes(i) ? "on" : ""}" data-cask="${i}"><span class="grow">${esc(o)}</span>${c.sel.includes(i) ? `<span class="opt-ck">${ic("check")}</span>` : ""}</button>`).join("")}</div>
+        ${c.ask.multi ? `<button class="btn go lg" data-act="coachAnswer" ${c.sel.length ? "" : "disabled"}>${t("cont")}</button>` : ""}
+        ${coachInput(c)}`;
+    } else if (c.plan) {
+      const p = c.plan;
+      body = `${c.err ? `<div class="note warn">${esc(c.err)}</div>` : ""}${c.say ? `<div class="bubble">${esc(c.say)}</div>` : ""}
+        <div class="coach-plan"><small class="eyebrow">${c.src === "ai" ? "Grok" : t("without_ai")}</small><h2 class="disp">${esc(p.name)}</h2>
+        ${p.workouts.map(w => `<div class="card cw"><div class="cw-head"><b>${esc(w.name)}</b><span class="chip on sm">${w.day === null ? t("day_free") : t("days_long")[w.day]}</span></div>
+          ${w.main.map(m => `<div class="cw-row">${thumb(m.ex)}<span class="grow">${esc(exName(m.ex))}</span><small class="num">${m.sets}×${m.sec ? m.sec + " " + t("sec_short") : m.reps}</small></div>`).join("")}
+          <small class="muted">${t("warm_cool_n", { a: w.warm.length, b: w.cool.length })}</small></div>`).join("")}</div>
+        <button class="btn go lg" data-act="coachAdopt">${ic("check")} ${t("adopt")}</button>
+        ${hasAI() ? coachInput(c) : `<p class="muted small center">${t("ai_hint")}</p>`}`;
+    } else {
+      const q = QUESTIONS[c.step], k = q.k;
+      const label = v => k === "goal" ? t("g_" + v) : k === "days" ? t("per_week", { n: v }) : k === "min" ? `${v} ${t("min")}` : k === "eq" ? tt("eq", v)
+        : k === "lvl" ? t("lvl_" + v) : k === "focus" ? (v === "cardio" ? t("cardio") : tt("mu", v)) : t("lim_" + v);
+      const on = v => q.multi ? a[k].includes(v) : a[k] === v;
+      body = `${c.step === 0 ? `<div class="coach-hero"><p>${t("coach_sub")}</p>${badge}
+          ${hasAI() && D.history.length ? `<button class="btn sm" data-act="coachAnalyze">${ic("chart")} ${t("analyze")}</button>` : ""}</div>` : ""}
+        <div class="qdots">${QUESTIONS.map((_, i) => `<i class="${i < c.step ? "d" : i === c.step ? "c" : ""}"></i>`).join("")}</div>
+        <h2 class="disp cq">${t("cq_" + k)}</h2>${q.multi ? `<p class="muted small">${t("multi_ok")}</p>` : ""}
+        ${q.free ? `<textarea class="inp" rows="4" id="coachNote" data-input="coachnote" placeholder="${t("note_ph")}" maxlength="400">${esc(a.note)}</textarea>
+            <button class="btn go lg" data-act="coachRun">${ic("spark")} ${t("make_plan")}</button>${hasAI() ? "" : `<p class="muted small center">${t("ai_hint")}</p>`}`
+          : `<div class="${k === "days" || k === "min" ? "opt-grid" : "opts"}">${q.opts.map(v => `<button class="opt ${on(v) ? "on" : ""}" data-copt="${v}"><span class="grow">${label(v)}</span>${on(v) ? `<span class="opt-ck">${ic("check")}</span>` : ""}</button>`).join("")}</div>
+            ${q.multi ? `<button class="btn go lg" data-cstep="${c.step + 1}" ${a[k].length ? "" : "disabled"}>${t("cont")}</button>` : ""}`}
+        ${c.err ? `<div class="note warn">${esc(c.err)}</div>` : ""}`;
+    }
+    return page(`${top}${body}`, null, "coach");
+  },
   ob1() {
     return `<div class="ob">${dots(1)}<div class="brand-mark">${ic("dumbbell")}</div>
       <h1 class="display">${t("ob_welcome")}</h1><p class="lead">${t("ob_lang")}</p>
@@ -123,6 +166,7 @@ export const views = {
         <button class="ib round" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></header>
       ${W.active ? liveBanner() : ""}
       <div class="home-grid"><div class="col">${hero}
+        ${`<button class="coach-card" data-go="coach"><span class="cc-ic">${ic("spark")}</span><span class="grow"><b>${t("coach")}</b><small>${t("coach_cta")}</small></span>${ic("chev", "flip")}</button>`}
         <div class="week-box">${sec(t("this_week_n", { a: n(thisW.length), b: n(goalN) }), `<span class="streak">${ic("flame")} ${n(weekStreak())} ${t("streak_weeks")}</span>`)}${weekBar()}</div>
       </div><div class="col">
         <div class="stat3-row">
@@ -159,6 +203,7 @@ export const views = {
         <div class="plan-grid">${plans.filter(p => !rec.includes(p)).map(planCard).join("")}</div>`;
     }
     return page(`${head(t("nav_programs"), null, `<button class="ib round" data-act="newProgram" aria-label="${t("new_program")}">${ic("plus")}</button>`)}
+      ${`<button class="coach-card" data-go="coach"><span class="cc-ic">${ic("spark")}</span><span class="grow"><b>${t("coach")}</b><small>${t("coach_cta")}</small></span>${ic("chev", "flip")}</button>`}
       ${liveBanner()}${tabs}${body}`, "programs");
   },
 
@@ -434,13 +479,18 @@ export const views = {
         ${sec(t("sounds"))}<div class="card set-list">
           <div class="sfx-grid">${SOUND_PACKS.map(k => `<button class="sfx ${s.sfx === k ? "on" : ""}" data-set="sfx|${k}">${ic(s.sfx === k ? "check" : "play")}<b>${t("sfx_" + k)}</b><small>${t("sfx_" + k + "_d")}</small></button>`).join("")}</div>
           ${sw("sound", t("tap_sounds"))}${sw("applause", t("applause"))}</div>
+        ${sec(t("ai_title"))}<div class="card set-list ai-set">
+          ${AI.key ? `<div class="set-row"><span>${ic("spark")} ${t("ai_ok")}</span><button class="btn sm danger" data-act="aiRemove">${t("ai_remove")}</button></div>
+            ${(AI.models || []).length ? `<small class="eyebrow">${t("ai_model")}</small><div class="chips">${AI.models.slice(0, 6).map(m => `<button class="chip ${AI.model === m ? "on" : ""}" data-aimodel="${esc(m)}">${esc(m)}</button>`).join("")}</div>` : ""}`
+          : `<p class="muted small">${t("ai_info")}</p><div class="coach-in"><input class="inp" id="aiKey" type="password" data-input="aikey" placeholder="xai-…" autocomplete="off" value="${esc(U.aiDraft || "")}"><button class="btn go" data-act="aiSave">${t("save")}</button></div>`}
+          ${U.aiMsg && U.aiMsg !== "ok" ? `<div class="note ${U.aiMsg === "…" ? "" : "warn"}">${U.aiMsg === "…" ? t("thinking") : t("ai_err_" + U.aiMsg)}</div>` : ""}</div>
         ${sec(t("backup"))}<div class="card set-list">
           <button class="set-row plain" data-act="export"><span>${t("export")}</span>${ic("download")}</button>
           <label class="set-row plain" for="importFile"><span>${t("import")}</span>${ic("upload")}</label>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
           <button class="set-row plain danger" data-act="reset"><span>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</span>${ic("trash")}</button></div></div>
       </div>
-      <p class="muted small center">${t("about")} · ${t("version")} 3.1</p>`, null);
+      <p class="muted small center">${t("about")} · ${t("version")} 3.2</p>`, null);
   }
 };
 
@@ -454,8 +504,8 @@ function lvlSeg() {
 const eqChips = () => `<div class="chips">${ALL_EQ.map(k => `<button class="chip ${D.profile.eq.includes(k) ? "on" : ""}" data-eq="${k}" ${k === "body" ? "disabled" : ""}>${tt("eq", k)}</button>`).join("")}</div>`;
 const mainCount = p => p.items.filter(x => x.b === "main").length || p.items.length;
 const delta = (a, b, f = v => v) => { const d = a - b; return d ? `<em class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${f(Math.abs(d))}</em>` : ""; };
-const valTile = (k, v, step, unit) => `<div class="tile"><small>${unit}</small><b class="num">${fmtNum(v, 1)}</b>
-  <div class="tile-btns"><button data-cur="-${k}|${step}" aria-label="−">${ic("minus")}</button><button data-cur="${k}|${step}" aria-label="+">${ic("plus")}</button></div></div>`;
+const valTile = (k, v, step, unit) => `<div class="tile"><small>${unit}</small><button class="kp-val num" data-kp="cur|${k}|${esc(unit)}">${fmtNum(v, 1)}</button>
+  <div class="tile-btns"><button data-cur="-${k}|${step}" data-hold aria-label="−">${ic("minus")}</button><button data-cur="${k}|${step}" data-hold aria-label="+">${ic("plus")}</button></div></div>`;
 
 export function programGroups() {
   const groups = [], byPlan = {};
@@ -554,6 +604,14 @@ export function sheet() {
       <small class="eyebrow">${t("muscle_group")}</small><div class="chips">${["all", "legs", "chest", "back", "shoulders", "arms", "core", "full"].map(m => `<button class="chip ${U.mu === m ? "on" : ""}" data-mu="${m}">${m === "all" ? t("all") : tt("mu", m)}</button>`).join("")}</div>
       <small class="eyebrow">${t("eq_filter")}</small><div class="chips">${["all", ...ALL_EQ].map(q => `<button class="chip ${U.eqF === q ? "on" : ""} ${q !== "all" && !D.profile.eq.includes(q) ? "missing" : ""}" data-eqf="${q}">${q === "all" ? t("all") : tt("eq", q)}</button>`).join("")}</div>`;
     foot = `<div class="grid-2 gap"><button class="btn" data-clearf="all">${t("reset_filter")}</button><button class="btn primary" data-closesheet>${t("show_n", { n: count })}</button></div>`;
+  } else if (kind === "kp" && U.kp) {
+    const k = U.kp, qs = k.quick;
+    body = `<div class="kp"><small class="eyebrow">${esc(k.label)}</small>
+      <div class="kp-disp"><b class="num">${esc(k.val || "0")}</b><span class="kp-cur"></span><small>${esc(k.unit)}</small></div>
+      <div class="kp-quick">${qs.map(q => `<button data-kq="${q}">${q > 0 ? "+" : "−"}${fmtNum(Math.abs(q), 1)}</button>`).join("")}</div>
+      <div class="kp-grid">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-kk="${n}">${n}</button>`).join("")}
+        <button data-kk="," ${k.dec ? "" : "disabled"}>,</button><button data-kk="0">0</button><button data-kk="del" aria-label="⌫">${ic("bksp")}</button></div></div>`;
+    foot = `<button class="btn go lg" data-kok>${ic("check")} ${t("apply")}</button>`;
   } else if (kind === "list" && W.active) {
     body = `<h2>${t("list")}</h2>${runList()}`;
   } else if (kind === "info" && W.active) {

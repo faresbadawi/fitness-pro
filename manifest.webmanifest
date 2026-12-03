@@ -1,7 +1,10 @@
 {
   "name": "Fitness Pro",
   "short_name": "Fitness Pro",
-  "description": "Übungsbibliothek, Programme und Fortschritt in Deutsch, Englisch und Arabisch",
+  "description": "500 Übungen in 3D, KI-Coach, Pläne und Fortschritt in Deutsch, Englisch, Arabisch und Türkisch",
+  "id": "./",
+  "lang": "de",
+  "categories": ["health", "fitness", "sports"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -8,13 +8,13 @@ import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
 import { SOUND_PACKS } from "./sound.js";
 import { bodyForExercise, bodyForItems } from "./body.js";
 import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
-import { R, runs, fmtKm, fmtTime, fmtPace } from "./run.js";
+import { R, GOALS, fmtGoal, runs, fmtKm, fmtTime, fmtPace } from "./run.js";
 import { runStats } from "./runviews.js";
 import { DRIVE, driveReady, driveOn, hasToken, state as DS } from "./drive.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
 // Zustand der Oberfläche
-export const U = { cat: "all", mu: "all", eqOnly: true, eqF: "all", q: "", range: 0, confirm: null, pickAll: null, pickQ: "", pickCat: "all",
+export const U = { cat: "all", mu: "all", eqOnly: true, eqF: "all", q: "", range: 0, ask: null, pickAll: null, pickQ: "", pickCat: "all",
   calcKg: 60, calcReps: 5, goalF: "all", sheet: null, ptab: "mine", open: null };
 
 /* ===== Namen von Programmen ===== */
@@ -148,7 +148,8 @@ export const views = {
     const todays = D.programs.filter(p => (p.days || []).includes(ti));
     const thisW = D.history.filter(h => h.end >= wk), prevW = D.history.filter(h => h.end >= lastWk && h.end < wk);
     const sum = (a, f) => a.reduce((x, h) => x + f(h), 0);
-    const planned = new Set(D.programs.flatMap(p => p.days || [])).size;
+    const planned = new Set([...D.programs.flatMap(p => p.days || []), ...Object.keys(D.runDays).map(Number)]).size;
+    const runGoal = runToday(), ran = D.history.some(h => h.kind === "run" && h.end >= new Date().setHours(0, 0, 0, 0));
     const goalN = Math.max(planned, thisW.length, 1);
     const next = nextScheduled();
     const prs = recentPRs(3);
@@ -156,11 +157,20 @@ export const views = {
     const prMonth = allPRs().filter(r => Date.now() - r.date < 30 * DAY).length;
     const dateTxt = fmtDate(Date.now(), { weekday: "long", day: "numeric", month: "long" });
     let hero;
-    if (!D.programs.length) hero = `<section class="hero3 empty3"><span class="eyebrow">${t("today")}</span><h2 class="disp">${t("no_program")}</h2>
+    // Heute nur ein Lauf geplant: Er steht groß oben, die Programme bleiben darunter erreichbar
+    if (runGoal !== null && !todays.length && !W.active) {
+      const p = next?.p || D.programs[0];
+      hero = `<section class="hero3"><div class="h3-top"><span class="eyebrow">${t("run_today")}</span></div>
+        <h2 class="disp">${t("run_one")} · ${runGoalName(runGoal)}</h2>
+        <button class="btn go" data-act="${R.phase === "live" ? "runBack" : "runPlanned"}">${ic(R.phase === "live" ? "play" : "run")} ${t(R.phase === "live" ? "resume" : "run_start")}</button>
+        <div class="h3-links"><button data-sheet="day|${ti}">${t("run_change")}</button><button data-go="programs">${t("pick_workout")}</button></div></section>
+      ${p ? `<button class="card row-card" data-go="prog/${p.id}"><span class="play-sm">${ic("play")}</span><span class="grow"><b>${esc(fullName(p))}</b><small>${next ? t("planned_for", { d: t("days_long")[next.d] }) : t("start_program")}</small></span>${ic("chev", "flip")}</button>` : ""}`;
+    }
+    else if (!D.programs.length) hero = `<section class="hero3 empty3"><span class="eyebrow">${t("today")}</span><h2 class="disp">${t("no_program")}</h2>
         <button class="btn go" data-go="programs">${t("create_program")}</button></section>`;
     else {
       const p = todays[0] || next?.p || D.programs[0];
-      const label = todays.length ? t("today_workout") : next ? `${t("today_rest")} · ${t("planned_for", { d: t("days_long")[next.d] })}` : t("start_program");
+      const label = todays.length ? t("today_workout") : ran ? t("start_program") : next ? `${t("today_rest")} · ${t("planned_for", { d: t("days_long")[next.d] })}` : t("start_program");
       const items = p.items, shown = items.filter(x => x.b === "main").slice(0, 4);
       const more = items.length - shown.length;
       hero = `<section class="hero3">
@@ -171,15 +181,14 @@ export const views = {
         ${W.active ? `<button class="btn go" data-go="run">${ic("play")} ${t("resume")}</button>` : `<button class="btn go" data-start="${p.id}">${ic("play")} ${t("start_big")}</button>`}
         <div class="h3-links"><button data-go="prog/${p.id}">${t("view_ex")}</button>${D.programs.length > 1 ? `<button data-go="programs">${t("pick_workout")}</button>` : ""}</div>
       </section>
-      ${todays.slice(1).map(q => `<button class="card row-card" data-go="prog/${q.id}"><span class="play-sm">${ic("play")}</span><span class="grow"><b>${esc(fullName(q))}</b><small>${n(mainCount(q))} ${t("exercises")} · ${n(estMin(q))} ${t("min")}</small></span>${ic("chev", "flip")}</button>`).join("")}`;
+      ${todays.slice(1).map(q => `<button class="card row-card" data-go="prog/${q.id}"><span class="play-sm">${ic("play")}</span><span class="grow"><b>${esc(fullName(q))}</b><small>${n(mainCount(q))} ${t("exercises")} · ${n(estMin(q))} ${t("min")}</small></span>${ic("chev", "flip")}</button>`).join("")}
+      ${runGoal !== null && R.phase !== "live" ? `<button class="card row-card" data-act="runPlanned"><span class="play-sm jog">${ic("run")}</span><span class="grow"><b>${t("run_one")} · ${runGoalName(runGoal)}</b><small>${t("run_today")}</small></span>${ic("chev", "flip")}</button>` : ""}`;
     }
     return page(`
       <header class="hello"><div><small class="eyebrow">${esc(dateTxt)}</small><h1 class="disp">${name ? `${t("hello")}${lang() === "ar" ? " يا " : ", "}${esc(name)}` : t("ready")}</h1></div>
-        <button class="ib round" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></header>
+        <div class="top-btns"><button class="ib round tb-run" data-go="lauf" aria-label="${t("run_title")}">${ic("run")}</button><button class="ib round tb-coach" data-go="coach" aria-label="${t("coach")}">${ic("spark")}</button><button class="ib round" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></div></header>
       ${liveBanner()}${driveOn() && !hasToken() && !DS.synced ? `<button class="sync-bar" data-act="driveSync">${ic("cloud")}<span class="grow">${t("drive_tap")}</span>${DS.busy ? `<span class="spin sm"></span>` : ic("refresh")}</button>` : ""}
       <div class="home-grid"><div class="col">${hero}
-        ${`<button class="coach-card" data-go="coach"><span class="cc-ic">${ic("spark")}</span><span class="grow"><b>${t("coach")}</b><small>${t("coach_cta")}</small></span>${ic("chev", "flip")}</button>`}
-        <button class="coach-card run-card" data-go="lauf"><span class="cc-ic">${ic("run")}</span><span class="grow"><b>${t("run_title")}</b><small>${t("run_cta")}</small></span>${ic("chev", "flip")}</button>
         <div class="week-box">${sec(t("this_week_n", { a: n(thisW.length), b: n(goalN) }), `<span class="streak">${ic("flame")} ${n(weekStreak())} ${t("streak_weeks")}</span>`)}${weekBar()}</div>
       </div><div class="col">
         <div class="stat3-row">
@@ -217,7 +226,7 @@ export const views = {
     }
     return page(`${head(t("nav_programs"), null, `<button class="ib round" data-act="newProgram" aria-label="${t("new_program")}">${ic("plus")}</button>`)}
       ${`<button class="coach-card" data-go="coach"><span class="cc-ic">${ic("spark")}</span><span class="grow"><b>${t("coach")}</b><small>${t("coach_cta")}</small></span>${ic("chev", "flip")}</button>`}
-      ${liveBanner()}${tabs}${body}`, "programs");
+      ${liveBanner()}${U.ptab === "mine" ? `<div class="week-box">${sec(t("week_plan"))}${weekBar()}<p class="muted small">${t("run_week_hint")}</p></div>` : ""}${tabs}${body}`, "programs");
   },
 
   plan(key) {
@@ -299,7 +308,7 @@ export const views = {
             ${b === "warm" ? `<button class="btn dashed" data-act="suggestWarm">${ic("sparkle")} ${t("suggest_warmup")}</button>` : b === "cool" ? `<button class="btn dashed" data-act="suggestCool">${ic("sparkle")} ${t("suggest_cool")}</button>` : ""}
           </div>`;
       }).join("")}
-      <button class="btn ghost danger" data-act="deleteProgram">${ic("trash")} ${U.confirm === "del" ? t("confirm_delete") : t("delete_program")}</button>
+      <button class="btn ghost danger" data-act="deleteProgram">${ic("trash")} ${t("delete_program")}</button>
       <div class="sticky-cta"><div class="sum"><span>${n(mainCount(p))} ${t("exercises")}</span><span>${n(p.items.reduce((a, x) => a + x.sets, 0))} ${t("sets")}</span><span>≈ ${n(estMin(p))} ${t("min")}</span></div>
         <div class="grid-2 gap"><button class="btn" data-act="saveProgram">${t("save")}</button><button class="btn primary" data-start="${p.id}" ${p.items.length ? "" : "disabled"}>${ic("play")} ${t("start")}</button></div></div>`, null, "edit");
   },
@@ -376,8 +385,7 @@ export const views = {
     const top = `${segments()}
       <div class="r-top"><button class="ib" data-act="endWorkout" aria-label="${t("end_workout")}">${ic("x")}</button>
         <div class="r-mid"><span class="r-blk b-${W.phase === "rest" ? "rest" : x.b}">${blk}</span><b class="num" id="elapsed">${fmtClock((Date.now() - W.start) / 1000)}</b></div>
-        <button class="r-cnt num" data-sheet="list" aria-label="${t("list")}">${W.i + 1}/${total} ${ic("list")}</button></div>
-      ${U.confirm === "end" ? `<button class="confirm" data-act="endWorkout">${t("end_confirm")}</button>` : ""}`;
+        <button class="r-cnt num" data-sheet="list" aria-label="${t("list")}">${W.i + 1}/${total} ${ic("list")}</button></div>`;
     const np = nextInfo();
 
     if (W.phase === "rest") {
@@ -500,7 +508,7 @@ export const views = {
           <button class="set-row plain" data-act="export"><span>${t("export")}</span>${ic("download")}</button>
           <label class="set-row plain" for="importFile"><span>${t("import")}</span>${ic("upload")}</label>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
-          <button class="set-row plain danger" data-act="reset"><span>${U.confirm === "reset" ? t("reset_confirm") : t("reset")}</span>${ic("trash")}</button></div>
+          <button class="set-row plain danger" data-act="reset"><span>${t("reset")}</span>${ic("trash")}</button></div>
         <details class="card adv" id="aiBox" ${AI.key || U.aiOpen || U.aiMsg ? "open" : ""}><summary>${ic("spark")}<span class="grow"><b>${t("ai_title")}</b><small>${AI.key ? t("ai_ok") : t("ai_optional")}</small></span>${ic("chev")}</summary>
           <div class="set-list ai-set">
           ${AI.key ? `<div class="set-row"><span>${ic("spark")} ${t("ai_ok")}</span><button class="btn sm danger" data-act="aiRemove">${t("ai_remove")}</button></div>
@@ -542,6 +550,12 @@ export function estMin(p) {
   const s = p.items.reduce((a, x) => a + x.sets * ((x.mode === "time" ? x.t : x.reps * 3.5) + x.rest), 0);
   return Math.max(1, Math.round(s / 60));
 }
+// Geplanter Lauf für heute (Meter, 0 = frei) oder null, wenn keiner geplant oder heute schon gelaufen
+export function runToday() {
+  const g = D.runDays[todayIdx()], day0 = new Date().setHours(0, 0, 0, 0);
+  return g === undefined || D.history.some(h => h.kind === "run" && h.end >= day0) ? null : g;
+}
+export const runGoalName = m => m ? `${n(fmtGoal(m))} ${t("km")}` : t("run_free");
 export function todaysProgram() {
   if (!D.programs.length) return null;
   const ti = todayIdx();
@@ -552,17 +566,16 @@ function nextScheduled() {
   for (let k = 1; k <= 7; k++) { const d = (ti + k) % 7; const p = D.programs.find(x => (x.days || []).includes(d)); if (p) return { p, d }; }
   return null;
 }
-function histName(h) {
+export function histName(h) {
   if (h.kind === "run") return t("run_one") + " · " + fmtKm(h.run.m) + " " + t("km");
   const p = D.programs.find(x => x.id === h.prog); return p ? fullName(p) : (h.name || ""); }
 export function historyRow(h) {
-  const confirm = U.confirm === "h" + h.id;
   if (h.kind === "run") return `<div class="li"><button class="li-go" data-go="laufinfo/${h.id}"><span class="ic-box">${ic("run")}</span><span class="grow"><b>${esc(histName(h))}</b>
     <small>${ago(h.end)} · ${n(fmtTime(h.dur))} · ${n(fmtPace(h.dur / h.run.m))} /${t("km")}</small></span></button>
-    <button class="ib ${confirm ? "danger-solid" : "danger"}" data-delh="${h.id}" aria-label="${confirm ? t("confirm_again") : t("delete")}">${confirm ? `<span class="small">${t("delete")}</span>` : ic("trash")}</button></div>`;
+    <button class="ib danger" data-delh="${h.id}" aria-label="${t("delete")}">${ic("trash")}</button></div>`;
   return `<div class="li"><span class="ic-box">${ic("dumbbell")}</span><span class="grow"><b>${esc(histName(h))}</b>
     <small>${ago(h.end)} · ${n(fmtDur(h.dur))} ${t("min")} · ${h.vol ? n(fmtKg(h.vol)) + " " + t("kg") : n(h.sets.length) + " " + t("sets")}</small></span>
-    <button class="ib ${confirm ? "danger-solid" : "danger"}" data-delh="${h.id}" aria-label="${confirm ? t("confirm_again") : t("delete")}">${confirm ? `<span class="small">${t("delete")}</span>` : ic("trash")}</button></div>`;
+    <button class="ib danger" data-delh="${h.id}" aria-label="${t("delete")}">${ic("trash")}</button></div>`;
 }
 function weekStreak() {
   let k = 0, w = startOfWeek(Date.now());
@@ -608,17 +621,25 @@ export function weekBar() {
   const doneDays = new Set(D.history.filter(h => h.end >= wk).map(h => (new Date(h.end).getDay() + 6) % 7));
   return `<div class="week">${t("days_short").map((d, i) => {
     const ps = D.programs.filter(p => (p.days || []).includes(i));
-    return `<button class="wd ${i === ti ? "today" : ""} ${doneDays.has(i) ? "done" : ""} ${ps.length ? "planned" : ""}" data-sheet="day|${i}" aria-label="${t("days_long")[i]}">
-      <span class="wd-n">${d}</span><span class="wd-m">${doneDays.has(i) ? ic("check") : ps.length ? `<b class="num">${ps.length}</b>` : ""}</span></button>`;
+    return `<button class="wd ${i === ti ? "today" : ""} ${doneDays.has(i) ? "done" : ""} ${ps.length || i in D.runDays ? "planned" : ""}" data-sheet="day|${i}" aria-label="${t("days_long")[i]}">
+      <span class="wd-n">${d}</span><span class="wd-m">${doneDays.has(i) ? ic("check") : `${ps.length ? `<b class="num">${ps.length}</b>` : ""}${i in D.runDays ? ic("run") : ""}`}</span></button>`;
   }).join("")}</div>`;
 }
 export function sheet() {
   if (!U.sheet) return "";
+  if (U.sheet === "ask" && U.ask) {
+    const a = U.ask;
+    return `<div class="sheet-back" data-closesheet></div><div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="askT"><span class="ask-ic">${ic(a.icon || "info")}</span><h2 id="askT">${a.title}</h2>${a.text ? `<p>${a.text}</p>` : ""}${a.pct != null ? `<div class="rl-bar"><i style="width:${a.pct}%"></i></div>` : ""}
+      <div class="ask-btns"><button class="btn ${a.keep || "primary"} lg" data-ask="no">${a.no}</button>${a.btns.map((b, k) => `<button class="btn ${b.cls || ""}" data-ask="${k}">${b.icon ? ic(b.icon) : ""} ${b.label}</button>`).join("")}</div></div>`;
+  }
   const [kind, arg] = U.sheet.split("|");
   let body = "", foot = `<button class="btn primary lg" data-closesheet>${t("done")}</button>`;
   if (kind === "day") {
     const i = +arg;
     body = `<h2>${t("assign_title", { d: t("days_long")[i] })}</h2><p class="muted small">${t("assign_hint")}</p>
+      <div class="sheet-grp"><small class="eyebrow">${t("run_title")}</small>
+        <div class="set-row"><span>${i in D.runDays ? `${t("run_one")} · ${runGoalName(D.runDays[i])}` : t("run_plan")}</span><button class="switch ${i in D.runDays ? "on" : ""}" data-rplan="${i}" role="switch" aria-checked="${i in D.runDays}" aria-label="${t("run_plan")}"></button></div>
+        ${i in D.runDays ? `<div class="chips">${GOALS.map(g => `<button class="chip ${D.runDays[i] === g ? "on" : ""}" data-rgoal="${i}|${g}">${g ? `${n(fmtGoal(g))} ${t("km")}` : t("run_free")}</button>`).join("")}</div>${D.runDays[i] ? stepper("rday", D.runDays[i] / 1000, i + "|0.5", `${t("run_distance")} (${t("km")})`) : ""}` : ""}</div>
       ${programGroups().map(g => `<div class="sheet-grp"><small class="eyebrow">${esc(g.title)}</small>
         ${g.items.map(p => `<div class="set-row"><span>${esc(progName(p))}</span><button class="switch ${(p.days || []).includes(i) ? "on" : ""}" data-dayprog="${p.id}|${i}" role="switch" aria-checked="${(p.days || []).includes(i)}" aria-label="${esc(progName(p))}"></button></div>`).join("")}</div>`).join("")}
       ${D.programs.length ? "" : `<div class="empty small">${t("no_program")}</div>`}`;
@@ -754,7 +775,7 @@ function driveCard() {
   return `<div class="set-row"><span class="grow"><b>${ic("cloud")} ${t("drive_on")}</b><small class="muted block">${esc(DRIVE.email || "")}</small></span></div>
     <div class="set-row"><span>${t("drive_last")}</span><span class="num muted">${DS.busy ? t("drive_busy") : last}</span></div>
     <div class="drive-btns"><button class="btn" data-act="driveSync" ${DS.busy ? "disabled" : ""}>${ic("refresh")} ${t("drive_now")}</button>
-      <button class="btn sm danger" data-act="driveOff">${U.confirm === "driveOff" ? t("drive_off_confirm") : t("drive_off")}</button></div>
+      <button class="btn sm danger" data-act="driveOff">${t("drive_off")}</button></div>
     <p class="muted small">${t("drive_auto")}</p>${err}`;
 }
 // Kleine, zugeklappte Anleitung: was der KI-Coach kann und wie man Groq verbindet

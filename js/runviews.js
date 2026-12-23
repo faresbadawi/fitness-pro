@@ -2,7 +2,7 @@
 import { D, startOfWeek, DAY } from "./store.js";
 import { t, lang } from "./i18n.js";
 import { ic, fmtNum, fmtDate, barChart, confetti } from "./ui.js";
-import { U, page, head, sec, stepper, historyRow } from "./views.js";
+import { U, page, head, sec, stepper, historyRow, weekBar } from "./views.js";
 import { R, GOALS, IVS, cfg, goalOf, runs, pathOf, fmtKm, fmtGoal, fmtTime, fmtPace } from "./run.js";
 import { running, nowPace, pace } from "./track.js";
 import { routeSvg } from "./map.js";
@@ -42,6 +42,7 @@ export const runViews = {
       <div class="card">${sw("map", t("run_map"), t("run_map_s"))}${sw("voice", t("run_voice"), t("run_voice_s"))}</div>
       <button class="btn go xl" data-act="${R.phase === "live" ? "runBack" : "runOpen"}">${ic("play")} ${t(R.phase === "live" ? "resume" : "run_start")}</button>
       <div class="note small">${ic("info")}<span>${t("run_note")}</span></div>
+      <div class="week-box">${sec(t("week_plan"))}${weekBar()}<p class="muted small">${t("run_week_hint")}</p></div>
       ${all.length ? `${sec(t("run_last"))}<div class="card list">${all.slice(-10).reverse().map(historyRow).join("")}</div>` : ""}`, "home");
   },
 
@@ -66,7 +67,7 @@ export const runViews = {
         ${s.goal ? `<div class="rl-bar"><i id="rlBar" style="width:${L.pct}%"></i></div><small class="rl-left" id="rlLeft">${L.left}</small>` : ""}
         <div class="rl-row">${tile(t("time"), L.time, "", "rlTime")}${tile(t("run_avg"), L.avg, "/" + t("km"), "rlAvg")}${tile(t("run_now"), L.now, "/" + t("km"), "rlNow")}${tile(t("run_speed"), L.speed, "km/h", "rlSpeed")}</div>
         ${err}<div class="rl-gps ${R.pos && R.pos.acc <= 35 ? "hide" : ""}" id="rlGps">${gpsText()}</div>
-        <div class="rl-btns">${s.paused ? `<button class="btn ${U.confirm === "runEnd" ? "danger-solid" : ""}" data-act="runEnd">${ic("stop")} ${t(U.confirm === "runEnd" ? "run_end_ok" : "run_end")}</button><button class="btn go" data-act="runResume">${ic("play")} ${t("resume")}</button>`
+        <div class="rl-btns">${s.paused ? `<button class="btn" data-act="runEnd">${ic("stop")} ${t("run_end")}</button><button class="btn go" data-act="runResume">${ic("play")} ${t("resume")}</button>`
           : `<button class="btn" data-act="runDark">${ic("lock")} ${t("run_dark")}</button><button class="btn go" data-act="runPause">${ic("pause")} ${t("run_paused")}</button>`}</div>
       </div>
       ${R.dark ? `<div class="rl-dark" id="rlDark"><b class="num" id="rdKm">${L.km}</b><span>${t("km")}</span><div><b class="num" id="rdTime">${L.time}</b><b class="num" id="rdAvg">${L.avg}</b></div><small>${t("run_unlock")}</small><i id="rdHold"></i></div>` : ""}</div>`;
@@ -89,7 +90,7 @@ export const runViews = {
         ${rest > 50 ? `<div class="sp rest"><span class="num">+${Math.round(rest)} m</span><div class="grow"></div><b class="num">${fmtTime(restMs)}</b><span class="sp-b"></span></div>` : ""}</div></div>` : ""}
       <div class="card bd-card"><small class="eyebrow">${t("bd_title")}</small>${bodyForExercise(JOG)}</div>
       ${fresh ? `<button class="btn go lg" data-go="home">${ic("check")} ${t("done")}</button>` : ""}
-      <button class="btn ${U.confirm === "h" + id ? "danger-solid" : "danger"}" data-delh="${id}">${ic("trash")} ${U.confirm === "h" + id ? t("confirm_again") : t("delete")}</button>`);
+      <button class="btn danger" data-delh="${id}">${ic("trash")} ${t("delete")}</button>`);
   }
 };
 export function gpsText() {

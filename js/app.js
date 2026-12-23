@@ -4,13 +4,13 @@ import { EXERCISES } from "./data/exercises.js";
 import { setLang, t } from "./i18n.js";
 import { snd, buzz, unlockAudio } from "./sound.js";
 import { connect as driveConnect, resume as driveResume, disconnect as driveOff, onDriveChange, state as DS } from "./drive.js";
-import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet, segFrac } from "./views.js";
+import { views, U, libGrid, pickRows, pickList, todaysProgram, runToday, histName, fullName, RING_C, sheet, segFrac } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
-import { R, cfg, openRun, goRun, pauseRun, resumeRun, cancelRun, finishRun, restoreRun, retryGps, onRun, runs, pathOf } from "./run.js";
+import { R, GOALS, fmtKm, fmtGoal, cfg, openRun, goRun, pauseRun, resumeRun, cancelRun, finishRun, restoreRun, retryGps, onRun, runs, pathOf } from "./run.js";
 import { runViews, liveVals, gpsText } from "./runviews.js";
 import { RunMap } from "./map.js";
 import { dist } from "./track.js";
-import { toast, fmtClock, fmtKg } from "./ui.js";
+import { toast, esc, fmtClock, fmtKg } from "./ui.js";
 import { QUESTIONS, newCoach, localPlan, askAI, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
 
 Object.assign(views, runViews);
@@ -53,14 +53,13 @@ function render() {
   syncMap();
   if (html.includes('class="burst"')) W.flash = 0;   // Abhak-Animation nur einmal zeigen
   if (!same && r.full !== lastRoute) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); countUp(); }
-  if (U.sheetNew) { app.querySelector(".sheet")?.classList.add("in"); app.querySelector(".sheet-back")?.classList.add("in"); U.sheetNew = false; }
+  if (U.sheetNew) { app.querySelector(".sheet, .ask")?.classList.add("in"); app.querySelector(".sheet-back")?.classList.add("in"); U.sheetNew = false; }
   const sc2 = app.querySelector(".page, .run, .ob, .done");
   if (sc2) sc2.scrollTop = keep;
   if (focusId) { const el = document.getElementById(focusId); if (el && el.tagName === "INPUT") { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { /* type=search */ } } }
-  if (!same) U.confirm = null;
   lastRoute = r.full;
 }
-window.addEventListener("hashchange", () => { U.confirm = null; U.sheet = null; U.open = null; if (R.phase === "ready" && route().v !== "laufen") cancelRun(); if (route().v !== "laufinfo") U.freshRun = null; render(); });
+window.addEventListener("hashchange", () => { U.ask = null; U.sheet = null; U.open = null; if (R.phase === "ready" && route().v !== "laufen") cancelRun(); if (route().v !== "laufinfo") U.freshRun = null; render(); });
 // Zahlen auf dem Dashboard hochzählen
 function countUp() {
   const els = [...app.querySelectorAll("[data-count]")];
@@ -73,6 +72,10 @@ function countUp() {
   };
   requestAnimationFrame(step);
 }
+
+/* ===== Rückfrage-Fenster: ask({ title, text, no, btns: [{ label, cls, icon, fn }] }) ===== */
+function ask(a) { U.ask = a; U.sheet = "ask"; U.sheetNew = true; buzz(20); }
+const askDelete = (what, text, fn) => ask({ icon: "trash", title: t("ask_del", { x: what }), text, no: t("ask_keep"), btns: [{ label: t("delete"), cls: "danger", icon: "trash", fn }] });
 
 /* ===== Hilfen ===== */
 // Karte: Der Bildschirm wird neu aufgebaut, die Karte selbst nur umgehängt
@@ -190,10 +193,11 @@ function kpGet(attr, key) {
   if (attr === "max") return D.maxes[key] || estimatedMax(key) || 0;
   if (attr === "calc") return U[key];
   if (attr === "lauf") return cfg()[key];
+  if (attr === "rday") return (D.runDays[key] || 0) / 1000;
   return 0;
 }
 function kpSet(attr, key, v) {
-  const k = attr === "st" ? key.split("|")[1] : attr === "bw" ? "bw" : attr === "max" ? "kg" : key;
+  const k = attr === "st" ? key.split("|")[1] : attr === "bw" ? "bw" : attr === "max" ? "kg" : attr === "rday" ? "km" : key;
   const [lo, hi] = KP_RANGE[k] || [0, 1e4];
   v = Math.min(hi, Math.max(lo, Math.round(v * 10) / 10));
   if (attr === "cur") adjust(key, v - W[key]);
@@ -203,14 +207,15 @@ function kpSet(attr, key, v) {
   else if (attr === "max") { if (v) D.maxes[key] = v; else delete D.maxes[key]; }
   else if (attr === "calc") U[key] = v;
   else if (attr === "lauf") cfg()[key] = v;
+  else if (attr === "rday") D.runDays[key] = Math.round(v * 1000);
 }
 function kpOpen(spec) {
   const parts = spec.split("|"), attr = parts[0], label = parts.at(-1), key = parts.slice(1, -1).join("|");
-  const k = attr === "st" ? key.split("|")[1] : attr === "bw" ? "bw" : attr === "max" ? "kg" : key;
+  const k = attr === "st" ? key.split("|")[1] : attr === "bw" ? "bw" : attr === "max" ? "kg" : attr === "rday" ? "km" : key;
   const heavy = ["kg", "bw", "calcKg"].includes(k);
   const quick = heavy ? [-5, -2.5, 2.5, 5, 10] : ["t", "rest"].includes(k) ? [-15, 15, 30, 60] : k === "pct" ? [-5, -2.5, 2.5, 5] : k === "height" ? [-5, -1, 1, 5] : [-1, 1, 2, 5];
   const v = kpGet(attr, key);
-  U.kp = { attr, key, label, unit: "", dec: heavy || attr === "lauf" || k === "pct", quick, val: String(+(+v).toFixed(1)).replace(".", ","), fresh: true };
+  U.kp = { from: U.sheet, attr, key, label, unit: "", dec: heavy || ["lauf", "rday"].includes(attr) || k === "pct", quick, val: String(+(+v).toFixed(1)).replace(".", ","), fresh: true };
   U.sheet = "kp"; U.sheetNew = true;
 }
 function kpKey(c) {
@@ -223,7 +228,7 @@ function kpKey(c) {
   k.val = (k.val === "0" ? "" : k.val) + c;
 }
 const kpNum = () => parseFloat((U.kp.val || "0").replace(",", ".")) || 0;
-function kpApply() { const k = U.kp; if (!k) return; kpSet(k.attr, k.key, kpNum()); U.kp = null; U.sheet = null; save(); render(); }
+function kpApply() { const k = U.kp; if (!k) return; kpSet(k.attr, k.key, kpNum()); U.kp = null; U.sheet = k.from || null; save(); render(); }
 
 /* Halten auf + / − zählt immer schneller */
 let hold = null, swallowClick = false;
@@ -281,7 +286,7 @@ function coachRun() {
 }
 
 /* ===== Klicks ===== */
-const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv]";
+const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv],[data-ask],[data-rplan],[data-rgoal],[data-rday]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("toggle", e => { if (e.target.id === "aiBox") U.aiOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
@@ -295,7 +300,8 @@ document.addEventListener("click", e => {
   const p = curProg();
   let rerender = true;
 
-  if (d.closesheet !== undefined) { U.sheet = null; U.kp = null; render(); return; }
+  if (d.closesheet !== undefined) { U.sheet = U.kp?.from || null; U.kp = null; U.ask = null; render(); return; }
+  if (d.ask !== undefined) { const a = U.ask, f = d.ask === "no" ? a?.keepFn : a?.btns[+d.ask]?.fn; U.sheet = null; U.ask = null; f?.(); save(); render(); return; }
   if (d.kp) { kpOpen(d.kp); render(); return; }
   if (d.kk) { kpKey(d.kk); render(); return; }
   if (d.kq) { U.kp.val = String(Math.max(0, +(kpNum() + +d.kq).toFixed(1))).replace(".", ","); U.kp.fresh = true; render(); return; }
@@ -331,6 +337,9 @@ document.addEventListener("click", e => {
   else if (d.cur) { const { parts, step } = parseStep(d.cur); adjust(parts[0], step); }
   else if (d.max) { const { parts, step } = parseStep(d.max); const id = parts[0]; const v = Math.max(0, +((D.maxes[id] || estimatedMax(id) || 0) + step).toFixed(1)); if (v) D.maxes[id] = v; else delete D.maxes[id]; }
   else if (d.lauf) { const { parts, step } = parseStep(d.lauf); kpSet("lauf", parts[0], cfg()[parts[0]] + step); }
+  else if (d.rplan) { if (d.rplan in D.runDays) delete D.runDays[d.rplan]; else D.runDays[d.rplan] = 5000; }
+  else if (d.rgoal) { const [i, g] = d.rgoal.split("|"); D.runDays[i] = +g; }
+  else if (d.rday) { const { parts, step } = parseStep(d.rday); kpSet("rday", parts[0], D.runDays[parts[0]] / 1000 + step); }
   else if (d.lgoal) { const c = cfg(); c.custom = d.lgoal === "own"; if (!c.custom) c.goal = +d.lgoal; }
   else if (d.lset) { const c = cfg(); c[d.lset] = !c[d.lset]; }
   else if (d.liv) { const c = cfg(); [c.ivr, c.ivw] = d.liv.split("|").map(Number); }
@@ -371,8 +380,8 @@ document.addEventListener("click", e => {
   else if (d.radj) adjustRest(+d.radj);
   else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
   else if (d.delh) {
-    if (U.confirm !== "h" + d.delh) U.confirm = "h" + d.delh;
-    else { D.history = D.history.filter(h => h.id !== d.delh); forget(d.delh); U.confirm = null; toast(t("deleted")); if (route().v === "laufinfo") { save(); go("lauf"); return; } }
+    const h = D.history.find(x => x.id === d.delh);
+    if (h) askDelete(esc(histName(h)), t("ask_del_h"), () => { D.history = D.history.filter(x => x !== h); forget(h.id); toast(t("deleted")); if (route().v === "laufinfo") go("lauf"); });
   }
   else if (d.act) rerender = action(d.act, el, p) !== false;
   save();
@@ -386,25 +395,34 @@ function action(a, el, p) {
     case "runOpen":
       if (W.active) { toast(t("run_busy_w")); go("run"); return false; }
       openRun(); go("laufen"); return false;
+    case "runPlanned": {
+      const g = runToday(), c = cfg();
+      if (g !== null) { c.custom = !GOALS.includes(g); if (c.custom) c.km = g / 1000; else c.goal = g; }
+      return action("runOpen", el, p);
+    }
     case "runBack": go("laufen"); return false;
     case "runGo": goRun(); drawLive(); return;
-    case "runPause": U.confirm = null; pauseRun(); return;
-    case "runResume": U.confirm = null; resumeRun(); return;
+    case "runPause": pauseRun(); return;
+    case "runResume": resumeRun(); return;
     case "runRetry": retryGps(); return;
     case "runDark": R.dark = true; return;
     case "runCancel": cancelRun(); go("lauf"); return false;
     case "run3d": map?.toggle3d(); followBtn(); return false;
     case "runCenter": map?.recenter(); followBtn(); return false;
     case "runEnd": {
-      if (U.confirm !== "runEnd") { U.confirm = "runEnd"; return; }
-      U.confirm = null; const h = finishRun();
-      if (h) { go("laufinfo/" + h.id); U.freshRun = h.id; } else { toast(t("run_short")); go("lauf"); }
-      return false;
+      const s = R.s, open = s.goal && !s.hit, left = fmtKm(Math.max(0, s.goal - Math.floor(s.m / 10) * 10)), num = x => `<b class="num">${x} ${t("km")}</b>`;
+      ask({ icon: "run", title: t("ask_run"), no: t("ask_run_go"), keep: "go", keepFn: resumeRun, pct: open ? Math.min(100, s.m / s.goal * 100).toFixed(1) : null,
+        text: open ? t("ask_run_left", { a: num(left), b: num(fmtGoal(s.goal)) }) : s.hit ? t("ask_run_hit", { a: num(fmtKm(s.m)) }) : t("ask_run_free", { a: num(fmtKm(s.m)) }),
+        btns: [{ label: t("ask_save"), icon: "check", fn() { const h = finishRun(); if (h) { go("laufinfo/" + h.id); U.freshRun = h.id; } else { toast(t("run_short")); go("lauf"); } } },
+          { label: t("ask_drop"), cls: "ghost danger", icon: "trash", fn() { cancelRun(); toast(t("ask_dropped")); go("lauf"); } }] });
+      return;
     }
     case "quickstart": {
       if (R.phase === "live") { go("laufen"); return false; }
       if (W.active) { go("run"); return false; }
       const tp = todaysProgram();
+      // Heute nur ein Lauf geplant: „Starten“ öffnet den Lauf
+      if (runToday() !== null && !(tp?.days || []).includes((new Date().getDay() + 6) % 7)) return action("runPlanned", el, p);
       if (tp && startProg(tp)) go("run"); else go("programs");
       return false;
     }
@@ -417,8 +435,7 @@ function action(a, el, p) {
     case "suggestCool": if (p) { suggest(p, "cool", "stretch", 3); toast(t("added")); } return;
     case "allPlans": U.allPlans = !U.allPlans; return;
     case "deleteProgram":
-      if (U.confirm !== "del") { U.confirm = "del"; return; }
-      D.programs = D.programs.filter(x => x !== p); forget(p.id); U.confirm = null; save(); toast(t("deleted")); go("programs"); return false;
+      askDelete(esc(fullName(p)), t("ask_del_p"), () => { D.programs = D.programs.filter(x => x !== p); forget(p.id); toast(t("deleted")); go("programs"); }); return;
     case "saveProgram": save(); toast(t("saved")); go("programs"); return false;
     case "eqOnly": U.eqOnly = !U.eqOnly; return;
     case "setDone": setDone(); return;
@@ -427,14 +444,17 @@ function action(a, el, p) {
     case "skipEx": skipExercise(); return;
     case "applySugg": applySuggestion(); return;
     case "endWorkout":
-      if (U.confirm !== "end") { U.confirm = "end"; return; }
-      U.confirm = null; finish(); if (!W.result || !W.result.sets) { go("home"); return false; } return false;
+      const all = W.items.reduce((a, x) => a + x.sets, 0), done = W.logs.length, left = Math.max(0, all - done), nb = x => `<b class="num">${x}</b>`;
+      ask({ icon: "dumbbell", title: t("ask_work"), no: t("ask_work_go"), keep: "go", pct: all ? Math.min(100, done / all * 100).toFixed(1) : null, text: done ? t("ask_work_left", { a: nb(left), b: nb(all) }) : t("ask_work_none"),
+        btns: [...(done ? [{ label: t("ask_save"), icon: "check", fn() { finish(); if (!W.result?.sets) go("home"); } }] : []),
+          { label: t(done ? "ask_drop" : "ask_leave"), cls: "ghost danger", icon: done ? "trash" : "x", fn() { discard(); if (done) toast(t("ask_dropped")); go("home"); } }] });
+      return;
     case "coachRun": coachRun(); return false;
     case "coachAnswer": coachAnswer(); return false;
     case "driveConnect": driveConnect().then(ch => { if (ch) toast(t("drive_synced")); }); return false;
     case "driveSync": driveResume().then(ch => { if (ch) toast(t("drive_synced")); }); return false;
     case "driveRestore": driveConnect().then(() => { if (D.profile.onboarded) { toast(t("drive_synced")); go("home"); } else if (!DS.err) toast(t("drive_empty")); }); return false;
-    case "driveOff": if (U.confirm !== "driveOff") { U.confirm = "driveOff"; return; } driveOff(); U.confirm = null; return;
+    case "driveOff": ask({ icon: "cloud", title: t("ask_drive"), text: t("ask_drive_s"), no: t("ask_stay"), btns: [{ label: t("drive_off"), cls: "danger", fn: driveOff }] }); return;
     case "aiOpen": U.aiOpen = true; go("settings"); setTimeout(() => document.getElementById("aiBox")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120); return false;
     case "coachSend": { const c = C(), m = (c.draft || "").trim(); if (m) coachAsk(m); return false; }
     case "coachAnalyze": C().msgs = []; coachAsk("Analyze my training of the last 4 weeks and give me concrete suggestions. If useful, propose an improved plan."); return false;
@@ -453,8 +473,7 @@ function action(a, el, p) {
     case "addBw": D.bwLog.push({ d: Date.now(), kg: D.profile.bw }); toast(t("saved")); return;
     case "export": download(`fitness-pro-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(D, null, 1)); return false;
     case "reset":
-      if (U.confirm !== "reset") { U.confirm = "reset"; return; }
-      driveOff(); resetAll(); discard(); cancelRun(); U.confirm = null; go("ob1"); return false;
+      ask({ icon: "trash", title: t("ask_reset"), text: t("ask_reset_s"), no: t("ask_keep"), btns: [{ label: t("ask_reset_yes"), cls: "danger", icon: "trash", fn() { driveOff(); resetAll(); discard(); cancelRun(); go("ob1"); } }] }); return;
   }
 }
 
@@ -518,7 +537,7 @@ document.addEventListener("keydown", e => {
     if (e.key !== "Escape") { e.preventDefault(); return render(); }
   }
   if (e.key === "Enter" && e.target.id === "coachMsg") { e.preventDefault(); const m = (C().draft || "").trim(); if (m) coachAsk(m); return; }
-  if (e.key === "Escape" && U.sheet) { U.sheet = null; U.kp = null; render(); }
+  if (e.key === "Escape" && U.sheet) { U.sheet = U.kp?.from || null; U.kp = null; U.ask = null; render(); }
 });
 if (matchMedia("(pointer: coarse) and (max-width: 600px)").matches) screen.orientation?.lock?.("portrait").catch(() => {});
 

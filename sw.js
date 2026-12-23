@@ -1,5 +1,5 @@
 // Offline-Speicher. Nach Änderungen VERSION erhöhen (oder tools/update-sw.mjs ausführen).
-const VERSION = "fp-v22";
+const VERSION = "fp-v23";
 const MEDIA = "fp-media-360";
 const MAP = "fp-karte", MAP_MAX = 1500;   // schon gesehene Kartenteile für unterwegs ohne Netz
 let puts = 0;

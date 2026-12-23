@@ -14,7 +14,8 @@ const fresh = () => ({
   programs: [],
   history: [],
   bwLog: [],
-  maxes: {}
+  maxes: {},
+  runDays: {}   // geplante Läufe: Wochentag (0 = Montag) → Ziel in Metern, 0 = frei
 });
 
 function guessLang() {

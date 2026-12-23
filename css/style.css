@@ -427,7 +427,6 @@ em.up { color: var(--ok); } em.down { color: var(--muted); }
 .r-mid b { font-size: 1rem; color: var(--muted); }
 .r-cnt { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; background: color-mix(in srgb, var(--text) 8%, transparent); font: 800 1.1rem var(--f-disp); }
 .r-cnt .ico { width: 18px; height: 18px; }
-.confirm { width: 100%; padding: 12px; border-radius: 14px; border: 1px solid var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--s1)); font-weight: 700; }
 .run-body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 .run-l, .run-r { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .run-r { flex: 1; }
@@ -794,7 +793,6 @@ i.l1 { background: color-mix(in srgb, #e5172c 38%, var(--s3)); } i.l2 { backgrou
 .bd-rows span { min-width: 0; overflow-wrap: anywhere; }
 
 /* ===== Laufen ===== */
-.run-card .cc-ic { background: var(--ok); color: #04140b; }
 .li-go { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-align: start; }
 .lauf-goals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .lauf-goals .opt { flex-direction: column; justify-content: center; align-items: center; gap: 0; min-height: 68px; padding: 8px 4px; text-align: center; }
@@ -857,3 +855,16 @@ i.l1 { background: color-mix(in srgb, #e5172c 38%, var(--s3)); } i.l2 { backgrou
 .sp { display: flex; align-items: center; gap: 10px; } .sp > .num:first-child { min-width: 22px; color: var(--muted); font-weight: 700; } .sp b { min-width: 48px; text-align: end; font-size: 1.12rem; }
 .sp .bar { flex: 1; } .sp .bar i { background: color-mix(in srgb, var(--accent) 50%, var(--s3)); } .sp .bar i.best { background: var(--accent); } .sp-b { width: 18px; color: var(--accent-2); } .sp-b .ico { width: 17px; height: 17px; display: block; }
 @media (min-width: 900px) { .rl-panel { position: absolute; inset-inline-start: 24px; bottom: 24px; width: 420px; margin: 0; border-radius: 24px; } .rl.nomap .rl-panel { position: static; margin: auto; } .rl-map .maplibregl-ctrl-bottom-right { bottom: 0; } }
+
+/* ===== Kopf-Knöpfe, Rückfrage-Fenster, geplante Läufe ===== */
+.top-btns { display: flex; gap: 8px; flex: none; }
+.tb-run { background: var(--ok); color: #04140b; border: 0; } .tb-coach { background: var(--accent); color: var(--on-accent); border: 0; }
+.ask { position: fixed; z-index: 71; inset: 0; margin: auto; width: min(360px, calc(100% - 36px)); height: fit-content; max-height: 90vh; overflow-y: auto; padding: 24px 20px 20px; border-radius: 26px; background: var(--s1); border: 1px solid var(--line); box-shadow: 0 30px 80px #000a; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.ask.in { animation: askIn .22s ease; }
+@keyframes askIn { from { opacity: 0; transform: scale(.94); } }
+.ask-ic { width: 58px; height: 58px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, var(--s1)); color: var(--accent-2); } .ask-ic .ico { width: 28px; height: 28px; }
+.ask h2 { font: 800 1.55rem/1.1 var(--f-disp); } .ask p { color: var(--muted); } .ask p b { color: var(--text); font-size: 1.15em; }
+.ask-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; } .ask-btns .btn { width: 100%; } .ask-btns .btn.go { font-size: 1.35rem; min-height: 58px; }
+.wd-m { grid-auto-flow: column; gap: 3px; } .wd-m .ico { width: 17px; height: 17px; }
+.play-sm.jog { background: var(--ok); color: #04140b; }
+.sheet-grp .chips { margin: 4px 0 12px; }

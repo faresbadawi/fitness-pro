@@ -772,3 +772,23 @@ em.up { color: var(--ok); } em.down { color: var(--muted); }
 .stp-in .kp-val, .stp-in output { min-width: 0; overflow: hidden; white-space: nowrap; padding-inline: 2px;
   font-size: clamp(.95rem, calc((100cqi - 100px) / (var(--l, 3) * .58)), 1.35rem); }
 .stp.big .stp-in .kp-val { font-size: clamp(1rem, calc((100cqi - 104px) / (var(--l, 3) * .58)), 1.6rem); }
+
+/* ===== Muskel-Figur ===== */
+.bd-fig { max-width: 340px; margin: 10px auto 0; direction: ltr; }
+.bd-fig svg { display: block; width: 100%; height: auto; }
+.bd-skin { fill: color-mix(in srgb, var(--text) 13%, var(--s1)); stroke: color-mix(in srgb, var(--text) 13%, var(--s1)); stroke-width: .6; }
+.bd-m { fill: color-mix(in srgb, var(--text) 27%, var(--s1)); stroke: var(--s1); stroke-width: .8; }
+.bd-m.l1 { fill: color-mix(in srgb, #e5172c 38%, var(--s3)); } .bd-m.l2 { fill: color-mix(in srgb, #e5172c 68%, var(--s3)); } .bd-m.l3 { fill: #f01f35; }
+.bd-cap { display: flex; } .bd-cap small { flex: 1; text-align: center; color: var(--muted); }
+.bd-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.bd-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.bd-leg i, .bd-rows i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+i.l1 { background: color-mix(in srgb, #e5172c 38%, var(--s3)); } i.l2 { background: color-mix(in srgb, #e5172c 68%, var(--s3)); } i.l3 { background: #f01f35; }
+.bd-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: .88rem; text-align: start; color: var(--muted); }
+.bd-rows > div { display: flex; gap: 8px; } .bd-rows i { margin-top: 5px; } .card .bd-rows b { display: inline; margin: 0; color: var(--text); }
+.bd-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+.bd-split .bd-fig, .bd-split .bd-rows { margin-top: 8px; width: 100%; }
+.bd-more summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; }
+.bd-more summary::-webkit-details-marker { display: none; }
+.bd-more summary .ico { transform: rotate(90deg); color: var(--muted); } .bd-more[open] summary .ico { transform: rotate(-90deg); }
+.bd-rows span { min-width: 0; overflow-wrap: anywhere; }

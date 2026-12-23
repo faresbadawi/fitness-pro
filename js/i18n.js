@@ -562,3 +562,9 @@ Object.assign(tr, { drive_title: "Google Drive ile eşitleme", drive_info: "Plan
   drive_tap: "Google Drive ile eşitle", drive_restore: "Zaten kullanıcı mısın? Verilerini Google Drive'dan al", drive_synced: "Eşitlendi", drive_empty: "Bağlandı. Drive'da henüz veri yok – uygulamayı şimdi kur.",
   drive_err_denied: "Google erişime izin vermedi. Bağlanırken uygulama verileri kutusunu işaretle.", drive_err_closed: "Google penceresi kapatıldı.", drive_err_popup: "Google penceresi engellendi. Bu site için açılır pencerelere izin ver.",
   drive_err_auth: "Google'da oturum açılamadı.", drive_err_net: "Google Drive'a ulaşılamadı. Daha sonra tekrar dene." });
+
+// Version 3.8: Muskel-Figur
+Object.assign(de, { bd_title: "Beanspruchte Muskeln", bd_front: "Vorne", bd_back: "Hinten", bd_main: "Hauptmuskeln", bd_also: "Mitbeteiligt", bd_hi: "Stark:", bd_mid: "Mittel:", bd_lo: "Leicht:" });
+Object.assign(en, { bd_title: "Muscles worked", bd_front: "Front", bd_back: "Back", bd_main: "Main muscles", bd_also: "Also works", bd_hi: "High:", bd_mid: "Medium:", bd_lo: "Light:" });
+Object.assign(ar, { bd_title: "العضلات العاملة", bd_front: "الأمام", bd_back: "الخلف", bd_main: "العضلات الرئيسية", bd_also: "عضلات مساعدة", bd_hi: "قوي:", bd_mid: "متوسط:", bd_lo: "خفيف:" });
+Object.assign(tr, { bd_title: "Çalışan kaslar", bd_front: "Ön", bd_back: "Arka", bd_main: "Ana kaslar", bd_also: "Yardımcı kaslar", bd_hi: "Yoğun:", bd_mid: "Orta:", bd_lo: "Hafif:" });

@@ -6,6 +6,7 @@ import { EXERCISES } from "./data/exercises.js";
 import { t, tt, lang, muscle, L, LANG_LIST } from "./i18n.js";
 import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
 import { SOUND_PACKS } from "./sound.js";
+import { bodyForExercise, bodyForItems } from "./body.js";
 import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
 import { DRIVE, driveReady, driveOn, hasToken, state as DS } from "./drive.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
@@ -26,6 +27,13 @@ export function fullName(p) {
 const n = v => `<span class="num">${v}</span>`;
 const todayIdx = () => (new Date().getDay() + 6) % 7;
 const kgStep = id => ["db", "kb"].includes(EX[id].eq[0]) ? 1 : 2.5;
+
+// Muskel-Figur für mehrere Übungen; Aufwärmen und Dehnen zählen nicht mit, außer es gibt nichts anderes
+function bodyCard(items) {
+  const main = items.filter(x => EX[x.ex] && ["strength", "power"].includes(EX[x.ex].cat));
+  const fig = bodyForItems(main.length ? main : items);
+  return fig ? `<div class="card bd-card"><small class="eyebrow">${t("bd_title")}</small>${fig}</div>` : "";
+}
 
 /* ===== Grundbausteine ===== */
 const tabbar = active => `<nav class="tabbar" aria-label="Menü">
@@ -221,7 +229,7 @@ export const views = {
       ${fits ? `<div class="note ok">${ic("check")} ${t("fits")}</div>` : `<div class="note warn">${ic("dumbbell")} ${t("needs")}: ${missing.map(q => tt("eq", q)).join(", ")}</div>`}
       <div class="plan-days">${p.workouts.map(w => `<div class="card plan-day"><div class="pd-head"><b>${esc(L(w.name))}</b>${w.days.length ? `<small>${w.days.map(d => t("days_short")[d]).join(" ")}</small>` : ""}</div>
         ${w.main.map(m => `<div class="pd-ex">${thumb(m.id)}<span class="grow"><b>${esc(exName(m.id))}</b><small class="num">${m.sets} × ${typeof m.reps === "string" ? parseInt(m.reps, 10) + " " + t("sec") : m.reps}${m.pct ? ` · ${m.pct} %` : ""}</small></span></div>`).join("")}
-        ${w.main.length ? "" : `<small class="muted">${t("cat_stretch")}</small>`}</div>`).join("")}</div>
+        ${w.main.length ? `<details class="bd-more"><summary>${t("bd_title")}${ic("chev")}</summary>${bodyForItems(w.main.map(m => ({ ex: m.id, sets: m.sets })))}</details>` : `<small class="muted">${t("cat_stretch")}</small>`}</div>`).join("")}</div>
       <div class="sticky-cta"><button class="btn ${added ? "" : "primary"} lg" data-plan="${p.key}">${ic(added ? "check" : "plus")} ${added ? t("plan_taken") : t("plan_take")}</button></div>`, null);
   },
 
@@ -235,6 +243,7 @@ export const views = {
     return page(`${head("", "programs", `<button class="ib round" data-go="edit/${p.id}" aria-label="${t("edit")}">${ic("edit")}</button>`)}
       <div class="pv-head">${p.planKey && !p.renamed ? `<small class="eyebrow">${esc(planName(p))}</small>` : ""}<h1 class="disp">${esc(progName(p))}</h1>
         <div class="h3-meta"><span>${n(estMin(p))} ${t("min")}</span><span>${n(mainCount(p))} ${t("exercises")}</span>${(p.days || []).length ? `<span>${p.days.map(d => t("days_short")[d]).join(" · ")}</span>` : ""}</div></div>
+      ${bodyCard(p.items.filter(x => x.b === "main"))}
       ${blocks.map(([b, k]) => {
         const list = p.items.map((x, i) => [x, i]).filter(([x]) => x.b === b);
         if (!list.length) return "";
@@ -327,7 +336,7 @@ export const views = {
       <div class="ex-side">
         <div class="tags"><span class="tag accent">${tt("mu", e.mu)}</span>${e.eq.map(q => `<span class="tag ${D.profile.eq.includes(q) ? "" : "warn"}">${tt("eq", q)}</span>`).join("")}<span class="tag">${t("cat_" + e.cat)}</span></div>
         ${canDo(e) ? "" : `<div class="note warn col">${ic("dumbbell")}<div><b>${t("not_avail_hint")}</b><div class="chips">${e.eq.filter(q => !D.profile.eq.includes(q)).map(q => `<button class="chip on" data-addeq="${q}">${ic("plus")} ${tt("eq", q)}</button>`).join("")}</div></div></div>`}
-        <div class="card"><small class="eyebrow">${t("target")}</small><b>${e.tm.map(muscle).join(", ")}</b>${e.sm.length ? `<small class="muted block">${t("secondary")}: ${e.sm.map(muscle).join(", ")}</small>` : ""}</div>
+        <div class="card"><small class="eyebrow">${t("target")}</small><b>${e.tm.map(muscle).join(", ")}</b>${e.sm.length ? `<small class="muted block">${t("secondary")}: ${e.sm.map(muscle).join(", ")}</small>` : ""}${bodyForExercise(id)}</div>
         <button class="btn primary" data-go="addto/${id}">${ic("plus")} ${t("add_to_program")}</button>
       </div></div>
       ${sec(t("instructions"))}<div class="card"><ol class="steps">${(e.steps[lang()] || e.steps.en).map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
@@ -418,6 +427,7 @@ export const views = {
         <div class="stat3"><small>${t("exercises")}</small><b class="num">${new Set(r.sets.map(s => s.ex)).size}</b><span>&nbsp;</span></div>
       </div>
       ${r.prs.map(p => `<div class="card li-flat pr-card">${thumb(p.ex)}<span class="grow"><small class="pr">${ic("trophy")} ${t("new_pr")}</small><b>${esc(exName(p.ex))}</b></span><b class="num pr">${setLabel(p.set)}</b></div>`).join("")}
+      ${bodyCard(r.sets.map(s => ({ ex: s.ex })))}
       <small class="eyebrow">${t("how_felt")}</small>
       <div class="seg big">${["easy", "ok", "hard"].map(f => `<button class="${r.feel === f ? "on" : ""}" data-feel="${f}">${t("feel_" + f)}</button>`).join("")}</div>
       <button class="btn go lg" data-go="home">${t("done_short")}</button></div>`;

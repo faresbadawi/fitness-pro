@@ -24,5 +24,40 @@ rmEukuS|Einbeinige Brücke mit Gewichtsweste|8
 bJYHBIN|Wadenheben mit Gewichtsweste|10
 sVQCCeG|Wandsitzen mit Gewichtsweste|10
 h1ezqSu|Plank mit Schultertippen und Weste|8
-9c6T1YX|Bergsteiger mit Gewichtsweste|5
+9c6T1YX|Bergsteiger diagonal mit Gewichtsweste|5
 Bn6TXyO|Sit-up mit Gewichtsweste|8
+# Version 3.7: weitere Übungen für zu Hause. Zusätzlich erlaubt: |Muskelgruppe|Art (strength/power)|hart
+o1759|Pistol Squat mit Gewichtsweste|5|legs|strength|hart
+VsopqcV|Enger Liegestütz mit Gewichtsweste|8
+7aVz15j|Trizeps-Dips am Boden mit Gewichtsweste|8
+s0HKO2I|Trizepsstrecken kniend mit Gewichtsweste|5
+yRpV5TC|Schultertippen im Stütz mit Gewichtsweste|8|shoulders
+o3662|Von der Pike zur Kobra mit Gewichtsweste|5|shoulders
+rQxwMxO|Handstand-Liegestütz mit Gewichtsweste|3|shoulders|strength|hart
+A9qxk2F|Archer-Liegestütz mit Gewichtsweste|5|chest|strength|hart
+o3145|Liegestütz plus mit Gewichtsweste|8
+P9GFBME|Spiderman-Liegestütz mit Gewichtsweste|8|chest
+7E06s6d|Liegestütz mit Brusttippen und Weste|5
+KhHJ338|Liegestütz mit Seitstütz und Weste|5|chest
+o1773|Einarmiges Handtuch-Rudern mit Gewichtsweste|8
+o1387|Einbeiniges Wadenheben mit Gewichtsweste|10
+6HmFgmx|Wadenheben auf der Treppe mit Gewichtsweste|10
+DoEYq4s|Sissy Squat mit Gewichtsweste|3|legs|strength|hart
+GibBPPg|Glute Bridge mit Marschieren und Weste|8|legs|strength
+o1774|Seitstütz mit Beinheben und Weste|5
+uZKq7lo|Weitsprung aus dem Stand mit Gewichtsweste|5
+K9VL0Jq|Ausfallschritt mit Drehung und Weste|8|legs|strength
+GWoKnIm|Kosakenkniebeuge mit Gewichtsweste|8
+7WaDzyL|Seitliches Beinheben im Liegen mit Weste|5
+RKjH6Lt|Seitstütz mit Gewichtsweste|8
+CosupLu|Plank mit Drehung und Gewichtsweste|8
+XVDdcoj|Russischer Twist mit Gewichtsweste|8
+TFqbd8t|Crunch mit Gewichtsweste|8
+tFToB7l|Umgekehrter Stütz mit Beinheben und Weste|5
+iny3m5y|Toter Käfer mit Gewichtsweste|8
+0Yz8WdV|Bärengang mit Gewichtsweste|8|full|strength
+RJgzwny|Bergsteiger mit Gewichtsweste|5|full|strength
+zfNHMN9|Eisschnellläufer-Sprünge mit Gewichtsweste|5|full|power
+o0137|Unterarmstütz zum Liegestütz mit Weste|5
+o0717|Seitlicher Liegestütz mit Gewichtsweste|5
+o0129|Dips an der Bank mit Gewichtsweste|8

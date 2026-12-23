@@ -64,6 +64,8 @@ export function mergeData(local, remote) {
   if (!remote) return local;
   const newer = (remote.mod || 0) > (local.mod || 0) ? remote : local, older = newer === local ? remote : local;
   const gone = [...new Set([...(local.gone || []), ...(remote.gone || [])])].slice(-500), g = new Set(gone);
+  // Frisches Gerät (Einrichtung nicht fertig): sein leeres Profil darf das gespeicherte nie überschreiben, auch wenn es neuer ist
+  const setUp = x => !!x.profile?.onboarded, prof = setUp(newer) || !setUp(older) ? [older, newer] : [newer, older];
   const byId = (a, b) => { const m = new Map(); for (const x of b || []) m.set(x.id, x); for (const x of a || []) m.set(x.id, x); return [...m.values()].filter(x => !g.has(x.id)); };
   const history = byId(newer.history, older.history).sort((a, b) => a.start - b.start);
   // Programme in der Reihenfolge des neueren Stands, Programme nur vom anderen Gerät hinten an
@@ -73,7 +75,7 @@ export function mergeData(local, remote) {
   return {
     ...local, v: 1, gone, history, programs: progs,
     bwLog: [...bw.values()].sort((a, b) => a.d - b.d),
-    profile: { ...older.profile, ...newer.profile, onboarded: !!(local.profile?.onboarded || remote.profile?.onboarded) },
+    profile: { ...prof[0].profile, ...prof[1].profile, onboarded: !!(local.profile?.onboarded || remote.profile?.onboarded) },
     maxes: { ...(older.maxes || {}), ...(newer.maxes || {}) },
     settings: local.settings, mod: Math.max(local.mod || 0, remote.mod || 0)
   };
@@ -149,6 +151,8 @@ onSave(() => {
   if (!DRIVE.on || !hasToken()) return;
   clearTimeout(timer); timer = setTimeout(sync, 4000);
 });
+// Schon verbunden: Google-Skript vorab laden, damit das Fenster beim Tippen sofort aufgeht (Safari blockiert es sonst)
+if (DRIVE.on && driveReady() && !hasToken()) loadGis().catch(() => {});
 // Beim Öffnen der App: abgleichen, wenn der Schlüssel aus dieser Sitzung noch gilt
 if (DRIVE.on && hasToken()) setTimeout(sync, 800);
 // Beim Schließen/Wechseln der App ausstehende Änderungen sofort hochladen

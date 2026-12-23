@@ -1,0 +1,100 @@
+[
+{
+"id": "o1759",
+"omer": "1759",
+"g": "bodyweight",
+"en": "Pistol squat",
+"bp": [
+"upper legs"
+],
+"tm": [
+"glutes"
+],
+"sm": [
+"quadriceps",
+"hamstrings",
+"calves"
+],
+"eq": [
+"bodyweight"
+],
+"ins": [
+"Stand on one leg with both arms stretched out in front of you.",
+"Lift the other leg off the floor and keep it straight in front of you.",
+"Lower yourself slowly on the standing leg, hips back and chest up, as deep as you can control.",
+"Push up through the whole foot, then switch legs after the set."
+]
+},
+{
+"id": "o0137",
+"omer": "0137",
+"g": "bodyweight",
+"en": "Forearm plank to push-up",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"bodyweight"
+],
+"ins": [
+"Start in a forearm plank with your body in a straight line.",
+"Press both hands into the floor and straighten your arms until you are in a high plank.",
+"Lower yourself slowly back onto your forearms without letting the hips sag."
+]
+},
+{
+"id": "o0717",
+"omer": "0717",
+"g": "bodyweight",
+"en": "Side-lying push-up",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"shoulders",
+"chest"
+],
+"eq": [
+"bodyweight"
+],
+"ins": [
+"Lie on your side with your knees slightly bent and place the top hand on the floor in front of your chest.",
+"Straighten the arm and push your upper body off the floor.",
+"Lower slowly, then switch sides after the set."
+]
+},
+{
+"id": "o0129",
+"omer": "0129",
+"g": "bodyweight",
+"en": "Bench dip with bent knees",
+"bp": [
+"upper arms"
+],
+"tm": [
+"triceps"
+],
+"sm": [
+"chest",
+"shoulders"
+],
+"eq": [
+"bodyweight"
+],
+"ins": [
+"Hold the edge of a stable bench behind you, feet flat on the floor and knees bent.",
+"Bend the elbows straight back and lower your hips close to the bench, only as deep as your shoulders feel comfortable.",
+"Push back up until your arms are straight."
+]
+}
+]

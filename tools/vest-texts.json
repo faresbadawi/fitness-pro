@@ -1,0 +1,98 @@
+{
+ "_hart": {
+  "de": "Schwere Übung: erst mit Weste machen, wenn sie ohne Weste sicher klappt.",
+  "en": "Hard exercise: only add the vest once you can do it safely without one.",
+  "ar": "تمرين صعب: لا تستخدم السترة إلا بعد إتقانه بأمان من دونها.",
+  "tr": "Zor hareket: yeleği ancak yeleksiz güvenle yapabildiğinde kullan."
+ },
+ "7aVz15j": {
+  "name": {
+   "de": "",
+   "en": "Triceps dips floor",
+   "ar": "غطس الترايسبس على الأرض",
+   "tr": "Yerde triceps dips"
+  },
+  "steps": {
+   "de": [
+    "Hinsetzen, Hände hinter dem Körper auf den Boden, Füße aufstellen und Hüfte leicht anheben.",
+    "Ellbogen nach hinten beugen und den Oberkörper absenken.",
+    "Mit den Armen wieder hochdrücken."
+   ],
+   "en": [
+    "Sit down, place your hands on the floor behind you, feet flat, and lift your hips slightly.",
+    "Bend the elbows straight back and lower your upper body.",
+    "Push back up with your arms."
+   ],
+   "ar": [
+    "اجلس وضع يديك على الأرض خلفك وقدميك على الأرض وارفع وركيك قليلًا.",
+    "اثنِ المرفقين للخلف وأنزل جذعك.",
+    "ادفع بذراعيك للأعلى."
+   ],
+   "tr": [
+    "Otur, elleri arkanda yere koy, ayaklar yerde, kalçayı hafifçe kaldır.",
+    "Dirsekleri geriye bük ve gövdeyi indir.",
+    "Kollarla tekrar yukarı it."
+   ]
+  }
+ },
+ "7WaDzyL": {
+  "name": {
+   "de": "",
+   "en": "Side-lying leg raise",
+   "ar": "رفع الساق جانبيًا استلقاءً",
+   "tr": "Yan yatarak bacak kaldırma"
+  },
+  "steps": {
+   "de": [
+    "Auf die Seite legen, Oberkörper mit dem Arm abstützen.",
+    "Das obere Bein gestreckt anheben, der Oberkörper bleibt ruhig.",
+    "Langsam senken, nach den Wiederholungen die Seite wechseln."
+   ],
+   "en": [
+    "Lie on your side and support your upper body with your arm.",
+    "Raise the top leg straight up while your torso stays still.",
+    "Lower slowly and switch sides after the set."
+   ],
+   "ar": [
+    "استلقِ على جانبك واسند جذعك بذراعك.",
+    "ارفع الساق العليا مستقيمة مع ثبات الجذع.",
+    "أنزلها ببطء ثم بدّل الجهة بعد التكرارات."
+   ],
+   "tr": [
+    "Yan yat, gövdeni kolunla destekle.",
+    "Üstteki bacağı düz şekilde kaldır, gövde sabit kalsın.",
+    "Yavaşça indir, tekrarlardan sonra taraf değiştir."
+   ]
+  }
+ },
+ "GWoKnIm": {
+  "name": {
+   "de": "",
+   "en": "Cossack squat",
+   "ar": "قرفصاء القوزاق",
+   "tr": "Kazak squat"
+  },
+  "steps": {
+   "de": [
+    "Sehr breit stehen, Hände vor der Brust.",
+    "Zu einer Seite tief absenken, anderes Bein gestreckt.",
+    "Zur Mitte und zur anderen Seite wechseln."
+   ],
+   "en": [
+    "Stand very wide with your hands in front of your chest.",
+    "Sink deep to one side while the other leg stays straight.",
+    "Return to the middle and switch to the other side."
+   ],
+   "ar": [
+    "قف بوضعية واسعة جدًا ويداك أمام صدرك.",
+    "انزل بعمق إلى جهة والساق الأخرى ممدودة.",
+    "عد للوسط ثم انتقل للجهة الأخرى."
+   ],
+   "tr": [
+    "Çok geniş dur, eller göğüs önünde.",
+    "Bir yana derin in, diğer bacak düz.",
+    "Ortaya dön ve diğer tarafa geç."
+   ]
+  }
+ }
+}

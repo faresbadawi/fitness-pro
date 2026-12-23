@@ -1,5 +1,5 @@
 // Prüft Syntax aller Module, Vorlagen und Übungsdaten: node tools/check.mjs
-import { readdirSync, existsSync } from "node:fs";
+import { readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const files = ["js/app.js", "js/drive.js", "js/config.js", "js/coach.js", "js/views.js", "js/workout.js", "js/store.js", "js/plans.js", "js/i18n.js", "js/sound.js", "js/ui.js", "js/data/exercises.js", "sw.js"];
 for (const f of files) execFileSync(process.execPath, ["--check", f]);
@@ -11,7 +11,7 @@ let bad = 0;
 for (const p of PLANS) for (const w of p.workouts) for (const id of [...w.warm, ...w.main.map(m => m.id), ...w.cool]) if (!ids.has(id)) { console.log("Plan", p.key, w.key, "unbekannte Übung", id); bad++; }
 for (const p of PLANS) for (const k of ["de", "en", "ar", "tr"]) if (!p.name[k] || !p.desc[k] || p.workouts.some(w => !w.name[k])) { console.log("Plantext fehlt", p.key, k); bad++; }
 for (const e of EXERCISES) {
-  if (!existsSync(e.gif)) { console.log("GIF fehlt", e.id); bad++; }
+  if (!existsSync(e.gif) || !statSync(e.gif).size) { console.log("GIF fehlt oder ist leer", e.id); bad++; }
   for (const l of ["de", "en", "ar", "tr"]) if (!e.name[l] || !e.steps[l]?.length) { console.log("Text fehlt", e.id, l); bad++; }
 }
 for (const l of ["en", "ar", "tr"]) for (const k of Object.keys(LANGS.de)) if (!(k in LANGS[l])) { console.log("Übersetzung fehlt", l, k); bad++; }

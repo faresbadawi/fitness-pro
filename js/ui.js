@@ -6,6 +6,7 @@ const I = {
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
   run: '<circle cx="15" cy="4.2" r="1.9"/><path d="M6.5 9.5l4-2.3 3.4 1.6-2.6 5 3.4 2.6-1 5M11.3 13.8l-2 3.7-4.8.3M13.9 8.8l1.8 2.8 3.3.5"/>',
+  share: '<path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   play: '<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',

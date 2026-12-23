@@ -86,6 +86,7 @@ export const runViews = {
         <div class="stat3"><small>${t("run_speed")}</small><b class="num">${fmtNum(h.dur ? r.m / h.dur * 3600 : 0, 1)}</b><span>km/h</span></div>
         <div class="stat3"><small>${t("run_kcal")}</small><b class="num">${fmtNum(r.kcal)}</b><span>kcal</span></div></div>
       ${r.iv ? `<div class="note small">${ic("clock")}<span>${ivName(r.iv)}</span></div>` : ""}
+      <button class="btn lg" data-share="${id}">${ic("share")} ${t("share_btn")}</button>
       ${r.splits.length ? `<div class="card"><small class="eyebrow">${t("run_splits")}</small><div class="splits">${r.splits.map((x, i) => `<div class="sp"><span class="num">${i + 1}</span><div class="bar"><i class="${x === min && r.splits.length > 1 ? "best" : ""}" style="width:${Math.max(12, x / max * 100).toFixed(1)}%"></i></div><b class="num">${fmtPace(x / 1000)}</b><span class="sp-b">${x === min && r.splits.length > 1 ? ic("trophy") : ""}</span></div>`).join("")}
         ${rest > 50 ? `<div class="sp rest"><span class="num">+${Math.round(rest)} m</span><div class="grow"></div><b class="num">${fmtTime(restMs)}</b><span class="sp-b"></span></div>` : ""}</div></div>` : ""}
       <div class="card bd-card"><small class="eyebrow">${t("bd_title")}</small>${bodyForExercise(JOG)}</div>

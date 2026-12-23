@@ -868,3 +868,9 @@ i.l1 { background: color-mix(in srgb, #e5172c 38%, var(--s3)); } i.l2 { backgrou
 .wd-m { grid-auto-flow: column; gap: 3px; } .wd-m .ico { width: 17px; height: 17px; }
 .play-sm.jog { background: var(--ok); color: #04140b; }
 .sheet-grp .chips { margin: 4px 0 12px; }
+
+/* ===== Bild zum Teilen ===== */
+.share-pv { height: min(44vh, 420px); display: grid; place-items: center; }
+.share-pv img { height: min(44vh, 420px); width: auto; border-radius: 18px; box-shadow: 0 12px 34px #0009; }
+.set-row.off { opacity: .45; }
+.share-pv > * { grid-area: 1 / 1; } .share-pv img.wait { opacity: .35; }

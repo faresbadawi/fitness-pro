@@ -89,5 +89,5 @@ export function bodyForItems(items) {
   for (const k in load) lv[k] = load[k] >= max * .6 ? 3 : load[k] >= max * .3 ? 2 : 1;
   const by = l => names(Object.keys(lv).filter(k => lv[k] === l && !(k === "rdelts" && lv.delts)).sort((a, b) => load[b] - load[a]));
   const rows = [[3, "bd_hi"], [2, "bd_mid"], [1, "bd_lo"]].map(([l, k]) => [l, k, by(l)]).filter(r => r[2].length);
-  return `<div class="bd-split">${figure(lv, names(Object.keys(lv)).join(", "))}<div class="bd-rows">${rows.map(([l, k, ns]) => `<div><i class="l${l}"></i><span><b>${t(k)}</b> ${ns.join(", ").replaceAll("Oberschenkel", "Oberschenkel&shy;")}</span></div>`).join("")}</div></div>`;
+  return `<div class="bd-split">${figure(lv, names(Object.keys(lv)).join(", "))}<div class="bd-rows">${rows.map(([l, k, ns]) => `<div><i class="l${l}"></i><span><b>${t(k)}</b> ${ns.join(", ").replaceAll("Oberschenkel", "Oberschenkel&shy;").replaceAll("Schultermuskel", "Schulter&shy;muskel")}</span></div>`).join("")}</div></div>`;
 }

@@ -34,6 +34,7 @@ Kein Build-Schritt nötig (reines HTML/CSS/JavaScript mit ES-Modulen).
 - Karte: MapLibre GL 4.7.1 (`vendor/`, BSD-3-Lizenz) mit Vektorkacheln von OpenFreeMap (kostenlos, ohne Schlüssel). Der Stil stammt aus Tourplan und ist fürs Laufen umgebaut. Der Herkunftshinweis auf der Karte muss stehen bleiben.
 - Läufe liegen als `kind: "run"` in `D.history` und zählen dadurch bei Serie, Wochenleiste, Statistik und Drive-Abgleich mit.
 - Geplante Läufe stehen in `D.runDays` (Wochentag 0 = Montag → Ziel in Metern, 0 = frei) und werden im Tages-Fenster des Wochenplans eingetragen (seit 3.10).
+- Bild zum Teilen (seit 3.11, `js/share.js`): wird auf dem Gerät gezeichnet, nichts wird hochgeladen. Start und Ziel sind voreingestellt ausgeblendet (mindestens 150 m Abstand), die Karte dahinter (`mapShot` in `js/map.js`) hat keine Straßennamen und ist abschaltbar.
 - Grenze einer Web-App: Das GPS läuft nur bei eingeschaltetem Bildschirm und offener App.
 
 ## Übungen ändern oder ergänzen

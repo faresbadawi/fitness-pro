@@ -441,6 +441,7 @@ export const views = {
       ${bodyCard(r.sets.map(s => ({ ex: s.ex })))}
       <small class="eyebrow">${t("how_felt")}</small>
       <div class="seg big">${["easy", "ok", "hard"].map(f => `<button class="${r.feel === f ? "on" : ""}" data-feel="${f}">${t("feel_" + f)}</button>`).join("")}</div>
+      <button class="btn lg" data-share="${r.id}">${ic("share")} ${t("share_btn")}</button>
       <button class="btn go lg" data-go="home">${t("done_short")}</button></div>`;
   },
 
@@ -573,8 +574,8 @@ export function historyRow(h) {
   if (h.kind === "run") return `<div class="li"><button class="li-go" data-go="laufinfo/${h.id}"><span class="ic-box">${ic("run")}</span><span class="grow"><b>${esc(histName(h))}</b>
     <small>${ago(h.end)} · ${n(fmtTime(h.dur))} · ${n(fmtPace(h.dur / h.run.m))} /${t("km")}</small></span></button>
     <button class="ib danger" data-delh="${h.id}" aria-label="${t("delete")}">${ic("trash")}</button></div>`;
-  return `<div class="li"><span class="ic-box">${ic("dumbbell")}</span><span class="grow"><b>${esc(histName(h))}</b>
-    <small>${ago(h.end)} · ${n(fmtDur(h.dur))} ${t("min")} · ${h.vol ? n(fmtKg(h.vol)) + " " + t("kg") : n(h.sets.length) + " " + t("sets")}</small></span>
+  return `<div class="li"><button class="li-go" data-share="${h.id}"><span class="ic-box">${ic("dumbbell")}</span><span class="grow"><b>${esc(histName(h))}</b>
+    <small>${ago(h.end)} · ${n(fmtDur(h.dur))} ${t("min")} · ${h.vol ? n(fmtKg(h.vol)) + " " + t("kg") : n(h.sets.length) + " " + t("sets")}</small></span></button>
     <button class="ib danger" data-delh="${h.id}" aria-label="${t("delete")}">${ic("trash")}</button></div>`;
 }
 function weekStreak() {
@@ -634,7 +635,13 @@ export function sheet() {
   }
   const [kind, arg] = U.sheet.split("|");
   let body = "", foot = `<button class="btn primary lg" data-closesheet>${t("done")}</button>`;
-  if (kind === "day") {
+  if (kind === "share" && U.share) {
+    const s = U.share, h = D.history.find(x => x.id === s.id), sw = (k, label, sub, on, off) => `<div class="set-row ${off ? "off" : ""}"><span>${label}<small>${sub}</small></span><button class="switch ${on ? "on" : ""}" data-shset="${k}" ${off ? "disabled" : ""} role="switch" aria-checked="${on}" aria-label="${label}"></button></div>`;
+    body = `<h2>${t("share_title")}</h2><div class="share-pv ${s.fmt}">${s.url ? `<img class="${s.blob ? "" : "wait"}" src="${s.url}" alt="${t("share_title")}">${s.blob ? "" : `<span class="spin"></span>`}` : `<span class="spin"></span>`}</div>
+      <div class="seg">${["story", "post"].map(f => `<button class="${s.fmt === f ? "on" : ""}" data-shfmt="${f}">${t("share_" + f)}</button>`).join("")}</div>
+      ${h?.kind === "run" && h.run.path?.length ? `<div>${sw("route", t("share_route"), t("share_route_s"), s.route)}${sw("map", t("share_map"), t(s.noMap ? "share_map_no" : "share_map_s"), s.map && s.route, !s.route)}${sw("hide", t("share_hide"), t("share_hide_s"), s.hide && s.route, !s.route)}</div>` : ""}`;
+    foot = `<div class="${s.can ? "grid-2 gap" : ""}"><button class="btn ${s.can ? "" : "primary lg"}" data-act="shareSave" ${s.blob ? "" : "disabled"}>${ic("download")} ${t("share_save")}</button>${s.can ? `<button class="btn primary" data-act="shareGo" ${s.blob ? "" : "disabled"}>${ic("share")} ${t("share_go")}</button>` : ""}</div>`;
+  } else if (kind === "day") {
     const i = +arg;
     body = `<h2>${t("assign_title", { d: t("days_long")[i] })}</h2><p class="muted small">${t("assign_hint")}</p>
       <div class="sheet-grp"><small class="eyebrow">${t("run_title")}</small>

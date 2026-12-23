@@ -55,6 +55,45 @@ async function runStyle(dark) {
 const toGeo = segs => ({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: segs.filter(g => g.length > 1).map(g => g.map(p => [p[1], p[0]])) } });
 const el = (cls, html = "") => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; };
 
+function addRoute(gl, segs, dark) {
+  const red = getComputedStyle(document.documentElement).getPropertyValue("--accent-2").trim() || "#ff4a5c";
+  const top = gl.getStyle().layers.find(l => l.type === "symbol")?.id, line = { "line-cap": "round", "line-join": "round" };
+  gl.addSource("lauf", { type: "geojson", data: toGeo(segs) });
+  gl.addLayer({ id: "lauf-glow", type: "line", source: "lauf", layout: line, paint: { "line-color": red, "line-width": Z(11, 10, 17, 30), "line-blur": Z(11, 8, 17, 22), "line-opacity": dark ? .55 : .35 } }, top);
+  gl.addLayer({ id: "lauf-rand", type: "line", source: "lauf", layout: line, paint: { "line-color": "#fff", "line-width": Z(11, 5, 17, 11), "line-opacity": .95 } }, top);
+  gl.addLayer({ id: "lauf-linie", type: "line", source: "lauf", layout: line, paint: { "line-color": dark ? "#f01f35" : "#e5172c", "line-width": Z(11, 3.2, 17, 7.5) } }, top);
+}
+
+// Kartenbild fürs Teilen: unsichtbar in doppelter Auflösung zeichnen und als Canvas zurückgeben.
+// box = Bereich im Bild (Pixel), in dem die Strecke liegen soll. Straßennamen bleiben weg, sie würden den Ort verraten.
+export async function mapShot(segs, w, h, box) {
+  const host = el("rm-shot"); host.style.cssText = `position:fixed;left:-9999px;top:0;width:${w / 2}px;height:${h / 2}px`; document.body.append(host);
+  let gl, timer;
+  const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error("karte")), 15000); }); late.catch(() => {});
+  const wait = p => Promise.race([p, late]);
+  try {
+    const [ml, style] = await wait(Promise.all([loadLib(), runStyle(true)]));
+    style.layers = style.layers.filter(l => !/^highway-name/.test(l.id));
+    const pts = segs.flat(), la = pts.map(p => p[0]), lo = pts.map(p => p[1]);
+    let tiles = 0;
+    gl = new ml.Map({ container: host, style, center: [(Math.min(...lo) + Math.max(...lo)) / 2, (Math.min(...la) + Math.max(...la)) / 2], zoom: 13, pitch: 42, pixelRatio: 2, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0 });
+    gl.on("data", e => { if (e.tile && e.sourceId !== "lauf") tiles++; });
+    await wait(new Promise(ok => gl.once("load", ok)));
+    addRoute(gl, segs, true);
+    // Geneigte Karte: so lange nachstellen, bis die Strecke genau in den Bereich passt
+    const b = { x: box.x / 2, y: box.y / 2, w: box.w / 2, h: box.h / 2 };
+    for (let i = 0; i < 8; i++) {
+      const P = pts.map(p => gl.project([p[1], p[0]])), X = P.map(p => p.x), Y = P.map(p => p.y), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+      const c = gl.unproject([(x0 + x1) / 2 + w / 4 - (b.x + b.w / 2), (y0 + y1) / 2 + h / 4 - (b.y + b.h / 2)]);
+      gl.jumpTo({ center: c, zoom: Math.min(16, gl.getZoom() + Math.log2(Math.min(b.w / (x1 - x0 || 1), b.h / (y1 - y0 || 1)))) });
+    }
+    await wait(new Promise(ok => { gl.once("idle", ok); gl.triggerRepaint(); }));
+    if (!tiles) throw new Error("kacheln");
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(gl.getCanvas(), 0, 0, w, h);
+    return cv;
+  } finally { clearTimeout(timer); try { gl?.remove(); } catch (e) { /* egal */ } host.remove(); }
+}
+
 // Eine Karte mit eigenem Element: Die App baut Bildschirme neu auf, die Karte wird dabei nur umgehängt.
 export class RunMap {
   constructor(key, { onFree } = {}) {
@@ -70,12 +109,7 @@ export class RunMap {
     gl.on("dragstart", () => { if (this.follow) { this.follow = false; this.onFree(); } });
     await new Promise(ok => gl.once("load", ok));
     if (this.dead) return;
-    const red = getComputedStyle(document.documentElement).getPropertyValue("--accent-2").trim() || "#ff4a5c";
-    const top = gl.getStyle().layers.find(l => l.type === "symbol")?.id, line = { "line-cap": "round", "line-join": "round" };
-    gl.addSource("lauf", { type: "geojson", data: toGeo(this.segs) });
-    gl.addLayer({ id: "lauf-glow", type: "line", source: "lauf", layout: line, paint: { "line-color": red, "line-width": Z(11, 10, 17, 30), "line-blur": Z(11, 8, 17, 22), "line-opacity": this.dark ? .55 : .35 } }, top);
-    gl.addLayer({ id: "lauf-rand", type: "line", source: "lauf", layout: line, paint: { "line-color": "#fff", "line-width": Z(11, 5, 17, 11), "line-opacity": .95 } }, top);
-    gl.addLayer({ id: "lauf-linie", type: "line", source: "lauf", layout: line, paint: { "line-color": this.dark ? "#f01f35" : "#e5172c", "line-width": Z(11, 3.2, 17, 7.5) } }, top);
+    addRoute(gl, this.segs, this.dark);
     this.ready = true;
     if (live) { if (this.pos) this.move(this.pos, this.head, true); }
     else this.overview(0);

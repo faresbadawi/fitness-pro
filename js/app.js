@@ -10,6 +10,7 @@ import { R, GOALS, fmtKm, fmtGoal, cfg, openRun, goRun, pauseRun, resumeRun, can
 import { runViews, liveVals, gpsText } from "./runviews.js";
 import { RunMap } from "./map.js";
 import { dist } from "./track.js";
+import { makeCard, toBlob, canShare, shareCard, saveCard } from "./share.js";
 import { toast, esc, fmtClock, fmtKg } from "./ui.js";
 import { QUESTIONS, newCoach, localPlan, askAI, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
 
@@ -71,6 +72,25 @@ function countUp() {
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+/* ===== Bild zum Teilen ===== */
+function openShare(id) {
+  dropShare(); U.share = { id, fmt: "story", route: true, hide: true, map: cfg().map, n: 0 };
+  U.sheet = "share"; U.sheetNew = true; drawShare();
+}
+function dropShare() { if (U.share?.url) URL.revokeObjectURL(U.share.url); U.share = null; }
+// Das Bild ist schon fertig, wenn man auf „Teilen“ tippt: Safari erlaubt das Teilen nur direkt beim Tippen
+async function drawShare() {
+  const s = U.share, k = ++s.n, h = D.history.find(x => x.id === s.id); if (!h) return;
+  s.blob = null; // altes Bild sofort sperren, sonst ginge beim schnellen Tippen eines mit Start und Ziel raus
+  try {
+    const more = h.kind === "run" ? {} : { title: histName(h), records: W.result?.id === h.id ? W.result.prs.length : 0 };
+    const cv = await makeCard({ ...h, ...more }, { fmt: s.fmt, route: s.route, hide: s.hide, map: s.map }), blob = await toBlob(cv); if (U.share !== s || s.n !== k) return;
+    if (s.url) URL.revokeObjectURL(s.url);
+    s.noMap = !!cv.noMap; s.blob = blob; s.url = URL.createObjectURL(blob); s.can = canShare(blob, h);
+  } catch (e) { if (U.share === s && s.n === k) { U.sheet = null; toast(t("share_err")); } }
+  if (U.sheet === "share" || !U.sheet) render();
 }
 
 /* ===== Rückfrage-Fenster: ask({ title, text, no, btns: [{ label, cls, icon, fn }] }) ===== */
@@ -286,7 +306,7 @@ function coachRun() {
 }
 
 /* ===== Klicks ===== */
-const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv],[data-ask],[data-rplan],[data-rgoal],[data-rday]";
+const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv],[data-ask],[data-rplan],[data-rgoal],[data-rday],[data-share],[data-shfmt],[data-shset]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("toggle", e => { if (e.target.id === "aiBox") U.aiOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
@@ -302,6 +322,9 @@ document.addEventListener("click", e => {
 
   if (d.closesheet !== undefined) { U.sheet = U.kp?.from || null; U.kp = null; U.ask = null; render(); return; }
   if (d.ask !== undefined) { const a = U.ask, f = d.ask === "no" ? a?.keepFn : a?.btns[+d.ask]?.fn; U.sheet = null; U.ask = null; f?.(); save(); render(); return; }
+  if (d.share) { openShare(d.share); render(); return; }
+  if (d.shfmt) { U.share.fmt = d.shfmt; drawShare(); render(); return; }
+  if (d.shset) { U.share[d.shset] = !U.share[d.shset]; drawShare(); render(); return; }
   if (d.kp) { kpOpen(d.kp); render(); return; }
   if (d.kk) { kpKey(d.kk); render(); return; }
   if (d.kq) { U.kp.val = String(Math.max(0, +(kpNum() + +d.kq).toFixed(1))).replace(".", ","); U.kp.fresh = true; render(); return; }
@@ -395,6 +418,12 @@ function action(a, el, p) {
     case "runOpen":
       if (W.active) { toast(t("run_busy_w")); go("run"); return false; }
       openRun(); go("laufen"); return false;
+    case "shareGo": case "shareSave": {
+      const s = U.share, h = s && D.history.find(x => x.id === s.id); if (!h || !s.blob) return false;
+      if (a === "shareSave") { saveCard(s.blob, h); toast(t("share_saved")); }
+      else shareCard(s.blob, h).catch(() => { saveCard(s.blob, h); toast(t("share_saved")); });
+      return false;
+    }
     case "runPlanned": {
       const g = runToday(), c = cfg();
       if (g !== null) { c.custom = !GOALS.includes(g); if (c.custom) c.km = g / 1000; else c.goal = g; }

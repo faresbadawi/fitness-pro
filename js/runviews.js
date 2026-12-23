@@ -1,0 +1,102 @@
+// Bildschirme für das Laufen: Auswahl (lauf), unterwegs (laufen), Ergebnis (laufinfo/<id>)
+import { D, startOfWeek, DAY } from "./store.js";
+import { t, lang } from "./i18n.js";
+import { ic, fmtNum, fmtDate, barChart, confetti } from "./ui.js";
+import { U, page, head, sec, stepper, historyRow } from "./views.js";
+import { R, GOALS, IVS, cfg, goalOf, runs, pathOf, fmtKm, fmtGoal, fmtTime, fmtPace } from "./run.js";
+import { running, nowPace, pace } from "./track.js";
+import { routeSvg } from "./map.js";
+import { bodyForExercise } from "./body.js";
+
+const n = v => `<span class="num">${v}</span>`;
+const JOG = "oLrKqDH";
+const goalName = m => m ? `${fmtGoal(m)} ${t("km")}` : t("run_free");
+const ivName = iv => `${n(fmtNum(iv[0] / 6e4, 1))} ${t("min")} ${t("run_run")} / ${n(fmtNum(iv[1] / 6e4, 1))} ${t("min")} ${t("run_walk")}`;
+const sw = (k, label, sub = "") => { const on = cfg()[k]; return `<div class="set-row"><span>${label}${sub ? `<small>${sub}</small>` : ""}</span><button class="switch ${on ? "on" : ""}" data-lset="${k}" role="switch" aria-checked="${on}" aria-label="${label}"></button></div>`; };
+const tile = (label, val, unit, id) => `<div class="rl-t"><small>${label}</small><b class="num" ${id ? `id="${id}"` : ""}>${val}</b><span>${unit}</span></div>`;
+
+// Karte „Laufen“ im Fortschritt: Kilometer pro Woche oder Monat
+export function runStats(buckets, labels) {
+  const all = runs(); if (!all.length) return "";
+  const km = buckets.map(([a, b]) => Math.round(all.filter(h => h.end >= a && h.end < b).reduce((x, h) => x + h.run.m, 0) / 100) / 10);
+  return `<div class="card"><small class="eyebrow">${t("run_title")} · ${t("km")}</small>${barChart(km, labels)}</div>`;
+}
+
+export const runViews = {
+  lauf() {
+    const c = cfg(), all = runs(), wk = startOfWeek(Date.now());
+    const wkm = all.filter(h => h.end >= wk).reduce((a, h) => a + h.run.m, 0), far = Math.max(0, ...all.map(h => h.run.m));
+    const best = Math.min(Infinity, ...all.flatMap(h => h.run.splits));
+    return page(`${head(t("run_title"), "home")}
+      ${all.length ? `<div class="stat3-row"><div class="stat3"><small>${t("run_week")}</small><b class="num">${fmtKm(wkm, 1)}</b><span>${t("km")}</span></div>
+        <div class="stat3"><small>${t("run_longest")}</small><b class="num">${fmtKm(far, 1)}</b><span>${t("km")}</span></div>
+        <div class="stat3"><small>${t("run_fastest")}</small><b class="num">${best < Infinity ? fmtPace(best / 1000) : "–"}</b><span>/${t("km")}</span></div></div>` : ""}
+      ${sec(t("run_goal"))}
+      <div class="lauf-goals">${GOALS.map(g => `<button class="opt ${!c.custom && c.goal === g ? "on" : ""}" data-lgoal="${g}">${g ? `<b class="num">${fmtGoal(g)}</b><small>${t("km")}</small>` : `<b>${t("run_free")}</b>`}</button>`).join("")}
+        <button class="opt ${c.custom ? "on" : ""}" data-lgoal="own"><b>${t("run_own")}</b></button></div>
+      ${c.custom ? stepper("lauf", c.km, "km|0.5", t("run_distance") + " (" + t("km") + ")", "big") : ""}
+      ${sec(t("run_breaks"))}
+      <div class="card">${sw("auto", t("run_auto"), t("run_auto_s"))}${sw("iv", t("run_iv"), t("run_iv_s"))}
+        ${c.iv ? `<div class="chips lauf-ivs">${IVS.map(([a, b]) => `<button class="chip ${c.ivr === a && c.ivw === b ? "on" : ""}" data-liv="${a}|${b}">${a} / ${b} ${t("min")}</button>`).join("")}</div>
+          <div class="grid-2 gap">${stepper("lauf", c.ivr, "ivr|0.5", `${t("run_run")} (${t("min")})`)}${stepper("lauf", c.ivw, "ivw|0.5", `${t("run_walk")} (${t("min")})`)}</div>` : ""}</div>
+      <div class="card">${sw("map", t("run_map"), t("run_map_s"))}${sw("voice", t("run_voice"), t("run_voice_s"))}</div>
+      <button class="btn go xl" data-act="${R.phase === "live" ? "runBack" : "runOpen"}">${ic("play")} ${t(R.phase === "live" ? "resume" : "run_start")}</button>
+      <div class="note small">${ic("info")}<span>${t("run_note")}</span></div>
+      ${all.length ? `${sec(t("run_last"))}<div class="card list">${all.slice(-10).reverse().map(historyRow).join("")}</div>` : ""}`, "home");
+  },
+
+  laufen() {
+    const s = R.s, c = cfg(), live = R.phase === "live";
+    const mapHost = c.map ? `<div class="rl-map" data-map="live"></div><div class="rl-tools"><button data-act="run3d" aria-label="3D"><b>3D</b></button><button id="rlFollow" class="hide" data-act="runCenter" aria-label="${t("run_center")}">${ic("target")}</button></div>` : "";
+    const err = R.err && !(live && R.err === "signal") ? `<div class="note warn">${ic("info")}<span>${t("run_err_" + R.err)}</span></div>${R.err === "denied" ? `<button class="btn" data-act="runRetry">${ic("refresh")} ${t("run_retry")}</button>` : ""}` : "";
+    if (!live) {
+      const ok = R.pos && R.pos.acc <= 35;
+      return `<div class="rl ${c.map ? "" : "nomap"}">${mapHost}
+        <button class="rl-x" data-act="runCancel" aria-label="${t("back")}">${ic("x")}</button>
+        <div class="rl-panel"><div class="rl-chips"><span class="chip on sm">${goalName(goalOf(c))}</span>${c.iv ? `<span class="chip sm">${ivName([c.ivr * 6e4, c.ivw * 6e4])}</span>` : ""}</div>
+          <div class="rl-gps ${ok ? "ok" : ""}" id="rlGps">${gpsText()}</div>${err}
+          <button class="btn go xl" data-act="runGo" ${R.pos ? "" : "disabled"}>${ic("play")} ${t("run_go")}</button></div></div>`;
+    }
+    const L = liveVals(), state = s.paused ? "paused" : s.idle ? "idle" : s.phase === "rest" ? "rest" : "";
+    return `<div class="rl ${c.map ? "" : "nomap"} ${state}">${mapHost}
+      <button class="rl-x" data-go="home" aria-label="${t("nav_home")}">${ic("down")}</button>
+      <div class="rl-panel">
+        ${s.paused || s.idle ? `<div class="rl-state">${ic("pause")} ${t(s.paused ? "run_paused" : "run_idle")}</div>` : s.iv ? `<div class="rl-state iv">${t(s.phase === "run" ? "run_run" : "run_walk")} <b class="num" id="rlIv">${L.iv}</b><small>${t("run_round", { n: s.round })}</small></div>` : ""}
+        <div class="rl-main"><b class="num" id="rlKm">${L.km}</b><span>${t("km")}</span></div>
+        ${s.goal ? `<div class="rl-bar"><i id="rlBar" style="width:${L.pct}%"></i></div><small class="rl-left" id="rlLeft">${L.left}</small>` : ""}
+        <div class="rl-row">${tile(t("time"), L.time, "", "rlTime")}${tile(t("run_avg"), L.avg, "/" + t("km"), "rlAvg")}${tile(t("run_now"), L.now, "/" + t("km"), "rlNow")}${tile(t("run_speed"), L.speed, "km/h", "rlSpeed")}</div>
+        ${err}<div class="rl-gps ${R.pos && R.pos.acc <= 35 ? "hide" : ""}" id="rlGps">${gpsText()}</div>
+        <div class="rl-btns">${s.paused ? `<button class="btn ${U.confirm === "runEnd" ? "danger-solid" : ""}" data-act="runEnd">${ic("stop")} ${t(U.confirm === "runEnd" ? "run_end_ok" : "run_end")}</button><button class="btn go" data-act="runResume">${ic("play")} ${t("resume")}</button>`
+          : `<button class="btn" data-act="runDark">${ic("lock")} ${t("run_dark")}</button><button class="btn go" data-act="runPause">${ic("pause")} ${t("run_paused")}</button>`}</div>
+      </div>
+      ${R.dark ? `<div class="rl-dark" id="rlDark"><b class="num" id="rdKm">${L.km}</b><span>${t("km")}</span><div><b class="num" id="rdTime">${L.time}</b><b class="num" id="rdAvg">${L.avg}</b></div><small>${t("run_unlock")}</small><i id="rdHold"></i></div>` : ""}</div>`;
+  },
+
+  laufinfo(id) {
+    const h = runs().find(x => x.id === id); if (!h) return page(`${head(t("run_title"), "lauf")}<div class="empty">${t("no_data")}</div>`);
+    const r = h.run, segs = pathOf(h), fresh = U.freshRun === id, avg = pace(r.m, h.dur), max = Math.max(...r.splits, 1), min = Math.min(...r.splits);
+    const rest = r.m - r.splits.length * 1000, restMs = h.dur - r.splits.reduce((a, b) => a + b, 0);
+    return page(`${fresh ? confetti() : ""}${head(fresh ? t("run_done") : t("run_title"), fresh ? "home" : "back")}
+      <p class="muted">${fmtDate(h.start, { weekday: "long", day: "numeric", month: "long" })} · ${n(new Date(h.start).toLocaleTimeString(lang() === "ar" ? "en-GB" : lang(), { hour: "2-digit", minute: "2-digit" }))}</p>
+      ${segs.length ? `<div class="lauf-map">${cfg().map ? `<div class="lm-host" data-map="${id}"></div><div class="rl-tools"><button data-act="run3d" aria-label="3D"><b>3D</b></button><button data-act="runCenter" aria-label="${t("run_center")}">${ic("target")}</button></div>` : ""}<div class="lm-svg">${routeSvg(segs)}</div></div>` : ""}
+      <div class="lauf-big"><b class="num">${fmtKm(r.m)}</b><span>${t("km")}</span>${r.goal ? `<em class="tag ${r.m >= r.goal ? "ok" : ""}">${r.m >= r.goal ? ic("check") + " " + t("run_goal_ok") : t("run_goal") + " " + goalName(r.goal)}</em>` : ""}</div>
+      <div class="stat3-row four"><div class="stat3"><small>${t("time")}</small><b class="num">${fmtTime(h.dur)}</b></div>
+        <div class="stat3"><small>${t("run_avg")}</small><b class="num">${fmtPace(avg)}</b><span>${t("min")}/${t("km")}</span></div>
+        <div class="stat3"><small>${t("run_speed")}</small><b class="num">${fmtNum(h.dur ? r.m / h.dur * 3600 : 0, 1)}</b><span>km/h</span></div>
+        <div class="stat3"><small>${t("run_kcal")}</small><b class="num">${fmtNum(r.kcal)}</b><span>kcal</span></div></div>
+      ${r.iv ? `<div class="note small">${ic("clock")}<span>${ivName(r.iv)}</span></div>` : ""}
+      ${r.splits.length ? `<div class="card"><small class="eyebrow">${t("run_splits")}</small><div class="splits">${r.splits.map((x, i) => `<div class="sp"><span class="num">${i + 1}</span><div class="bar"><i class="${x === min && r.splits.length > 1 ? "best" : ""}" style="width:${Math.max(12, x / max * 100).toFixed(1)}%"></i></div><b class="num">${fmtPace(x / 1000)}</b><span class="sp-b">${x === min && r.splits.length > 1 ? ic("trophy") : ""}</span></div>`).join("")}
+        ${rest > 50 ? `<div class="sp rest"><span class="num">+${Math.round(rest)} m</span><div class="grow"></div><b class="num">${fmtTime(restMs)}</b><span class="sp-b"></span></div>` : ""}</div></div>` : ""}
+      <div class="card bd-card"><small class="eyebrow">${t("bd_title")}</small>${bodyForExercise(JOG)}</div>
+      ${fresh ? `<button class="btn go lg" data-go="home">${ic("check")} ${t("done")}</button>` : ""}
+      <button class="btn ${U.confirm === "h" + id ? "danger-solid" : "danger"}" data-delh="${id}">${ic("trash")} ${U.confirm === "h" + id ? t("confirm_again") : t("delete")}</button>`);
+  }
+};
+export function gpsText() {
+  return R.err ? "" : !R.pos ? `<span class="spin sm"></span> ${t("run_gps_wait")}` : `${ic("target")} ${t(R.pos.acc <= 12 ? "run_gps_good" : R.pos.acc <= 35 ? "run_gps_ok" : "run_gps_bad")} · ±${n(Math.round(R.pos.acc) + " m")}`;
+}
+export function liveVals() {
+  const s = R.s, np = nowPace(s);
+  return { km: fmtKm(s.m), time: fmtTime(s.ms), avg: fmtPace(pace(s.m, s.ms)), now: fmtPace(np), speed: np ? fmtNum(3600 / np, 1) : "0", pct: s.goal ? Math.min(100, s.m / s.goal * 100).toFixed(1) : 0,
+    left: s.hit ? t("run_goal_ok") : t("run_left", { n: fmtKm(Math.max(0, s.goal - Math.floor(s.m / 10) * 10)) }), iv: s.iv ? fmtTime(Math.max(0, s.iv[s.phase] - s.phaseMs) + 999) : "", on: running(s) };
+}

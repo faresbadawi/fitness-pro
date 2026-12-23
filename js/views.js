@@ -8,6 +8,8 @@ import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
 import { SOUND_PACKS } from "./sound.js";
 import { bodyForExercise, bodyForItems } from "./body.js";
 import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
+import { R, runs, fmtKm, fmtTime, fmtPace } from "./run.js";
+import { runStats } from "./runviews.js";
 import { DRIVE, driveReady, driveOn, hasToken, state as DS } from "./drive.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
@@ -39,14 +41,14 @@ function bodyCard(items) {
 const tabbar = active => `<nav class="tabbar" aria-label="Menü">
   ${[["home", "flame", "nav_home"], ["programs", "list", "nav_programs"], null, ["library", "dumbbell", "nav_library"], ["progress", "chart", "nav_progress"]]
     .map(x => x ? `<button class="tab ${active === x[0] ? "on" : ""}" data-go="${x[0]}" ${active === x[0] ? 'aria-current="page"' : ""}><i class="tab-bar"></i>${ic(x[1])}<span class="tab-l">${t(x[2])}</span></button>`
-      : `<button class="tab tab-go" data-act="quickstart" aria-label="${t(W.active ? "resume" : "start")}"><span class="go-dot">${ic("play")}</span><span class="tab-l">${t(W.active ? "resume" : "start")}</span></button>`).join("")}
+      : `<button class="tab tab-go" data-act="quickstart" aria-label="${t(W.active || R.phase === "live" ? "resume" : "start")}"><span class="go-dot">${ic("play")}</span><span class="tab-l">${t(W.active || R.phase === "live" ? "resume" : "start")}</span></button>`).join("")}
 </nav>`;
-const page = (body, tab, cls = "") => `<div class="page ${cls}"><div class="wrap">${body}</div></div>${tab ? tabbar(tab) : ""}`;
-const head = (title, back, right = "") => `<header class="hdr">${back ? `<button class="ib" data-back="${back}" aria-label="Zurück">${ic("back", "flip")}</button>` : ""}<h1>${title}</h1>${right}</header>`;
-const sec = (title, right = "") => `<div class="sec"><h2>${title}</h2>${right}</div>`;
-const stepper = (attr, val, step, label, cls = "") =>
+export const page = (body, tab, cls = "") => `<div class="page ${cls}"><div class="wrap">${body}</div></div>${tab ? tabbar(tab) : ""}`;
+export const head = (title, back, right = "") => `<header class="hdr">${back ? `<button class="ib" data-back="${back}" aria-label="Zurück">${ic("back", "flip")}</button>` : ""}<h1>${title}</h1>${right}</header>`;
+export const sec = (title, right = "") => `<div class="sec"><h2>${title}</h2>${right}</div>`;
+export const stepper = (attr, val, step, label, cls = "") =>
   `<div class="stp ${cls}">${label ? `<small>${label}</small>` : ""}<div class="stp-in"><button data-${attr}="-${step}" data-hold aria-label="−">${ic("minus")}</button><button class="kp-val num" style="--l:${Math.max(2, fmtNum(val, 1).length)}" data-kp="${attr}|${step.split("|").slice(0, -1).join("|") || attr}|${esc(label)}">${fmtNum(val, 1)}</button><button data-${attr}="${step}" data-hold aria-label="+">${ic("plus")}</button></div></div>`;
-const liveBanner = () => W.active ? `<button class="live" data-go="run"><span class="live-dot"></span><span>${t("live")}</span>${ic("chev", "flip")}</button>` : "";
+const liveBanner = () => R.phase === "live" ? `<button class="live" data-go="laufen"><span class="live-dot"></span><span>${t("run_live")}</span>${ic("chev", "flip")}</button>` : W.active ? `<button class="live" data-go="run"><span class="live-dot"></span><span>${t("live")}</span>${ic("chev", "flip")}</button>` : "";
 const media = (id, cls = "") => `<div class="media ${cls}">${gif(id)}</div>`;
 
 /* ======================= Einrichtung ======================= */
@@ -174,9 +176,10 @@ export const views = {
     return page(`
       <header class="hello"><div><small class="eyebrow">${esc(dateTxt)}</small><h1 class="disp">${name ? `${t("hello")}${lang() === "ar" ? " يا " : ", "}${esc(name)}` : t("ready")}</h1></div>
         <button class="ib round" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></header>
-      ${W.active ? liveBanner() : ""}${driveOn() && !hasToken() && !DS.synced ? `<button class="sync-bar" data-act="driveSync">${ic("cloud")}<span class="grow">${t("drive_tap")}</span>${DS.busy ? `<span class="spin sm"></span>` : ic("refresh")}</button>` : ""}
+      ${liveBanner()}${driveOn() && !hasToken() && !DS.synced ? `<button class="sync-bar" data-act="driveSync">${ic("cloud")}<span class="grow">${t("drive_tap")}</span>${DS.busy ? `<span class="spin sm"></span>` : ic("refresh")}</button>` : ""}
       <div class="home-grid"><div class="col">${hero}
         ${`<button class="coach-card" data-go="coach"><span class="cc-ic">${ic("spark")}</span><span class="grow"><b>${t("coach")}</b><small>${t("coach_cta")}</small></span>${ic("chev", "flip")}</button>`}
+        <button class="coach-card run-card" data-go="lauf"><span class="cc-ic">${ic("run")}</span><span class="grow"><b>${t("run_title")}</b><small>${t("run_cta")}</small></span>${ic("chev", "flip")}</button>
         <div class="week-box">${sec(t("this_week_n", { a: n(thisW.length), b: n(goalN) }), `<span class="streak">${ic("flame")} ${n(weekStreak())} ${t("streak_weeks")}</span>`)}${weekBar()}</div>
       </div><div class="col">
         <div class="stat3-row">
@@ -461,6 +464,7 @@ export const views = {
       <div class="grid-auto">
         <div class="card"><small class="eyebrow">${t("vol_trend")}</small>${barChart(per(h => h.vol), labels)}</div>
         <div class="card"><small class="eyebrow">${t("freq")}</small>${barChart(per(() => 1), labels)}</div>
+        ${runStats(buckets, labels)}
         <div class="card"><small class="eyebrow">${t("muscles")}</small>
           ${Object.keys(mus).length ? Object.entries(mus).sort((a, b) => b[1] - a[1]).map(([m, v]) => `<div class="mrow"><div><span>${tt("mu", m)}</span><span class="num muted">${v}</span></div><div class="bar"><i style="width:${Math.round(v / musTot * 100)}%"></i></div></div>`).join("") : `<p class="muted small">${t("no_data")}</p>`}</div>
         <div class="card"><small class="eyebrow">${t("body_weight")}</small>
@@ -548,9 +552,14 @@ function nextScheduled() {
   for (let k = 1; k <= 7; k++) { const d = (ti + k) % 7; const p = D.programs.find(x => (x.days || []).includes(d)); if (p) return { p, d }; }
   return null;
 }
-function histName(h) { const p = D.programs.find(x => x.id === h.prog); return p ? fullName(p) : (h.name || ""); }
-function historyRow(h) {
+function histName(h) {
+  if (h.kind === "run") return t("run_one") + " · " + fmtKm(h.run.m) + " " + t("km");
+  const p = D.programs.find(x => x.id === h.prog); return p ? fullName(p) : (h.name || ""); }
+export function historyRow(h) {
   const confirm = U.confirm === "h" + h.id;
+  if (h.kind === "run") return `<div class="li"><button class="li-go" data-go="laufinfo/${h.id}"><span class="ic-box">${ic("run")}</span><span class="grow"><b>${esc(histName(h))}</b>
+    <small>${ago(h.end)} · ${n(fmtTime(h.dur))} · ${n(fmtPace(h.dur / h.run.m))} /${t("km")}</small></span></button>
+    <button class="ib ${confirm ? "danger-solid" : "danger"}" data-delh="${h.id}" aria-label="${confirm ? t("confirm_again") : t("delete")}">${confirm ? `<span class="small">${t("delete")}</span>` : ic("trash")}</button></div>`;
   return `<div class="li"><span class="ic-box">${ic("dumbbell")}</span><span class="grow"><b>${esc(histName(h))}</b>
     <small>${ago(h.end)} · ${n(fmtDur(h.dur))} ${t("min")} · ${h.vol ? n(fmtKg(h.vol)) + " " + t("kg") : n(h.sets.length) + " " + t("sets")}</small></span>
     <button class="ib ${confirm ? "danger-solid" : "danger"}" data-delh="${h.id}" aria-label="${confirm ? t("confirm_again") : t("delete")}">${confirm ? `<span class="small">${t("delete")}</span>` : ic("trash")}</button></div>`;

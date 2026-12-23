@@ -27,6 +27,14 @@ node tools/check.mjs             # prüft Code, Vorlagen, GIFs und Übersetzunge
 
 Kein Build-Schritt nötig (reines HTML/CSS/JavaScript mit ES-Modulen).
 
+## Laufen (Version 3.9)
+
+- `js/track.js` rechnet (Strecke, Zeit, Kilometerzeiten, Auto-Pause, Intervalle) und ist ohne Browser prüfbar: `node tools/check-run.mjs`.
+- `js/run.js` steuert GPS, Bildschirm-wach-halten, Ansagen und die Sicherung bei Absturz. `js/runviews.js` enthält die Bildschirme, `js/map.js` die Karte.
+- Karte: MapLibre GL 4.7.1 (`vendor/`, BSD-3-Lizenz) mit Vektorkacheln von OpenFreeMap (kostenlos, ohne Schlüssel). Der Stil stammt aus Tourplan und ist fürs Laufen umgebaut. Der Herkunftshinweis auf der Karte muss stehen bleiben.
+- Läufe liegen als `kind: "run"` in `D.history` und zählen dadurch bei Serie, Wochenleiste, Statistik und Drive-Abgleich mit.
+- Grenze einer Web-App: Das GPS läuft nur bei eingeschaltetem Bildschirm und offener App.
+
 ## Übungen ändern oder ergänzen
 
 1. `tools/exercisedb-selected.json` und `tools/exercisedb-selected-2.json` enthalten die ausgewählten Übungen aus ExerciseDB.

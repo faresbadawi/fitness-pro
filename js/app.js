@@ -6,9 +6,14 @@ import { snd, buzz, unlockAudio } from "./sound.js";
 import { connect as driveConnect, resume as driveResume, disconnect as driveOff, onDriveChange, state as DS } from "./drive.js";
 import { views, U, libGrid, pickRows, pickList, todaysProgram, fullName, RING_C, sheet, segFrac } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
+import { R, cfg, openRun, goRun, pauseRun, resumeRun, cancelRun, finishRun, restoreRun, retryGps, onRun, runs, pathOf } from "./run.js";
+import { runViews, liveVals, gpsText } from "./runviews.js";
+import { RunMap } from "./map.js";
+import { dist } from "./track.js";
 import { toast, fmtClock, fmtKg } from "./ui.js";
 import { QUESTIONS, newCoach, localPlan, askAI, adoptPlan, hasAI, AI, saveAI, loadModels } from "./coach.js";
 
+Object.assign(views, runViews);
 const app = document.getElementById("app");
 let lastRoute = "", lastRunKey = "";
 
@@ -35,6 +40,7 @@ function render() {
   let r = route();
   if (!D.profile.onboarded && !r.v.startsWith("ob")) r = { v: "ob1", arg: "", full: "ob1" };
   if (r.v === "run" && !W.active) r = { v: "home", arg: "", full: "home" };
+  if (r.v === "laufen" && !R.active) r = { v: "lauf", arg: "", full: "lauf" };
   // Im Training: bei neuem Satz/Pause nach oben scrollen
   const runKey = r.v === "run" ? `${W.i}-${W.phase}` : "";
   const same = r.full === lastRoute && runKey === lastRunKey;
@@ -44,6 +50,7 @@ function render() {
   const focusId = same ? document.activeElement?.id : null;
   const html = views[r.v](r.arg);
   app.innerHTML = html + sheet();
+  syncMap();
   if (html.includes('class="burst"')) W.flash = 0;   // Abhak-Animation nur einmal zeigen
   if (!same && r.full !== lastRoute) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); countUp(); }
   if (U.sheetNew) { app.querySelector(".sheet")?.classList.add("in"); app.querySelector(".sheet-back")?.classList.add("in"); U.sheetNew = false; }
@@ -53,7 +60,7 @@ function render() {
   if (!same) U.confirm = null;
   lastRoute = r.full;
 }
-window.addEventListener("hashchange", () => { U.confirm = null; U.sheet = null; U.open = null; render(); });
+window.addEventListener("hashchange", () => { U.confirm = null; U.sheet = null; U.open = null; if (R.phase === "ready" && route().v !== "laufen") cancelRun(); if (route().v !== "laufinfo") U.freshRun = null; render(); });
 // Zahlen auf dem Dashboard hochzählen
 function countUp() {
   const els = [...app.querySelectorAll("[data-count]")];
@@ -68,6 +75,54 @@ function countUp() {
 }
 
 /* ===== Hilfen ===== */
+// Karte: Der Bildschirm wird neu aufgebaut, die Karte selbst nur umgehängt
+let map = null;
+function syncMap() {
+  const host = app.querySelector("[data-map]"), key = host?.dataset.map;
+  if (map && map.key !== key && !(map.key === "live" && R.active)) { map.destroy(); map = null; }
+  if (map && map.key !== key) { map.box.remove(); if (key) { map.destroy(); map = null; } }
+  if (!host) return;
+  if (map) { map.attach(host); followBtn(); return; }
+  const m = map = new RunMap(key, { onFree: followBtn }), live = key === "live", h = live ? null : runs().find(x => x.id === key);
+  m.attach(host);
+  const segs = live ? R.s?.seg || [] : pathOf(h), first = live && R.pos ? [R.pos.lo, R.pos.la] : segs[0]?.[0] && [segs[0][0][1], segs[0][0][0]];
+  if (live && !first) { m.wait = true; }               // erst laden, wenn der Standort bekannt ist
+  else startMap(m, first, segs, live);
+}
+function startMap(m, center, segs, live) {
+  m.wait = false;
+  m.init({ center, segs, live }).then(() => {
+    if (m.dead) return;
+    m.box.parentNode?.classList.add("ready");
+    if (live) return drawLive();
+    const pins = [], first = segs[0][0], last = segs.at(-1).at(-1); let d = 0, k = 1;
+    const total = segs.reduce((a, g) => a + g.slice(1).reduce((x, p, i) => x + dist(g[i], p), 0), 0), every = total > 12000 ? 5 : total > 6500 ? 2 : 1;
+    for (const g of segs) for (let i = 1; i < g.length; i++) { const s = dist(g[i - 1], g[i]); while (d + s >= k * 1000) { const u = (k * 1000 - d) / s; if (k % every === 0) pins.push({ cls: "km", text: k, p: [g[i - 1][0] + (g[i][0] - g[i - 1][0]) * u, g[i - 1][1] + (g[i][1] - g[i - 1][1]) * u] }); k++; } d += s; }
+    m.pins([...pins, { cls: "end", p: last }, { cls: "start", p: first }]);
+  }).catch(() => { if (!m.dead) { m.box.parentNode?.classList.add("fail"); toast(t("run_map_err")); } });
+}
+function followBtn() { document.getElementById("rlFollow")?.classList.toggle("hide", !map || map.follow); }
+function drawLive() {
+  if (!map || map.key !== "live" || !R.pos) return;
+  if (map.wait) return startMap(map, [R.pos.lo, R.pos.la], R.s?.seg || [], true);
+  if (R.s) map.setRoute(R.s.seg);
+  map.move(R.pos, R.head);
+}
+onRun(kind => {
+  const here = route().v === "laufen";
+  if (kind === "ui" && (here || route().v === "home")) render();
+  if (kind !== "tick") { const g = document.getElementById("rlGps"); if (g) { g.innerHTML = gpsText(); g.classList.toggle("ok", R.pos?.acc <= 35); g.classList.toggle("hide", R.phase === "live" && R.pos?.acc <= 35); } drawLive(); }
+  if (!here || R.phase !== "live") return;
+  const v = liveVals(), set = (id, x) => { const e = document.getElementById(id); if (e && e.textContent !== x) e.textContent = x; };
+  set("rlKm", v.km); set("rlTime", v.time); set("rlAvg", v.avg); set("rlNow", v.now); set("rlSpeed", v.speed); set("rlIv", v.iv); set("rlLeft", v.left);
+  set("rdKm", v.km); set("rdTime", v.time); set("rdAvg", v.avg);
+  const b = document.getElementById("rlBar"); if (b) b.style.width = v.pct + "%";
+});
+// Dunkler Bildschirm: erst nach einer Sekunde Halten wieder frei, damit in der Tasche nichts ausgelöst wird
+let unlock = 0;
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#rlDark")) return; document.getElementById("rlDark").classList.add("hold"); clearTimeout(unlock); unlock = setTimeout(() => { R.dark = false; buzz(40); render(); }, 1000); });
+for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, () => { clearTimeout(unlock); document.getElementById("rlDark")?.classList.remove("hold"); });
+
 const curProg = () => { const r = route(); return D.programs.find(p => p.id === (r.v === "edit" ? r.arg : r.arg.split("/")[0])); };
 function addItem(p, ex, b) {
   const order = { warm: 0, main: 1, cool: 2 };
@@ -106,6 +161,7 @@ function firstPlan() {
   return order.map(planByKey).find(p => p && planFits(p)) || planByKey("hiit");
 }
 function startProg(prog) {
+  if (R.phase === "live") { toast(t("run_busy")); go("laufen"); return false; }
   if (W.active) return true;
   return startWorkout({ ...prog, name: fullName(prog) });
 }
@@ -125,7 +181,7 @@ function suggest(p, block, cat, k) {
 
 
 /* ===== Eigene Zahlentastatur ===== */
-const KP_RANGE = { sets: [1, 20], reps: [0, 200], t: [5, 3600], rest: [0, 600], pct: [30, 100], kg: [0, 500], bw: [20, 300], height: [100, 250], calcKg: [2.5, 500], calcReps: [1, 12] };
+const KP_RANGE = { sets: [1, 20], reps: [0, 200], t: [5, 3600], rest: [0, 600], pct: [30, 100], kg: [0, 500], bw: [20, 300], height: [100, 250], km: [0.5, 100], ivr: [0.5, 60], ivw: [0.5, 30], calcKg: [2.5, 500], calcReps: [1, 12] };
 function kpGet(attr, key) {
   if (attr === "cur") return W[key];
   if (attr === "st") { const [i, k] = key.split("|"); return curProg()?.items[+i]?.[k] ?? 0; }
@@ -133,6 +189,7 @@ function kpGet(attr, key) {
   if (attr === "bw") return D.profile.bw;
   if (attr === "max") return D.maxes[key] || estimatedMax(key) || 0;
   if (attr === "calc") return U[key];
+  if (attr === "lauf") return cfg()[key];
   return 0;
 }
 function kpSet(attr, key, v) {
@@ -145,6 +202,7 @@ function kpSet(attr, key, v) {
   else if (attr === "bw") D.profile.bw = v;
   else if (attr === "max") { if (v) D.maxes[key] = v; else delete D.maxes[key]; }
   else if (attr === "calc") U[key] = v;
+  else if (attr === "lauf") cfg()[key] = v;
 }
 function kpOpen(spec) {
   const parts = spec.split("|"), attr = parts[0], label = parts.at(-1), key = parts.slice(1, -1).join("|");
@@ -152,7 +210,7 @@ function kpOpen(spec) {
   const heavy = ["kg", "bw", "calcKg"].includes(k);
   const quick = heavy ? [-5, -2.5, 2.5, 5, 10] : ["t", "rest"].includes(k) ? [-15, 15, 30, 60] : k === "pct" ? [-5, -2.5, 2.5, 5] : k === "height" ? [-5, -1, 1, 5] : [-1, 1, 2, 5];
   const v = kpGet(attr, key);
-  U.kp = { attr, key, label, unit: "", dec: heavy || k === "pct", quick, val: String(+(+v).toFixed(1)).replace(".", ","), fresh: true };
+  U.kp = { attr, key, label, unit: "", dec: heavy || attr === "lauf" || k === "pct", quick, val: String(+(+v).toFixed(1)).replace(".", ","), fresh: true };
   U.sheet = "kp"; U.sheetNew = true;
 }
 function kpKey(c) {
@@ -223,7 +281,7 @@ function coachRun() {
 }
 
 /* ===== Klicks ===== */
-const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel]";
+const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("toggle", e => { if (e.target.id === "aiBox") U.aiOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
@@ -272,6 +330,10 @@ document.addEventListener("click", e => {
   else if (d.st && p) { const { parts, step } = parseStep(d.st); const x = p.items[+parts[0]], k = parts[1]; x[k] = Math.max(k === "sets" ? 1 : k === "pct" ? 30 : 0, Math.min(k === "pct" ? 100 : 1e4, +(x[k] + step).toFixed(1))); }
   else if (d.cur) { const { parts, step } = parseStep(d.cur); adjust(parts[0], step); }
   else if (d.max) { const { parts, step } = parseStep(d.max); const id = parts[0]; const v = Math.max(0, +((D.maxes[id] || estimatedMax(id) || 0) + step).toFixed(1)); if (v) D.maxes[id] = v; else delete D.maxes[id]; }
+  else if (d.lauf) { const { parts, step } = parseStep(d.lauf); kpSet("lauf", parts[0], cfg()[parts[0]] + step); }
+  else if (d.lgoal) { const c = cfg(); c.custom = d.lgoal === "own"; if (!c.custom) c.goal = +d.lgoal; }
+  else if (d.lset) { const c = cfg(); c[d.lset] = !c[d.lset]; }
+  else if (d.liv) { const c = cfg(); [c.ivr, c.ivw] = d.liv.split("|").map(Number); }
   else if (d.calc) { const { parts, step } = parseStep(d.calc); const k = parts[0]; U[k] = Math.max(k === "calcReps" ? 1 : 2.5, Math.min(k === "calcReps" ? 12 : 500, +(U[k] + step).toFixed(1))); }
   else if (d.start) {
     const prog = D.programs.find(x => x.id === d.start);
@@ -310,7 +372,7 @@ document.addEventListener("click", e => {
   else if (d.jump) { jumpTo(+d.jump); U.sheet = null; }
   else if (d.delh) {
     if (U.confirm !== "h" + d.delh) U.confirm = "h" + d.delh;
-    else { D.history = D.history.filter(h => h.id !== d.delh); forget(d.delh); U.confirm = null; toast(t("deleted")); }
+    else { D.history = D.history.filter(h => h.id !== d.delh); forget(d.delh); U.confirm = null; toast(t("deleted")); if (route().v === "laufinfo") { save(); go("lauf"); return; } }
   }
   else if (d.act) rerender = action(d.act, el, p) !== false;
   save();
@@ -321,7 +383,26 @@ function action(a, el, p) {
   switch (a) {
     case "finishOnboarding":
       D.profile.onboarded = true; if (!D.programs.length) addPlan(firstPlan()); D.bwLog.push({ d: Date.now(), kg: D.profile.bw }); save(); snd.done(); go("obdone"); return false;
+    case "runOpen":
+      if (W.active) { toast(t("run_busy_w")); go("run"); return false; }
+      openRun(); go("laufen"); return false;
+    case "runBack": go("laufen"); return false;
+    case "runGo": goRun(); drawLive(); return;
+    case "runPause": U.confirm = null; pauseRun(); return;
+    case "runResume": U.confirm = null; resumeRun(); return;
+    case "runRetry": retryGps(); return;
+    case "runDark": R.dark = true; return;
+    case "runCancel": cancelRun(); go("lauf"); return false;
+    case "run3d": map?.toggle3d(); followBtn(); return false;
+    case "runCenter": map?.recenter(); followBtn(); return false;
+    case "runEnd": {
+      if (U.confirm !== "runEnd") { U.confirm = "runEnd"; return; }
+      U.confirm = null; const h = finishRun();
+      if (h) { go("laufinfo/" + h.id); U.freshRun = h.id; } else { toast(t("run_short")); go("lauf"); }
+      return false;
+    }
     case "quickstart": {
+      if (R.phase === "live") { go("laufen"); return false; }
       if (W.active) { go("run"); return false; }
       const tp = todaysProgram();
       if (tp && startProg(tp)) go("run"); else go("programs");
@@ -373,7 +454,7 @@ function action(a, el, p) {
     case "export": download(`fitness-pro-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(D, null, 1)); return false;
     case "reset":
       if (U.confirm !== "reset") { U.confirm = "reset"; return; }
-      driveOff(); resetAll(); discard(); U.confirm = null; go("ob1"); return false;
+      driveOff(); resetAll(); discard(); cancelRun(); U.confirm = null; go("ob1"); return false;
   }
 }
 
@@ -477,6 +558,6 @@ setInterval(() => {
 }, 100);
 
 /* ===== Start ===== */
-restoreLive();
+restoreLive(); restoreRun();
 render();
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});

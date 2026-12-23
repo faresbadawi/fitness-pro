@@ -568,3 +568,49 @@ Object.assign(de, { bd_title: "Beanspruchte Muskeln", bd_front: "Vorne", bd_back
 Object.assign(en, { bd_title: "Muscles worked", bd_front: "Front", bd_back: "Back", bd_main: "Main muscles", bd_also: "Also works", bd_hi: "High:", bd_mid: "Medium:", bd_lo: "Light:" });
 Object.assign(ar, { bd_title: "العضلات العاملة", bd_front: "الأمام", bd_back: "الخلف", bd_main: "العضلات الرئيسية", bd_also: "عضلات مساعدة", bd_hi: "قوي:", bd_mid: "متوسط:", bd_lo: "خفيف:" });
 Object.assign(tr, { bd_title: "Çalışan kaslar", bd_front: "Ön", bd_back: "Arka", bd_main: "Ana kaslar", bd_also: "Yardımcı kaslar", bd_hi: "Yoğun:", bd_mid: "Orta:", bd_lo: "Hafif:" });
+
+// Version 3.9: Laufen mit GPS und 3D-Karte
+Object.assign(de, { run_title: "Laufen", run_one: "Lauf", run_cta: "GPS, Route in 3D, Tempo und Pausen", run_live: "Lauf läuft – zurück zur Karte", run_goal: "Ziel", run_free: "Frei", run_own: "Eigene", run_distance: "Strecke",
+  run_breaks: "Pausen", run_auto: "Automatische Pause", run_auto_s: "Stehst du still, z. B. an der Ampel, hält die Zeit an.", run_iv: "Laufen und Gehen im Wechsel", run_iv_s: "Ton und Ansage sagen dir, wann gewechselt wird.", run_run: "Laufen", run_walk: "Gehen",
+  run_map: "3D-Karte", run_map_s: "Der Kartendienst OpenFreeMap sieht nur, welcher Ausschnitt geladen wird.", run_voice: "Ansagen", run_voice_s: "Jeder Kilometer mit Zeit",
+  run_start: "Lauf starten", run_go: "Los", run_note: "Lass den Bildschirm beim Laufen an und die App offen – sonst stoppt das Handy das GPS. Mit „Dunkel“ sparst du Akku. Deine Route bleibt auf deinem Handy und, falls verbunden, in deinem Google Drive.",
+  run_last: "Letzte Läufe", run_week: "Woche", run_longest: "Weitester", run_fastest: "Bester km", run_center: "Zu mir", run_retry: "Nochmal versuchen",
+  run_err_denied: "Der Standort ist nicht erlaubt. Bitte in den Einstellungen des Browsers für diese Seite erlauben.", run_err_none: "Dieses Gerät hat kein GPS.", run_err_signal: "Noch kein GPS-Signal. Am besten kurz nach draußen gehen.",
+  run_gps_wait: "GPS wird gesucht …", run_gps_good: "GPS sehr gut", run_gps_ok: "GPS bereit", run_gps_bad: "GPS noch ungenau",
+  run_paused: "Pause", run_idle: "Automatische Pause", run_round: "Runde {n}", run_avg: "Ø Tempo", run_now: "Jetzt", run_speed: "Speed", run_left: "noch {n} km", run_goal_ok: "Ziel geschafft",
+  run_end: "Beenden", run_end_ok: "Sicher?", km: "km", run_dark: "Dunkel", run_unlock: "Zum Entsperren gedrückt halten", run_done: "Stark gelaufen!", run_kcal: "Verbrauch ca.", run_splits: "Zeit pro Kilometer",
+  run_short: "Zu kurz – nicht gespeichert", run_busy: "Erst den Lauf beenden", run_busy_w: "Erst das Training beenden", run_map_err: "Karte gerade nicht erreichbar. Der Lauf wird trotzdem gemessen.",
+  run_say_km: "Kilometer {k}. {a} Minuten {b}.", run_say_goal: "Ziel erreicht!", run_say_run: "Laufen!", run_say_walk: "Gehen.", run_say_pause: "Pause.", run_say_on: "Weiter." });
+Object.assign(en, { run_title: "Running", run_one: "Run", run_cta: "GPS, 3D route, pace and breaks", run_live: "Run in progress – back to the map", run_goal: "Goal", run_free: "Free", run_own: "Custom", run_distance: "Distance",
+  run_breaks: "Breaks", run_auto: "Auto pause", run_auto_s: "When you stand still, e.g. at a red light, the clock stops.", run_iv: "Run / walk intervals", run_iv_s: "A sound and voice tell you when to switch.", run_run: "Run", run_walk: "Walk",
+  run_map: "3D map", run_map_s: "The map service OpenFreeMap only sees which area is loaded.", run_voice: "Voice", run_voice_s: "Every kilometre with your time",
+  run_start: "Start run", run_go: "Go", run_note: "Keep the screen on and the app open while running – otherwise the phone stops GPS. “Dark” saves battery. Your route stays on your phone and, if connected, in your Google Drive.",
+  run_last: "Recent runs", run_week: "Week", run_longest: "Longest", run_fastest: "Best km", run_center: "To me", run_retry: "Try again",
+  run_err_denied: "Location is not allowed. Please allow it for this site in your browser settings.", run_err_none: "This device has no GPS.", run_err_signal: "No GPS signal yet. Try stepping outside.",
+  run_gps_wait: "Searching for GPS …", run_gps_good: "GPS very good", run_gps_ok: "GPS ready", run_gps_bad: "GPS still inaccurate",
+  run_paused: "Paused", run_idle: "Auto pause", run_round: "Round {n}", run_avg: "Avg pace", run_now: "Now", run_speed: "Speed", run_left: "{n} km to go", run_goal_ok: "Goal reached",
+  run_end: "Finish", run_end_ok: "Sure?", km: "km", run_dark: "Dark", run_unlock: "Press and hold to unlock", run_done: "Great run!", run_kcal: "Energy approx.", run_splits: "Time per kilometre",
+  run_short: "Too short – not saved", run_busy: "Finish your run first", run_busy_w: "Finish your workout first", run_map_err: "Map not reachable right now. Your run is still being tracked.",
+  run_say_km: "Kilometre {k}. {a} minutes {b}.", run_say_goal: "Goal reached!", run_say_run: "Run!", run_say_walk: "Walk.", run_say_pause: "Paused.", run_say_on: "Go on." });
+Object.assign(ar, { run_title: "الجري", run_one: "جري", run_cta: "GPS ومسار ثلاثي الأبعاد وسرعة واستراحات", run_live: "الجري مستمر – العودة إلى الخريطة", run_goal: "الهدف", run_free: "حر", run_own: "مخصص", run_distance: "المسافة",
+  run_breaks: "الاستراحات", run_auto: "إيقاف تلقائي", run_auto_s: "عندما تقف، مثلًا عند الإشارة، يتوقف الوقت.", run_iv: "تناوب الجري والمشي", run_iv_s: "صوت وإعلان يخبرانك متى تبدّل.", run_run: "جري", run_walk: "مشي",
+  run_map: "خريطة ثلاثية الأبعاد", run_map_s: "خدمة الخرائط OpenFreeMap ترى فقط الجزء الذي يتم تحميله.", run_voice: "إعلانات صوتية", run_voice_s: "كل كيلومتر مع الوقت",
+  run_start: "ابدأ الجري", run_go: "انطلق", run_note: "أبقِ الشاشة مضاءة والتطبيق مفتوحًا أثناء الجري، وإلا يوقف الهاتف GPS. وضع “معتم” يوفر البطارية. يبقى مسارك على هاتفك، وفي Google Drive الخاص بك إذا كان مربوطًا.",
+  run_last: "آخر مرات الجري", run_week: "الأسبوع", run_longest: "الأطول", run_fastest: "أسرع كم", run_center: "إلى موقعي", run_retry: "حاول مجددًا",
+  run_err_denied: "الموقع غير مسموح. اسمح به لهذا الموقع في إعدادات المتصفح.", run_err_none: "هذا الجهاز لا يحتوي على GPS.", run_err_signal: "لا توجد إشارة GPS بعد. جرّب الخروج إلى مكان مفتوح.",
+  run_gps_wait: "جارٍ البحث عن GPS …", run_gps_good: "إشارة GPS ممتازة", run_gps_ok: "GPS جاهز", run_gps_bad: "GPS غير دقيق بعد",
+  run_paused: "استراحة", run_idle: "إيقاف تلقائي", run_round: "الجولة {n}", run_avg: "متوسط الإيقاع", run_now: "الآن", run_speed: "السرعة", run_left: "بقي {n} كم", run_goal_ok: "تم بلوغ الهدف",
+  run_end: "إنهاء", run_end_ok: "متأكد؟", km: "كم", run_dark: "معتم", run_unlock: "اضغط مطولًا لفتح القفل", run_done: "جري رائع!", run_kcal: "السعرات تقريبًا", run_splits: "الوقت لكل كيلومتر",
+  run_short: "قصير جدًا – لم يُحفظ", run_busy: "أنهِ الجري أولًا", run_busy_w: "أنهِ التدريب أولًا", run_map_err: "تعذّر تحميل الخريطة الآن. يستمر قياس الجري.",
+  run_say_km: "الكيلومتر {k}. {a} دقيقة و {b} ثانية.", run_say_goal: "تم بلوغ الهدف!", run_say_run: "اجرِ!", run_say_walk: "امشِ.", run_say_pause: "توقف.", run_say_on: "تابع." });
+Object.assign(tr, { run_title: "Koşu", run_one: "Koşu", run_cta: "GPS, 3D rota, tempo ve molalar", run_live: "Koşu sürüyor – haritaya dön", run_goal: "Hedef", run_free: "Serbest", run_own: "Özel", run_distance: "Mesafe",
+  run_breaks: "Molalar", run_auto: "Otomatik duraklatma", run_auto_s: "Durduğunda, örneğin kırmızı ışıkta, süre de durur.", run_iv: "Koşu / yürüyüş aralıkları", run_iv_s: "Ses ve anons ne zaman değişeceğini söyler.", run_run: "Koş", run_walk: "Yürü",
+  run_map: "3D harita", run_map_s: "Harita servisi OpenFreeMap yalnızca hangi bölgenin yüklendiğini görür.", run_voice: "Anonslar", run_voice_s: "Her kilometre süresiyle",
+  run_start: "Koşuyu başlat", run_go: "Başla", run_note: "Koşarken ekranı açık ve uygulamayı önde tut – yoksa telefon GPS'i durdurur. “Karanlık” pil tasarrufu sağlar. Rotan telefonunda ve bağlıysa kendi Google Drive'ında kalır.",
+  run_last: "Son koşular", run_week: "Hafta", run_longest: "En uzun", run_fastest: "En iyi km", run_center: "Bana git", run_retry: "Tekrar dene",
+  run_err_denied: "Konum izni yok. Tarayıcı ayarlarında bu site için izin ver.", run_err_none: "Bu cihazda GPS yok.", run_err_signal: "Henüz GPS sinyali yok. Dışarı çıkmayı dene.",
+  run_gps_wait: "GPS aranıyor …", run_gps_good: "GPS çok iyi", run_gps_ok: "GPS hazır", run_gps_bad: "GPS henüz hassas değil",
+  run_paused: "Mola", run_idle: "Otomatik duraklatma", run_round: "Tur {n}", run_avg: "Ort. tempo", run_now: "Şimdi", run_speed: "Hız", run_left: "{n} km kaldı", run_goal_ok: "Hedefe ulaşıldı",
+  run_end: "Bitir", run_end_ok: "Emin misin?", km: "km", run_dark: "Karanlık", run_unlock: "Kilidi açmak için basılı tut", run_done: "Harika koşu!", run_kcal: "Enerji yaklaşık", run_splits: "Kilometre süreleri",
+  run_short: "Çok kısa – kaydedilmedi", run_busy: "Önce koşuyu bitir", run_busy_w: "Önce antrenmanı bitir", run_map_err: "Haritaya şu an ulaşılamıyor. Koşun yine de ölçülüyor.",
+  run_say_km: "{k}. kilometre. {a} dakika {b} saniye.", run_say_goal: "Hedefe ulaştın!", run_say_run: "Koş!", run_say_walk: "Yürü.", run_say_pause: "Mola.", run_say_on: "Devam." });

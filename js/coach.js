@@ -173,7 +173,7 @@ export function historySummary() {
   return {
     last28days: { workouts: hs.length, minutes: Math.round(hs.reduce((a, h) => a + h.dur, 0) / 6e4), setsPerMuscle: mu },
     best: Object.entries(ex).slice(0, 15).map(([id, v]) => `${EX[id].name.en}: ${v}`),
-    totalWorkouts: D.history.length, bodyweightKg: D.profile.bw, heightCm: D.profile.height
+    runs: hs.filter(h => h.kind === "run").map(h => ({ km: +(h.run.m / 1000).toFixed(1), min: Math.round(h.dur / 6e4) })), totalWorkouts: D.history.length, bodyweightKg: D.profile.bw, heightCm: D.profile.height
   };
 }
 

@@ -1,6 +1,7 @@
 // Abgleich über das eigene Google Drive des Nutzers (versteckter App-Ordner „appDataFolder“).
 // Es gibt keinen eigenen Server: die Daten liegen nur auf den Geräten und im Drive des Nutzers.
 // Berechtigung: drive.appdata (laut Google „nicht sensibel“) – die App sieht nur ihren eigenen Ordner, keine anderen Dateien.
+import { mergeDuels } from "./duel.js";
 import { D, save, fillFrom, onSave } from "./store.js";
 import { GOOGLE_CLIENT_ID } from "./config.js";
 
@@ -77,6 +78,7 @@ export function mergeData(local, remote) {
     bwLog: [...bw.values()].sort((a, b) => a.d - b.d),
     profile: { ...prof[0].profile, ...prof[1].profile, onboarded: !!(local.profile?.onboarded || remote.profile?.onboarded) },
     runDays: newer.runDays || older.runDays || {},
+    duels: mergeDuels(newer.duels, older.duels, g),
     runPlan: newer.runPlan === undefined ? older.runPlan : newer.runPlan,   // null = Plan beendet
     maxes: { ...(older.maxes || {}), ...(newer.maxes || {}) },
     settings: local.settings, mod: Math.max(local.mod || 0, remote.mod || 0)

@@ -9,7 +9,7 @@ import { SOUND_PACKS } from "./sound.js";
 import { bodyForExercise, bodyForItems } from "./body.js";
 import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
 import { R, GOALS, fmtGoal, runs, fmtKm, fmtTime, fmtPace, planNow, planNext, ranToday } from "./run.js";
-import { runStats, sessName, sessPos, planTitle } from "./runviews.js";
+import { runStats, openDuels, duelRow, duelSheet, who, duelTxt, sessName, sessPos, planTitle } from "./runviews.js";
 import { brokenBy } from "./runplan.js";
 import { DRIVE, driveReady, driveOn, hasToken, state as DS } from "./drive.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
@@ -105,6 +105,7 @@ export const views = {
   ob1() {
     return `<div class="ob">${dots(1)}<div class="brand-mark">${ic("dumbbell")}</div>
       <h1 class="display">${t("ob_welcome")}</h1><p class="lead">${t("ob_lang")}</p>
+      ${openDuels().slice(-1).map(d => `<div class="note du-ob">${ic("swords")}<span><b>${t("du_calls", { x: who(d.n) })}: ${duelTxt(d.k, d.v)}</b>${t("du_ob")}</span></div>`).join("")}
       <div class="opts">${LANG_LIST.map(([l, nm, s]) => optBtn(D.settings.lang === l, `data-lang="${l}"`, "globe", nm, s)).join("")}</div>
       ${driveReady() ? `<button class="ob-drive" data-act="driveRestore">${ic("cloud")} ${DS.busy ? t("drive_busy") : t("drive_restore")}</button>${DS.err ? `<div class="note warn">${t("drive_err_" + DS.err)}</div>` : ""}` : ""}
       ${obFoot("obp")}</div>`;
@@ -188,7 +189,7 @@ export const views = {
     return page(`
       <header class="hello"><div><small class="eyebrow">${esc(dateTxt)}</small><h1 class="disp">${name ? `${t("hello")}${lang() === "ar" ? " يا " : ", "}${esc(name)}` : t("ready")}</h1></div>
         <div class="top-btns"><button class="ib round tb-run" data-go="lauf" aria-label="${t("run_title")}">${ic("run")}</button><button class="ib round tb-coach" data-go="coach" aria-label="${t("coach")}">${ic("spark")}</button><button class="ib round" data-go="settings" aria-label="${t("settings")}">${ic("gear")}</button></div></header>
-      ${liveBanner()}${driveOn() && !hasToken() && !DS.synced ? `<button class="sync-bar" data-act="driveSync">${ic("cloud")}<span class="grow">${t("drive_tap")}</span>${DS.busy ? `<span class="spin sm"></span>` : ic("refresh")}</button>` : ""}
+      ${liveBanner()}${openDuels().slice(-2).map(duelRow).join("")}${driveOn() && !hasToken() && !DS.synced ? `<button class="sync-bar" data-act="driveSync">${ic("cloud")}<span class="grow">${t("drive_tap")}</span>${DS.busy ? `<span class="spin sm"></span>` : ic("refresh")}</button>` : ""}
       <div class="home-grid"><div class="col">${hero}
         <div class="week-box">${sec(t("this_week_n", { a: n(thisW.length), b: n(goalN) }), `<span class="streak">${ic("flame")} ${n(weekStreak())} ${t("streak_weeks")}</span>`)}${weekBar()}</div>
       </div><div class="col">
@@ -645,6 +646,8 @@ export function sheet() {
       <div class="seg">${["story", "post"].map(f => `<button class="${s.fmt === f ? "on" : ""}" data-shfmt="${f}">${t("share_" + f)}</button>`).join("")}</div>
       ${h?.kind === "run" && h.run.path?.length ? `<div>${sw("route", t("share_route"), t("share_route_s"), s.route)}${sw("map", t("share_map"), t(s.noMap ? "share_map_no" : "share_map_s"), s.map && s.route, !s.route)}${sw("hide", t("share_hide"), t("share_hide_s"), s.hide && s.route, !s.route)}</div>` : ""}`;
     foot = `<div class="${s.can ? "grid-2 gap" : ""}"><button class="btn ${s.can ? "" : "primary lg"}" data-act="shareSave" ${s.blob ? "" : "disabled"}>${ic("download")} ${t("share_save")}</button>${s.can ? `<button class="btn primary" data-act="shareGo" ${s.blob ? "" : "disabled"}>${ic("share")} ${t("share_go")}</button>` : ""}</div>`;
+  } else if (kind === "duel") {
+    const s = duelSheet(U.sheet.split("|").slice(1)); if (!s) return ""; ({ body, foot } = s);
   } else if (kind === "day") {
     const i = +arg;
     body = `<h2>${t("assign_title", { d: t("days_long")[i] })}</h2><p class="muted small">${t("assign_hint")}</p>

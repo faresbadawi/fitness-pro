@@ -59,4 +59,18 @@ ok("Rekorde", rec.k1.v === 335e3 && rec.k5.v === 1710e3 && rec.far.v === 6000 &&
 ok("Gebrochene Rekorde", RP.brokenBy(r1, [r1, r2]).length === 0 && RP.brokenBy(r2, [r1, r2]).map(x => x.k).join() === "k1,k5,far" && RP.brokenBy(r3, [r1, r2, r3]).length === 0);
 const hm = mk("h", 4, Array(21).fill(300e3), 21100, 6330e3); ok("Halbmarathon-Zeit", Math.abs(RP.records([hm]).k21.v - 6329250) < 20, RP.records([hm]).k21.v);
 ok("Plantage", RP.daysUntil([1, 3, 6], 1, true) === 0 && RP.daysUntil([1, 3, 6], 1, false) === 2 && RP.daysUntil([2], 2, false) === 7 && RP.daysToEnd([1, 3, 6], 1, true, 24) === 54);
+// Herausforderungen
+const DU = await import("../js/duel.js"), C1 = { type: "c", id: "abc12345", k: "k5", v: 1638000, n: "Ömer علي 🏃" }, code = DU.encodeDuel(C1);
+ok("Link hin und zurück", JSON.stringify(DU.decodeDuel(DU.codeIn("Text https://x.y/#duell/" + code + " ok"))) === JSON.stringify(C1) && code.length < 120, code.length + " Zeichen");
+const enc = a => Buffer.from(JSON.stringify(a)).toString("base64url") + "x";
+ok("Kaputte und böse Links", [code.slice(0, -4), "x", "", "zzzx", enc([1, "c", "abc12345", "k5", 1000, "A"]), enc([1, "c", "abc12345", "__proto__", 1e6, "A"]), enc([1, "c", "a\"onx", "k5", 1638000, "A"]), enc([1, "c", "abc12345", "k5", "1638000", "A"]), enc([2, "c", "abc12345", "k5", 1638000, "A"]), enc([1, "a", "abc12345", "k5", 1638000, "A"]), enc({})].every(x => DU.decodeDuel(x) === null) && DU.decodeDuel(enc([1, "c", "abc12345", "k5", 1638000, "<img src=x onerror=1>\u202e\n" + "y".repeat(99)])).n === "img src=x onerror=1y");
+const la = [], lb = [{ id: "abc12345", k: "k5", v: 1638000, n: "", at: 1, dir: "out", res: [] }];
+const st = [DU.takeDuel(la, C1, 100).state, DU.takeDuel(la, C1, 200).state, DU.takeDuel(lb, C1, 5).state], A1 = { type: "a", id: "abc12345", k: "k5", v: 1600000, n: "Ali", o: 1638000 };
+DU.takeDuel(lb, A1, 6); DU.takeDuel(lb, A1, 7); const lc = []; DU.takeDuel(lc, A1, 8);
+ok("Annehmen und Antwort", st.join() === "new,known,own" && la.length === 1 && la[0].at === 100 && lb[0].res.length === 1 && lc[0].v === 1638000 && lc[0].dir === "out");
+const before = mk("p", 50, Array(5).fill(300e3)), after = mk("q", 150, Array(5).fill(320e3)), kurz = mk("s", 160, Array(4).fill(290e3));
+ok("Nur Läufe nach dem Empfang", !DU.myBest(la[0], [before, kurz]) && DU.myBest(la[0], [before, after, kurz]).v === 1600e3 && DU.beats("k5", 1600e3, 1638e3) && !DU.beats("far", 5000, 5100));
+ok("Vorsprung unterwegs", Math.round(DU.lead(la[0], 2500, 800e3)) === 19000 && DU.lead(la[0], 50, 1e4) === null && DU.goalFor({ k: "far", v: 6600 }) === 6610 && DU.bestKind(kurz).k === "k1");
+const mg = DU.mergeDuels([{ id: "a", at: 5, res: [{ n: "A", v: 1 }] }], [{ id: "a", at: 3, res: [{ n: "B", v: 2 }] }, { id: "b", at: 1, res: [] }, { id: "c", at: 2, res: [] }], new Set(["c"]));
+ok("Abgleich verliert nichts", mg.map(d => d.id).join() === "b,a" && mg[1].res.length === 2 && mg[1].at === 3);
 console.log(bad ? bad + " Fehler" : "Lauf-Messung in Ordnung"); process.exit(bad ? 1 : 0);

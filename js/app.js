@@ -9,7 +9,8 @@ import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySugges
 import { R, GOALS, fmtKm, fmtGoal, cfg, openRun, goRun, pauseRun, resumeRun, cancelRun, finishRun, restoreRun, retryGps, onRun, runs, pathOf, planNow, planNext, planDone } from "./run.js";
 import { sessions, brokenBy } from "./runplan.js";
 import { stepsLeft } from "./track.js";
-import { runViews, liveVals, gpsText, planTitle, sessName, sessPos, recName } from "./runviews.js";
+import { encodeDuel, decodeDuel, codeIn, takeDuel, myBest, goalFor } from "./duel.js";
+import { runViews, liveVals, gpsText, planTitle, sessName, sessPos, recName, duels, duelTxt } from "./runviews.js";
 import { RunMap } from "./map.js";
 import { dist } from "./track.js";
 import { makeCard, toBlob, canShare, shareCard, saveCard } from "./share.js";
@@ -62,7 +63,7 @@ function render() {
   if (focusId) { const el = document.getElementById(focusId); if (el && el.tagName === "INPUT") { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { /* type=search */ } } }
   lastRoute = r.full;
 }
-window.addEventListener("hashchange", () => { U.ask = null; U.sheet = null; U.open = null; if (R.phase === "ready" && route().v !== "laufen") cancelRun(); if (route().v !== "laufinfo") U.freshRun = null; render(); });
+window.addEventListener("hashchange", () => { U.ask = null; U.sheet = null; U.open = null; if (R.phase === "ready" && route().v !== "laufen") cancelRun(); if (route().v !== "laufinfo") U.freshRun = null; readLink(); render(); });
 // Zahlen auf dem Dashboard hochzählen
 function countUp() {
   const els = [...app.querySelectorAll("[data-count]")];
@@ -75,6 +76,36 @@ function countUp() {
   };
   requestAnimationFrame(step);
 }
+
+/* ===== Herausforderungen: Link lesen und verschicken ===== */
+function takeCode(code) {
+  const x = decodeDuel(code); if (!x) { toast(t("du_bad")); return false; }
+  if (D.gone) D.gone = D.gone.filter(i => i !== x.id);   // gelöscht und nochmal geöffnet: wieder da
+  const { d, state } = takeDuel(duels(), x, Date.now());
+  if (D.duels.length > 60) D.duels.splice(0, D.duels.length - 60);
+  U.duNew = d.id; save(); if (state === "own") toast(t("du_own")); else if (state !== "known") { snd.done(); buzz([60, 40, 60]); }
+  return true;
+}
+// #duell/<Code>: übernehmen und den Code aus der Adresse nehmen, damit er beim Neuladen nicht noch einmal kommt
+function readLink() {
+  const c = location.hash.startsWith("#duell/") && codeIn(location.hash); if (!c) return;
+  history.replaceState(null, "", "#duell"); takeCode(c);
+}
+// Offenes Fenster „duel|…“ in Text und Link verwandeln
+function duelMsg() {
+  const p = (U.sheet || "").split("|").slice(1), n = D.profile.name; let x, txt, fresh = null;
+  const plain = s => { const e = document.createElement("i"); e.innerHTML = s; return e.textContent; };
+  if (p[0] === "a") {
+    const d = duels().find(y => y.id === p[1]), b = d && myBest(d, runs()); if (!b) return null;
+    x = { type: "a", id: d.id, k: d.k, v: b.v, n, o: d.v }; txt = t("du_msg_a", { s: plain(duelTxt(d.k, b.v)) });
+  } else {
+    const k = p[1], v = +p[2]; let d = duels().find(y => y.dir === "out" && y.k === k && y.v === v);
+    if (!d) { d = { id: uid(), k, v, n: "", at: Date.now(), dir: "out", res: [] }; duels().push(d); fresh = d; }
+    x = { type: "c", id: d.id, k, v, n }; txt = t("du_msg_c", { s: plain(duelTxt(k, v)) });
+  }
+  return { fresh, msg: `${txt}\n${new URL(".", location.href).href.split(/[?#]/)[0]}#duell/${encodeDuel(x)}` };
+}
+async function copyDuel(msg) { try { await navigator.clipboard.writeText(msg); toast(t("du_copied")); U.sheet = null; render(); } catch (e) { toast(t("du_nocopy")); } }
 
 /* ===== Bild zum Teilen ===== */
 function openShare(id) {
@@ -139,7 +170,7 @@ onRun(kind => {
   if (kind !== "tick") { const g = document.getElementById("rlGps"); if (g) { g.innerHTML = gpsText(); g.classList.toggle("ok", R.pos?.acc <= 35); g.classList.toggle("hide", R.phase === "live" && R.pos?.acc <= 35); } drawLive(); }
   if (!here || R.phase !== "live") return;
   const v = liveVals(), set = (id, x) => { const e = document.getElementById(id); if (e && e.textContent !== x) e.textContent = x; };
-  set("rlKm", v.km); set("rlTime", v.time); set("rlAvg", v.avg); set("rlNow", v.now); set("rlSpeed", v.speed); set("rlIv", v.iv); set("rlLeft", v.left);
+  set("rlKm", v.km); set("rlTime", v.time); set("rlAvg", v.avg); set("rlNow", v.now); set("rlSpeed", v.speed); set("rlIv", v.iv); set("rlLeft", v.left); set("rlDuelT", v.duel); document.getElementById("rlDuel")?.classList.toggle("up", v.ahead);
   set("rdKm", v.km); set("rdTime", v.time); set("rdAvg", v.avg);
   const b = document.getElementById("rlBar"); if (b) b.style.width = v.pct + "%";
 });
@@ -442,6 +473,28 @@ function action(a, el, p) {
       if (r) { c.custom = !GOALS.includes(g); if (c.custom) c.km = g / 1000; else c.goal = g; }
       return action("runOpen", el, p);
     }
+    case "duSend": case "duCopy": {
+      const m = duelMsg(); if (!m) return; const { msg, fresh } = m; save();
+      if (a === "duCopy" || !navigator.share) copyDuel(msg);
+      else navigator.share({ text: msg }).then(() => { U.sheet = null; render(); }).catch(e => { if (e.name !== "AbortError") return copyDuel(msg); if (fresh) { D.duels = D.duels.filter(x => x !== fresh); save(); } });
+      return false;
+    }
+    case "duTake": { const c = codeIn(U.duDraft || "") || (U.duDraft || "").trim(); if (c && takeCode(c)) U.duDraft = ""; return; }
+    case "duRun": {
+      if (W.active) { toast(t("run_busy_w")); go("run"); return false; }
+      const d = duels().find(x => x.id === el.dataset.id); if (!d) return;
+      openRun({ m: goalFor(d), duel: { id: d.id, k: d.k, v: d.v, n: d.n } }); go("laufen"); return false;
+    }
+    case "duBack": {
+      const d = duels().find(x => x.id === el.dataset.id), r = d?.res[+el.dataset.r]; if (!r) return;
+      const old = duels().find(x => x.dir === "in" && x.from === d.id && x.v === r.v && !myBest(x, runs()));
+      const x = old || { id: uid(), k: d.k, v: r.v, n: r.n, at: Date.now(), dir: "in", from: d.id, res: [] }; if (!old) duels().push(x);
+      U.duNew = x.id; const sc = document.querySelector(".page"); if (sc) sc.scrollTop = 0; return;
+    }
+    case "duDel": {
+      const d = duels().find(x => x.id === el.dataset.id); if (!d) return;
+      ask({ icon: "trash", title: t("du_del"), text: t("du_del_s"), no: t("ask_keep"), btns: [{ label: t("delete"), cls: "danger", icon: "trash", fn() { D.duels = D.duels.filter(x => x !== d); forget(d.id); toast(t("deleted")); } }] }); return;
+    }
     case "rpRun": {
       if (R.phase === "live") { go("laufen"); return false; }
       if (W.active) { toast(t("run_busy_w")); go("run"); return false; }
@@ -604,6 +657,7 @@ document.addEventListener("input", e => {
   else if (k === "pgname") { const p = curProg(); if (p) { p.name = el.value.slice(0, 40); p.renamed = true; save(); } }
   else if (k === "coachnote") { C().a.note = el.value.slice(0, 400); }
   else if (k === "coachmsg") { C().draft = el.value.slice(0, 300); }
+  else if (k === "dupaste") { U.duDraft = el.value.slice(0, 900); }
   else if (k === "aikey") { U.aiDraft = el.value; }
   else if (k === "libq") { U.q = el.value; const box = document.getElementById("libList"); if (box) box.innerHTML = libGrid(); }
   else if (k === "pickq") { U.pickQ = el.value; const [pid, b] = route().arg.split("/"); const box = document.getElementById("pickList"); if (box) box.innerHTML = pickRows(pickList(pid, b), pid, b); }
@@ -633,6 +687,6 @@ setInterval(() => {
 }, 100);
 
 /* ===== Start ===== */
-restoreLive(); restoreRun();
+restoreLive(); restoreRun(); setLang(D.settings.lang); readLink();
 render();
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});

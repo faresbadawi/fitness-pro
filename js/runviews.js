@@ -1,10 +1,11 @@
 // Bildschirme für das Laufen: Auswahl (lauf), unterwegs (laufen), Ergebnis (laufinfo/<id>)
 import { D, startOfWeek, DAY } from "./store.js";
 import { t, lang } from "./i18n.js";
-import { ic, fmtNum, fmtDate, barChart, confetti } from "./ui.js";
+import { ic, esc, fmtNum, fmtDate, barChart, confetti } from "./ui.js";
 import { U, page, head, sec, stepper, historyRow, weekBar } from "./views.js";
 import { R, GOALS, IVS, cfg, goalOf, runs, pathOf, fmtKm, fmtGoal, fmtTime, fmtPace, planNow, planNext, ranToday } from "./run.js";
 import { RUN_PLANS, runPlan, sessions, stepsOf, daysUntil, daysToEnd, records, brokenBy, WARM, COOL } from "./runplan.js";
+import { DIST, beats, myBest, valueOf, bestKind, lead } from "./duel.js";
 import { running, walking, phaseLeft, stepsLeft, nowPace, pace } from "./track.js";
 import { routeSvg } from "./map.js";
 import { bodyForExercise } from "./body.js";
@@ -54,6 +55,48 @@ function recordList(all) {
     ${top ? `<div class="li"><span class="ic-box gold">${ic("flame")}</span><span class="grow"><b>${t("rec_week")}</b><small>${t("rec_week_s", { d: fmtDate(+top[0], { day: "numeric", month: "short", year: "numeric" }) })}</small></span><b class="num pr">${fmtKm(top[1], 1)} ${t("km")}</b></div>` : ""}</div>${r.k5 ? "" : `<p class="muted small">${t("rec_hint")}</p>`}`;
 }
 
+/* ===== Herausforderungen ===== */
+export const who = x => x ? `<bdi>${esc(x)}</bdi>` : t("du_friend");
+// „5 km in 27:18“ oder „6,60 km weit“
+export const duelTxt = (k, v) => k === "far" ? t("du_far", { n: n(fmtKm(v)) }) : t("du_in", { k: k === "k21" ? t("rp_half") : `${n(DIST[k] / 1000)} ${t("km")}`, n: n(fmtTime(v)) });
+// Unter einer Minute „43 s“, sonst „1:05“
+const fmtGap = ms => { const s = Math.round(Math.abs(ms) / 1000); return s < 60 ? `${s} ${t("sec_short")}` : fmtTime(s * 1000); };
+const gap = (k, a, b) => n(k === "far" ? `${fmtKm(Math.abs(a - b))} ${t("km")}` : fmtGap(a - b));
+const verdict = (k, me, other, name) => me === other ? t("du_tie") : t(beats(k, me, other) ? (k === "far" ? "du_won_far" : "du_won") : k === "far" ? "du_lost_far" : "du_lost", { n: gap(k, me, other), x: who(name) });
+export const duels = () => (D.duels ||= []);
+export const openDuels = () => duels().filter(d => d.dir === "in" && !myBest(d, runs()));
+export const duelRow = d => `<button class="card row-card du-in" data-go="duell"><span class="play-sm du">${ic("swords")}</span><span class="grow"><b>${t("du_calls", { x: who(d.n) })}</b><small>${duelTxt(d.k, d.v)}</small></span>${ic("chev", "flip")}</button>`;
+function duelCard(d) {
+  const del = `<button class="ib" data-act="duDel" data-id="${d.id}" aria-label="${t("delete")}">${ic("trash")}</button>`;
+  if (d.dir === "in") {
+    const b = myBest(d, runs()), win = b && beats(d.k, b.v, d.v);
+    return `<div class="card du-card ${U.duNew === d.id ? "new" : ""}"><div class="du-top"><span class="play-sm du">${ic(win ? "trophy" : "swords")}</span><span class="grow"><small>${t("du_calls", { x: who(d.n) })}</small><b>${duelTxt(d.k, d.v)}</b></span>${del}</div>
+      ${b ? `<p class="${win ? "du-win" : ""}">${verdict(d.k, b.v, d.v, d.n)}</p><p class="muted small">${t("du_mine")}: ${duelTxt(d.k, b.v)}</p>` : ""}
+      ${b ? `<button class="btn ${win ? "primary" : ""}" data-sheet="duel|a|${d.id}">${ic("share")} ${t("du_answer")}</button>` : ""}
+      ${win ? "" : `<button class="btn ${b ? "primary" : "go"}" data-act="${live() ? "runBack" : "duRun"}" data-id="${d.id}">${ic("play")} ${t(live() ? "resume" : b ? "du_again" : "du_accept")}</button>`}</div>`;
+  }
+  return `<div class="card du-card ${U.duNew === d.id ? "new" : ""}"><div class="du-top"><span class="play-sm du out">${ic("send")}</span><span class="grow"><small>${t("du_sent")}</small><b>${duelTxt(d.k, d.v)}</b></span>${del}</div>
+    ${d.res.length ? d.res.toReversed().map(r => { const i = d.res.indexOf(r), lost = beats(d.k, r.v, d.v) && r.v !== d.v; return `<div class="du-res"><span class="grow"><b>${who(r.n)}: ${duelTxt(d.k, r.v)}</b><small class="${lost ? "" : "du-win"}">${verdict(d.k, d.v, r.v, r.n)}</small></span></div>${lost && !duels().some(x => x.from === d.id && x.v === r.v) ? `<button class="btn primary" data-act="duBack" data-id="${d.id}" data-r="${i}">${ic("swords")} ${t("du_back")}</button>` : ""}`; }).join("") : `<p class="muted small">${t("du_wait")}</p>`}
+    <button class="btn" data-sheet="duel|c|${d.k}|${d.v}">${ic("share")} ${t("du_more")}</button></div>`;
+}
+// Unter einem Lauf: Was bedeutet er für offene Herausforderungen?
+function duelResult(h) {
+  return duels().filter(d => d.dir === "in" && h.start >= d.at).map(d => {
+    const v = valueOf(d.k, h); if (!v && h.run.duel !== d.id) return "";
+    const win = v && beats(d.k, v, d.v);
+    return `<div class="card du-card"><div class="du-top"><span class="play-sm du">${ic(win ? "trophy" : "swords")}</span><span class="grow"><small>${t("du_vs", { x: who(d.n) })} · ${duelTxt(d.k, d.v)}</small><b class="${win ? "du-win" : ""}">${v ? verdict(d.k, v, d.v, d.n) : t("du_short")}</b></span></div>
+      ${v ? `<button class="btn ${win ? "primary" : ""}" data-sheet="duel|a|${d.id}">${ic("share")} ${t("du_answer")}</button>` : ""}</div>`; }).join("");
+}
+// Fenster vor dem Verschicken: Vorschau, Name, was im Link steht
+export function duelSheet(p) {
+  const ans = p[0] === "a", d = ans && duels().find(x => x.id === p[1]), b = ans ? d && myBest(d, runs()) : { v: +p[2] }, k = ans ? d?.k : p[1];
+  if (!b) return null;
+  return { body: `<h2>${t(ans ? "du_answer" : "du_send_t")}</h2><div class="du-pv"><span class="play-sm du">${ic("swords")}</span><b class="disp">${duelTxt(k, b.v)}</b>${ans ? `<small>${verdict(k, b.v, d.v, d.n)}</small>` : `<small>${t("du_can")}</small>`}</div>
+      <label class="flabel" for="duName">${t("du_name")}</label><input class="inp" id="duName" data-input="name" placeholder="${t("your_name")}" value="${esc(D.profile.name)}" autocomplete="given-name" maxlength="20">
+      <div class="note small">${ic("lock")}<span>${t("du_priv")}</span></div>`,
+    foot: `<div class="grid-2 gap"><button class="btn" data-act="duCopy">${ic("link")} ${t("du_copy")}</button><button class="btn primary" data-act="duSend">${ic("share")} ${t("share_go")}</button></div>` };
+}
+
 // Karte „Laufen“ im Fortschritt: Kilometer pro Woche oder Monat
 export function runStats(buckets, labels) {
   const all = runs(); if (!all.length) return "";
@@ -70,6 +113,7 @@ export const runViews = {
         <div class="stat3"><small>${t("rp_total")}</small><b class="num">${fmtKm(sum(all), 1)}</b><span>${t("km")}</span></div>
         <div class="stat3"><small>${t("rp_runs")}</small><b class="num">${all.length}</b></div></div>` : ""}
       ${planCard()}
+      <button class="card row-card" data-go="duell"><span class="play-sm du">${ic("swords")}</span><span class="grow"><b>${t("du_title")}</b><small>${openDuels().length ? t("du_open", { n: n(openDuels().length) }) : t("du_cta")}</small></span>${ic("chev", "flip")}</button>
       ${sec(t(planNow() ? "rp_free" : "run_goal"))}
       <div class="lauf-goals">${GOALS.map(g => `<button class="opt ${!c.custom && c.goal === g ? "on" : ""}" data-lgoal="${g}">${g ? `<b class="num">${fmtGoal(g)}</b><small>${t("km")}</small>` : `<b>${t("run_free")}</b>`}</button>`).join("")}
         <button class="opt ${c.custom ? "on" : ""}" data-lgoal="own"><b>${t("run_own")}</b></button></div>
@@ -110,6 +154,14 @@ export const runViews = {
       ${s ? `<button class="btn" data-go="laufplan/alle">${ic("list")} ${t("rp_other")}</button><button class="btn danger" data-act="rpEnd">${ic("x")} ${t("rp_stop")}</button>` : ""}`, "home");
   },
 
+  duell() {
+    const all = duels().toReversed(), rec = records(runs()), ks = ["k1", "k5", "k10", "k21", "far"].filter(k => rec[k]);
+    return page(`${head(t("du_title"), "lauf")}${all.length ? "" : `<p class="muted">${t("du_intro")}</p>`}
+      ${all.map(duelCard).join("")}
+      ${sec(t("du_new"))}${ks.length ? `<p class="muted small">${t("du_pick")}</p><div class="card list">${ks.map(k => `<button class="li" data-sheet="duel|c|${k}|${rec[k].v}"><span class="ic-box gold">${ic("trophy")}</span><span class="grow"><b>${recName(k)}</b><small>${recVal(k, rec[k].v)}</small></span><span class="tag accent">${t("du_call")}</span></button>`).join("")}</div>` : `<div class="card empty small">${t("du_none")}</div>`}
+      ${sec(t("du_got"))}<div class="coach-in"><input class="inp" id="duPaste" data-input="dupaste" placeholder="${t("du_paste")}" value="${esc(U.duDraft || "")}" autocomplete="off" enterkeyhint="go"><button class="btn primary" data-act="duTake" aria-label="${t("du_take")}">${ic("check")}</button></div><p class="muted small">${t("du_iphone")}</p>`, "home");
+  },
+
   laufen() {
     const s = R.s, c = cfg(), live = R.phase === "live";
     const mapHost = c.map ? `<div class="rl-map" data-map="live"></div><div class="rl-tools"><button data-act="run3d" aria-label="3D"><b>3D</b></button><button id="rlFollow" class="hide" data-act="runCenter" aria-label="${t("run_center")}">${ic("target")}</button></div>` : "";
@@ -118,7 +170,7 @@ export const runViews = {
       const ok = R.pos && R.pos.acc <= 35;
       return `<div class="rl ${c.map ? "" : "nomap"}">${mapHost}
         <button class="rl-x" data-act="runCancel" aria-label="${t("back")}">${ic("x")}</button>
-        <div class="rl-panel"><div class="rl-chips"><span class="chip on sm"><span>${R.sess ? `${t("rp_plan")} · ${sessName(R.sess)}` : goalName(goalOf(c))}</span></span>${R.sess ? `<span class="chip sm"><span>${sessSub(R.sess)}</span></span>` : c.iv ? `<span class="chip sm">${ivName([c.ivr * 6e4, c.ivw * 6e4])}</span>` : ""}</div>
+        <div class="rl-panel"><div class="rl-chips"><span class="chip on sm"><span>${R.sess?.duel ? `${t("du_vs", { x: who(R.sess.duel.n) })}` : R.sess ? `${t("rp_plan")} · ${sessName(R.sess)}` : goalName(goalOf(c))}</span></span>${R.sess ? `<span class="chip sm"><span>${R.sess.duel ? duelTxt(R.sess.duel.k, R.sess.duel.v) : sessSub(R.sess)}</span></span>` : c.iv ? `<span class="chip sm">${ivName([c.ivr * 6e4, c.ivw * 6e4])}</span>` : ""}</div>
           <div class="rl-gps ${ok ? "ok" : ""}" id="rlGps">${gpsText()}</div>${err}
           <button class="btn go xl" data-act="runGo" ${R.pos ? "" : "disabled"}>${ic("play")} ${t("run_go")}</button></div></div>`;
     }
@@ -128,7 +180,7 @@ export const runViews = {
       <div class="rl-panel">
         ${s.paused || s.idle ? `<div class="rl-state">${ic("pause")} ${t(s.paused ? "run_paused" : "run_idle")}</div>` : s.phase ? `<div class="rl-state iv">${t({ run: "run_run", rest: "run_walk", warm: "rp_warm", cool: "rp_cool" }[s.phase])} <b class="num" id="rlIv">${L.iv}</b>${roundTxt(s)}</div>` : ""}
         <div class="rl-main"><b class="num" id="rlKm">${L.km}</b><span>${t("km")}</span></div>
-        ${s.goal || s.steps ? `<div class="rl-bar"><i id="rlBar" style="width:${L.pct}%"></i></div><small class="rl-left" id="rlLeft">${L.left}</small>` : ""}
+        ${s.goal || s.steps ? `<div class="rl-bar"><i id="rlBar" style="width:${L.pct}%"></i></div><small class="rl-left" id="rlLeft">${L.left}</small>` : ""}${s.duel ? `<div class="rl-duel ${L.ahead ? "up" : ""}" id="rlDuel">${ic("swords")}<span id="rlDuelT">${esc(L.duel)}</span></div>` : ""}
         <div class="rl-row">${tile(t("time"), L.time, "", "rlTime")}${tile(t("run_avg"), L.avg, "/" + t("km"), "rlAvg")}${tile(t("run_now"), L.now, "/" + t("km"), "rlNow")}${tile(t("run_speed"), L.speed, "km/h", "rlSpeed")}</div>
         ${err}<div class="rl-gps ${R.pos && R.pos.acc <= 35 ? "hide" : ""}" id="rlGps">${gpsText()}</div>
         <div class="rl-btns">${s.paused ? `<button class="btn" data-act="runEnd">${ic("stop")} ${t("run_end")}</button><button class="btn go" data-act="runResume">${ic("play")} ${t("resume")}</button>`
@@ -145,13 +197,14 @@ export const runViews = {
       <p class="muted">${fmtDate(h.start, { weekday: "long", day: "numeric", month: "long" })} · ${n(new Date(h.start).toLocaleTimeString(lang() === "ar" ? "en-GB" : lang(), { hour: "2-digit", minute: "2-digit" }))}</p>
       ${segs.length ? `<div class="lauf-map">${cfg().map ? `<div class="lm-host" data-map="${id}"></div><div class="rl-tools"><button data-act="run3d" aria-label="3D"><b>3D</b></button><button data-act="runCenter" aria-label="${t("run_center")}">${ic("target")}</button></div>` : ""}<div class="lm-svg">${routeSvg(segs)}</div></div>` : ""}
       <div class="lauf-big"><b class="num">${fmtKm(r.m)}</b><span>${t("km")}</span>${r.goal ? `<em class="tag ${r.m >= r.goal ? "ok" : ""}">${r.m >= r.goal ? ic("check") + " " + t("run_goal_ok") : t("run_goal") + " " + goalName(r.goal)}</em>` : ""}</div>
-      ${brokenBy(h, runs()).map(x => `<div class="card li-flat pr-card"><span class="ic-box gold">${ic("trophy")}</span><span class="grow"><small class="pr">${t("rec_new")}</small><b>${recName(x.k)}</b><small class="muted">${t(x.k === "far" ? "rec_more" : "rec_faster", { n: n(recVal(x.k, x.diff)) })}</small></span><b class="num pr">${recVal(x.k, x.v)}</b></div>`).join("")}${planResult(h)}
+      ${brokenBy(h, runs()).map(x => `<div class="card li-flat pr-card"><span class="ic-box gold">${ic("trophy")}</span><span class="grow"><small class="pr">${t("rec_new")}</small><b>${recName(x.k)}</b><small class="muted">${t(x.k === "far" ? "rec_more" : "rec_faster", { n: n(recVal(x.k, x.diff)) })}</small></span><b class="num pr">${recVal(x.k, x.v)}</b></div>`).join("")}${duelResult(h)}${planResult(h)}
       <div class="stat3-row four"><div class="stat3"><small>${t("time")}</small><b class="num">${fmtTime(h.dur)}</b></div>
         <div class="stat3"><small>${t("run_avg")}</small><b class="num">${fmtPace(avg)}</b><span>${t("min")}/${t("km")}</span></div>
         <div class="stat3"><small>${t("run_speed")}</small><b class="num">${fmtNum(h.dur ? r.m / h.dur * 3600 : 0, 1)}</b><span>km/h</span></div>
         <div class="stat3"><small>${t("run_kcal")}</small><b class="num">${fmtNum(r.kcal)}</b><span>kcal</span></div></div>
       ${r.iv ? `<div class="note small">${ic("clock")}<span>${ivName(r.iv)}</span></div>` : ""}
       <button class="btn lg" data-share="${id}">${ic("share")} ${t("share_btn")}</button>
+      ${bestKind(h) ? `<button class="btn" data-sheet="duel|c|${bestKind(h).k}|${bestKind(h).v}">${ic("swords")} ${t("du_call_f")}</button>` : ""}
       ${r.splits.length ? `<div class="card"><small class="eyebrow">${t("run_splits")}</small><div class="splits">${r.splits.map((x, i) => `<div class="sp"><span class="num">${i + 1}</span><div class="bar"><i class="${x === min && r.splits.length > 1 ? "best" : ""}" style="width:${Math.max(12, x / max * 100).toFixed(1)}%"></i></div><b class="num">${fmtPace(x / 1000)}</b><span class="sp-b">${x === min && r.splits.length > 1 ? ic("trophy") : ""}</span></div>`).join("")}
         ${rest > 50 ? `<div class="sp rest"><span class="num">+${Math.round(rest)} m</span><div class="grow"></div><b class="num">${fmtTime(restMs)}</b><span class="sp-b"></span></div>` : ""}</div></div>` : ""}
       <div class="card bd-card"><small class="eyebrow">${t("bd_title")}</small>${bodyForExercise(JOG)}</div>
@@ -175,7 +228,8 @@ export function gpsText() {
   return R.err ? "" : !R.pos ? `<span class="spin sm"></span> ${t("run_gps_wait")}` : `${ic("target")} ${t(R.pos.acc <= 12 ? "run_gps_good" : R.pos.acc <= 35 ? "run_gps_ok" : "run_gps_bad")} · ±${n(Math.round(R.pos.acc) + " m")}`;
 }
 export function liveVals() {
-  const s = R.s, np = nowPace(s), st = s.steps && stepsLeft(s);
+  const s = R.s, np = nowPace(s), st = s.steps && stepsLeft(s), ld = s.duel && !s.hit ? lead(s.duel, s.m, s.ms) : null, name = s.duel?.n || t("du_friend");
   return { km: fmtKm(s.m), time: fmtTime(s.ms), avg: fmtPace(pace(s.m, s.ms)), now: fmtPace(np), speed: np ? fmtNum(3600 / np, 1) : "0", pct: st ? (100 - st.left / st.all * 100).toFixed(1) : s.goal ? Math.min(100, s.m / s.goal * 100).toFixed(1) : 0,
-    left: s.hit ? t(st ? "rp_ok" : "run_goal_ok") : st ? t("rp_left", { n: fmtTime(st.left + 999) }) : t("run_left", { n: fmtKm(Math.max(0, s.goal - Math.floor(s.m / 10) * 10)) }), iv: s.phase ? fmtTime(phaseLeft(s) + 999) : "", on: running(s) };
+    left: s.hit ? t(st ? "rp_ok" : "run_goal_ok") : st ? t("rp_left", { n: fmtTime(st.left + 999) }) : t("run_left", { n: fmtKm(Math.max(0, s.goal - Math.floor(s.m / 10) * 10)) }), iv: s.phase ? fmtTime(phaseLeft(s) + 999) : "", on: running(s), ahead: ld >= 0 && ld !== null,
+    duel: !s.duel ? "" : ld === null ? t("du_vs", { x: name }) : t(ld >= 0 ? "du_ahead" : "du_behind", { n: fmtGap(ld), x: name }) };
 }

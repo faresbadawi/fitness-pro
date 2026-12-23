@@ -15,7 +15,8 @@ const fresh = () => ({
   history: [],
   bwLog: [],
   maxes: {},
-  runDays: {}   // geplante Läufe: Wochentag (0 = Montag) → Ziel in Metern, 0 = frei
+  runDays: {},   // geplante Läufe: Wochentag (0 = Montag) → Ziel in Metern, 0 = frei
+  duels: [],     // Herausforderungen mit Freunden (siehe duel.js)
   // runPlan: laufender Laufplan (siehe run.js). Fehlt absichtlich, damit ein neues Gerät beim Abgleich keinen Plan löscht
 });
 

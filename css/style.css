@@ -891,3 +891,13 @@ i.l1 { background: color-mix(in srgb, #e5172c 38%, var(--s3)); } i.l2 { backgrou
 .rp-res { display: flex; flex-direction: column; gap: 10px; } .rp-res > b { font-size: 1.15rem; display: flex; align-items: center; gap: 6px; } .rp-res.ok > b { color: var(--ok); } .rp-res .ico { width: 20px; height: 20px; }
 .ic-box.gold { color: var(--warm); }
 .pr-card .grow > * { display: block; } .pr-card > .pr { white-space: nowrap; }
+
+/* ===== Herausforderungen ===== */
+.play-sm.du { background: var(--warm); color: #1c1300; } .play-sm.du.out { background: var(--s3); color: var(--text); }
+.du-card { display: flex; flex-direction: column; gap: 12px; } .du-card.new { border-color: var(--warm); }
+.du-top { display: flex; align-items: center; gap: 12px; } .du-top small { display: block; color: var(--muted); font-weight: 600; } .du-top b { display: block; font-size: 1.15rem; line-height: 1.25; }
+.du-card p { margin: 0; font-weight: 700; } .du-card p.muted { font-weight: 500; } .du-win { color: var(--ok) !important; }
+.du-res { display: flex; border-top: 1px solid var(--line); padding-top: 12px; } .du-res b, .du-res small { display: block; } .du-res small { color: var(--muted); font-weight: 600; }
+.du-pv { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px; border-radius: var(--r); background: var(--s2); text-align: center; } .du-pv .disp { font-size: 2.1rem; line-height: 1.1; } .du-pv small { color: var(--muted); font-weight: 600; }
+.du-ob b { display: block; } .du-ob .ico { flex: none; color: var(--warm); }
+.rl-duel { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--warm); } .rl-duel.up { color: var(--ok); } .rl-duel .ico { width: 18px; height: 18px; }

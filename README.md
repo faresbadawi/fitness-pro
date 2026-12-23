@@ -35,6 +35,7 @@ Kein Build-Schritt nötig (reines HTML/CSS/JavaScript mit ES-Modulen).
 - Läufe liegen als `kind: "run"` in `D.history` und zählen dadurch bei Serie, Wochenleiste, Statistik und Drive-Abgleich mit.
 - Geplante Läufe stehen in `D.runDays` (Wochentag 0 = Montag → Ziel in Metern, 0 = frei) und werden im Tages-Fenster des Wochenplans eingetragen (seit 3.10).
 - Laufpläne und Rekorde (seit 3.12): `js/runplan.js` enthält die Pläne (5 km, 10 km, Halbmarathon) und rechnet Rekorde aus dem Verlauf. Der laufende Plan steht in `D.runPlan` (`at` = nächste Einheit); verpasste Tage verschieben ihn nur. Einheiten mit Gehpausen laufen als fester Ablauf (`steps`) in `js/track.js`.
+- Herausforderungen (seit 3.13): `js/duel.js` packt Art, Wert und Vorname in einen Link (`#duell/…`), die Antwort kommt genauso zurück. Kein Server, keine Anmeldung. Links kommen von Fremden, deshalb wird alles beim Lesen geprüft. Liste in `D.duels`; gezählt werden nur Läufe nach dem Empfang.
 - Bild zum Teilen (seit 3.11, `js/share.js`): wird auf dem Gerät gezeichnet, nichts wird hochgeladen. Start und Ziel sind voreingestellt ausgeblendet (mindestens 150 m Abstand), die Karte dahinter (`mapShot` in `js/map.js`) hat keine Straßennamen und ist abschaltbar.
 - Grenze einer Web-App: Das GPS läuft nur bei eingeschaltetem Bildschirm und offener App.
 

@@ -92,7 +92,7 @@ setInterval(() => {
 }, 250);
 
 /* ===== Ablauf ===== */
-// sess: Einheit aus dem Laufplan { id, key, i, m | iv | min } oder nichts für die eigene Auswahl
+// sess: Einheit aus dem Laufplan { id, key, i, m | iv | min }, Duell { m, duel } oder nichts für die eigene Auswahl
 export function openRun(sess = null) {
   if (R.active) return;
   Object.assign(R, { active: true, phase: "ready", s: null, pos: null, err: "", dark: false, head: 0, sess });
@@ -103,7 +103,8 @@ export function openRun(sess = null) {
 export function goRun() {
   const c = cfg(), now = Date.now(), p = R.sess;
   R.s = p ? newTrack({ goal: p.m || 0, steps: stepsOf(p), auto: c.auto, now }) : newTrack({ goal: goalOf(c), iv: c.iv ? { run: c.ivr * 6e4, rest: c.ivw * 6e4 } : null, auto: c.auto, now });
-  if (p) R.s.plan = { id: p.id, key: p.key, i: p.i };
+  if (p?.key) R.s.plan = { id: p.id, key: p.key, i: p.i };
+  if (p?.duel) R.s.duel = p.duel;
   R.phase = "live"; ticked = 0; snd.go(); buzz(200);
   if (R.pos && now - R.pos.t < 4000) feed(R.s, now, R.pos.la, R.pos.lo, R.pos.acc);
   backup(true);
@@ -119,7 +120,7 @@ export function finishRun() {
   const s = R.s; tick(s, Date.now());
   const rec = s.m < 50 ? null : {
     id: uid(), kind: "run", start: s.start, end: Date.now(), dur: Math.round(s.ms), sets: [], vol: 0,
-    run: { m: Math.round(s.m), splits: s.splits, goal: s.goal, hit: s.hit, iv: s.iv ? [s.iv.run, s.iv.rest] : null, kcal: Math.round(D.profile.bw * s.m / 1000), ...(s.plan ? { plan: { ...s.plan, ok: s.hit } } : {}),
+    run: { m: Math.round(s.m), splits: s.splits, goal: s.goal, hit: s.hit, iv: s.iv ? [s.iv.run, s.iv.rest] : null, kcal: Math.round(D.profile.bw * s.m / 1000), ...(s.plan ? { plan: { ...s.plan, ok: s.hit } } : {}), ...(s.duel ? { duel: s.duel.id } : {}),
       path: s.seg.filter(g => g.length > 1).map(g => encode(simplify(g))) }
   };
   cancelRun();

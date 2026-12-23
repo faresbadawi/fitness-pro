@@ -77,6 +77,7 @@ export function mergeData(local, remote) {
     bwLog: [...bw.values()].sort((a, b) => a.d - b.d),
     profile: { ...prof[0].profile, ...prof[1].profile, onboarded: !!(local.profile?.onboarded || remote.profile?.onboarded) },
     runDays: newer.runDays || older.runDays || {},
+    runPlan: newer.runPlan === undefined ? older.runPlan : newer.runPlan,   // null = Plan beendet
     maxes: { ...(older.maxes || {}), ...(newer.maxes || {}) },
     settings: local.settings, mod: Math.max(local.mod || 0, remote.mod || 0)
   };

@@ -13,9 +13,18 @@ export function bearing(a, b) {
 }
 const MAX_ACC = 35, MAX_V = 9, IDLE = 9000;   // ungenaue Punkte (m), unmögliche Sprünge (m/s), Stillstand bis zur Auto-Pause (ms)
 
+// steps: fester Ablauf aus dem Laufplan [[warm|run|rest|cool, ms], …], danach frei weiter
 // goal: Meter oder 0 (frei) · iv: null oder { run, rest } in ms · auto: automatische Pause
-export function newTrack({ goal = 0, iv = null, auto = true, now = 0 } = {}) {
-  return { goal, iv, auto, start: now, m: 0, ms: 0, seg: [], splits: [], paused: false, idle: false, last: null, lastT: now, moveT: now, bad: 0, phase: iv ? "run" : "", phaseMs: 0, round: 1, hit: false, acc: null, head: 0, win: [] };
+export function newTrack({ goal = 0, iv = null, steps = null, auto = true, now = 0 } = {}) {
+  return { goal, iv: steps ? null : iv, steps, si: 0, auto, start: now, m: 0, ms: 0, seg: [], splits: [], paused: false, idle: false, last: null, lastT: now, moveT: now, bad: 0, phase: steps ? steps[0][0] : iv ? "run" : "", phaseMs: 0, round: 1, hit: false, acc: null, head: 0, win: [] };
+}
+export const walking = s => WALK.includes(s.phase);
+const WALK = ["rest", "warm", "cool"];
+// Rest der laufenden Phase und Rest bis zum Ende des letzten Laufstücks (ms)
+export const phaseLeft = s => s.phase ? Math.max(0, (s.steps ? s.steps[s.si][1] : s.iv[s.phase]) - s.phaseMs) : 0;
+export function stepsLeft(s) {
+  const end = s.steps.findLastIndex(x => x[0] === "run"), sum = (a, b) => s.steps.slice(a, b).reduce((x, y) => x + y[1], 0);
+  const all = sum(0, end + 1); return { all, left: s.hit ? 0 : Math.max(0, all - sum(0, s.si) - s.phaseMs) };
 }
 export const running = s => !s.paused && !s.idle;
 
@@ -24,7 +33,17 @@ export function tick(s, now) {
   const dt = Math.max(0, now - s.lastT), ev = []; s.lastT = now;
   if (!running(s)) return ev;
   s.ms += dt;
-  if (s.iv) {
+  if (s.steps && s.phase) {
+    s.phaseMs += dt;
+    while (s.phase && s.phaseMs >= s.steps[s.si][1]) {
+      s.phaseMs -= s.steps[s.si][1];
+      const was = s.phase; s.si++; s.phase = s.steps[s.si]?.[0] || "";
+      if (was === "rest") s.round++;
+      // Geschafft ist die Einheit nach dem letzten Laufstück, das Ausgehen ist Zugabe
+      if (was === "run" && !s.hit && !s.steps.slice(s.si).some(x => x[0] === "run")) { s.hit = true; ev.push("goal"); }
+      ev.push("phase");
+    }
+  } else if (s.iv) {
     s.phaseMs += dt;
     let len = s.iv[s.phase];
     while (s.phaseMs >= len) {
@@ -51,9 +70,9 @@ export function feed(s, now, la, lo, acc) {
   s.bad = 0;
   // Mindestschritt gegen GPS-Zittern; aus dem Stand heraus erst ab einem deutlichen Weg weiterzählen
   if (d < (s.idle ? Math.max(12, Math.min(25, acc * 1.4)) : Math.max(6, Math.min(15, acc * .8)))) {
-    if (s.auto && !s.idle && s.phase !== "rest" && now - s.moveT > IDLE) {
+    if (s.auto && !s.idle && !WALK.includes(s.phase) && now - s.moveT > IDLE) {
       // Stillstand: die Wartezeit wieder abziehen
-      const back = Math.min(s.ms, now - s.moveT); s.ms -= back; if (s.iv) s.phaseMs = Math.max(0, s.phaseMs - back);
+      const back = Math.min(s.ms, now - s.moveT); s.ms -= back; if (s.iv || s.steps) s.phaseMs = Math.max(0, s.phaseMs - back);
       s.idle = true; ev.push("idle");
     }
     return ev;

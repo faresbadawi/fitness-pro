@@ -81,6 +81,7 @@ export async function makeCard(h, { fmt = "story", route = true, hide = true, ma
   if (run) {
     const w = text(fmtKm(h.run.m), x0, y, `${it}800 290px ${DISP}`, "#fff"); text(t("km"), x0 + dir * (w + 26), y, `800 84px ${DISP}`, acc2); head = y - 225;
     if (h.run.goal && h.run.m >= h.run.goal) { text(`✓ ${t("run_goal_ok")} · ${fmtGoal(h.run.goal)} ${t("km")}`, x0, head - 22, `700 40px ${BODY}`, "#34d975"); head -= 66; }
+    if (h.best?.length) { const more = h.best.length > 1 ? ` +${h.best.length - 1}` : ""; text(`★ ${t("rec_new")}: ${h.best[0]}${more}`, x0, head - 22, `700 40px ${BODY}`, "#ffc531"); head -= 66; }
   } else {
     const parts = String(h.title || h.name || t("workouts")).split(" · "), title = up(parts.at(-1));
     let fs = 150, lines; const wrap = () => { const out = [""]; for (const w of title.split(" ")) { const n = (out.at(-1) + " " + w).trim(); if (c.measureText(n).width > W - 2 * PAD && out.at(-1)) out.push(w); else out[out.length - 1] = n; } return out; };

@@ -6,8 +6,10 @@ import { snd, buzz, unlockAudio } from "./sound.js";
 import { connect as driveConnect, resume as driveResume, disconnect as driveOff, onDriveChange, state as DS } from "./drive.js";
 import { views, U, libGrid, pickRows, pickList, todaysProgram, runToday, histName, fullName, RING_C, sheet, segFrac } from "./views.js";
 import { W, startWorkout, setDone, nextSet, toggleClock, adjustRest, applySuggestion, adjust, finish, discard, tick, setFeel, restoreLive, onWorkoutChange, skipExercise, jumpTo } from "./workout.js";
-import { R, GOALS, fmtKm, fmtGoal, cfg, openRun, goRun, pauseRun, resumeRun, cancelRun, finishRun, restoreRun, retryGps, onRun, runs, pathOf } from "./run.js";
-import { runViews, liveVals, gpsText } from "./runviews.js";
+import { R, GOALS, fmtKm, fmtGoal, cfg, openRun, goRun, pauseRun, resumeRun, cancelRun, finishRun, restoreRun, retryGps, onRun, runs, pathOf, planNow, planNext, planDone } from "./run.js";
+import { sessions, brokenBy } from "./runplan.js";
+import { stepsLeft } from "./track.js";
+import { runViews, liveVals, gpsText, planTitle, sessName, sessPos, recName } from "./runviews.js";
 import { RunMap } from "./map.js";
 import { dist } from "./track.js";
 import { makeCard, toBlob, canShare, shareCard, saveCard } from "./share.js";
@@ -85,7 +87,7 @@ async function drawShare() {
   const s = U.share, k = ++s.n, h = D.history.find(x => x.id === s.id); if (!h) return;
   s.blob = null; // altes Bild sofort sperren, sonst ginge beim schnellen Tippen eines mit Start und Ziel raus
   try {
-    const more = h.kind === "run" ? {} : { title: histName(h), records: W.result?.id === h.id ? W.result.prs.length : 0 };
+    const more = h.kind === "run" ? { best: brokenBy(h, runs()).map(x => recName(x.k)) } : { title: histName(h), records: W.result?.id === h.id ? W.result.prs.length : 0 };
     const cv = await makeCard({ ...h, ...more }, { fmt: s.fmt, route: s.route, hide: s.hide, map: s.map }), blob = await toBlob(cv); if (U.share !== s || s.n !== k) return;
     if (s.url) URL.revokeObjectURL(s.url);
     s.noMap = !!cv.noMap; s.blob = blob; s.url = URL.createObjectURL(blob); s.can = canShare(blob, h);
@@ -306,7 +308,7 @@ function coachRun() {
 }
 
 /* ===== Klicks ===== */
-const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv],[data-ask],[data-rplan],[data-rgoal],[data-rday],[data-share],[data-shfmt],[data-shset]";
+const SEL = "[data-ptab],[data-open],[data-ss],[data-clearf],[data-sheet],[data-closesheet],[data-goalf],[data-eqf],[data-addeq],[data-go],[data-back],[data-act],[data-lang],[data-preset],[data-eq],[data-goal],[data-lvl],[data-pf],[data-st],[data-cur],[data-bw],[data-start],[data-plan],[data-day],[data-dayprog],[data-mode],[data-w],[data-pctw],[data-mv],[data-rm],[data-pickadd],[data-pickall],[data-addto],[data-ex],[data-cat],[data-mu],[data-pickcat],[data-range],[data-feel],[data-tog],[data-set],[data-radj],[data-delh],[data-max],[data-calc],[data-jump],[data-kp],[data-kk],[data-kq],[data-kok],[data-copt],[data-cstep],[data-cask],[data-aimodel],[data-lauf],[data-lgoal],[data-lset],[data-liv],[data-ask],[data-rplan],[data-rgoal],[data-rday],[data-rpday],[data-rpjump],[data-share],[data-shfmt],[data-shset]";
 document.addEventListener("pointerdown", unlockAudio, { capture: true });
 document.addEventListener("toggle", e => { if (e.target.id === "aiBox") U.aiOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
@@ -363,6 +365,16 @@ document.addEventListener("click", e => {
   else if (d.rplan) { if (d.rplan in D.runDays) delete D.runDays[d.rplan]; else D.runDays[d.rplan] = 5000; }
   else if (d.rgoal) { const [i, g] = d.rgoal.split("|"); D.runDays[i] = +g; }
   else if (d.rday) { const { parts, step } = parseStep(d.rday); kpSet("rday", parts[0], D.runDays[parts[0]] / 1000 + step); }
+  else if (d.rpday) {
+    const [who, i] = d.rpday.split("|"), a = who === "p" ? planNow()?.days : U.rpDays, k = +i; if (!a) return;
+    if (!a.includes(k)) a.push(k); else if (a.length > 1) a.splice(a.indexOf(k), 1); else toast(t("rp_min1"));
+    a.sort();
+  }
+  else if (d.rpjump) {
+    const p = planNow(), s = p && sessions(p.key)[+d.rpjump]; if (!s) return;
+    const here = s.i === p.at;
+    ask({ icon: "target", title: `${sessName(s)}`, text: `${sessPos(s)}. ${t(here ? "rp_here" : s.i < p.at ? "rp_back" : "rp_jump")}`, no: t("rp_close"), btns: [here ? { label: t("rp_start"), cls: "go", icon: "play", fn: () => action("rpRun") } : { label: t("rp_from"), icon: "check", fn() { p.at = s.i; toast(t("saved")); } }] });
+  }
   else if (d.lgoal) { const c = cfg(); c.custom = d.lgoal === "own"; if (!c.custom) c.goal = +d.lgoal; }
   else if (d.lset) { const c = cfg(); c[d.lset] = !c[d.lset]; }
   else if (d.liv) { const c = cfg(); [c.ivr, c.ivw] = d.liv.split("|").map(Number); }
@@ -425,10 +437,25 @@ function action(a, el, p) {
       return false;
     }
     case "runPlanned": {
-      const g = runToday(), c = cfg();
-      if (g !== null) { c.custom = !GOALS.includes(g); if (c.custom) c.km = g / 1000; else c.goal = g; }
+      const r = runToday(), g = r?.m, c = cfg();
+      if (r?.sess) return action("rpRun", el, p);
+      if (r) { c.custom = !GOALS.includes(g); if (c.custom) c.km = g / 1000; else c.goal = g; }
       return action("runOpen", el, p);
     }
+    case "rpRun": {
+      if (R.phase === "live") { go("laufen"); return false; }
+      if (W.active) { toast(t("run_busy_w")); go("run"); return false; }
+      const s = planNext(); if (!s) { go("laufplan"); return false; }
+      openRun(s); go("laufen"); return false;
+    }
+    case "rpStart": {
+      const key = el.dataset.k, begin = () => { D.runPlan = { id: uid(), key, days: U.rpDays.slice(), at: 0 }; snd.plan(); toast(t("rp_started")); go("laufplan"); };
+      if (!planNext()) { begin(); save(); return false; }
+      ask({ icon: "target", title: t("rp_swap"), text: t("rp_swap_s", { a: planTitle(planNow().key) }), no: t("ask_keep"), btns: [{ label: t("rp_begin"), icon: "check", fn: begin }] }); return;
+    }
+    case "rpEnd": ask({ icon: "target", title: t("rp_stop_q"), text: t("rp_stop_s"), no: t("ask_keep"), btns: [{ label: t("rp_stop"), cls: "danger", icon: "x", fn() { D.runPlan = null; go("lauf"); } }] }); return;
+    case "rpNew": D.runPlan = null; save(); go("laufplan"); return;
+    case "rpCount": { const h = runs().find(x => x.id === el.dataset.h); if (h?.run.plan) { planDone(h.run.plan); h.run.plan.ok = true; snd.done(); } return; }
     case "runBack": go("laufen"); return false;
     case "runGo": goRun(); drawLive(); return;
     case "runPause": pauseRun(); return;
@@ -439,9 +466,9 @@ function action(a, el, p) {
     case "run3d": map?.toggle3d(); followBtn(); return false;
     case "runCenter": map?.recenter(); followBtn(); return false;
     case "runEnd": {
-      const s = R.s, open = s.goal && !s.hit, left = fmtKm(Math.max(0, s.goal - Math.floor(s.m / 10) * 10)), num = x => `<b class="num">${x} ${t("km")}</b>`;
-      ask({ icon: "run", title: t("ask_run"), no: t("ask_run_go"), keep: "go", keepFn: resumeRun, pct: open ? Math.min(100, s.m / s.goal * 100).toFixed(1) : null,
-        text: open ? t("ask_run_left", { a: num(left), b: num(fmtGoal(s.goal)) }) : s.hit ? t("ask_run_hit", { a: num(fmtKm(s.m)) }) : t("ask_run_free", { a: num(fmtKm(s.m)) }),
+      const s = R.s, st = s.steps && stepsLeft(s), open = (s.goal || st) && !s.hit, left = fmtKm(Math.max(0, s.goal - Math.floor(s.m / 10) * 10)), num = x => `<b class="num">${x} ${t("km")}</b>`;
+      ask({ icon: "run", title: t("ask_run"), no: t("ask_run_go"), keep: "go", keepFn: resumeRun, pct: open && st ? (100 - st.left / st.all * 100).toFixed(1) : open ? Math.min(100, s.m / s.goal * 100).toFixed(1) : null,
+        text: open && st ? t("rp_ask", { a: `<b class="num">${fmtClock(Math.ceil(st.left / 1000))}</b>` }) : open ? t("ask_run_left", { a: num(left), b: num(fmtGoal(s.goal)) }) : s.hit ? t("ask_run_hit", { a: num(fmtKm(s.m)) }) : t("ask_run_free", { a: num(fmtKm(s.m)) }),
         btns: [{ label: t("ask_save"), icon: "check", fn() { const h = finishRun(); if (h) { go("laufinfo/" + h.id); U.freshRun = h.id; } else { toast(t("run_short")); go("lauf"); } } },
           { label: t("ask_drop"), cls: "ghost danger", icon: "trash", fn() { cancelRun(); toast(t("ask_dropped")); go("lauf"); } }] });
       return;
@@ -451,7 +478,7 @@ function action(a, el, p) {
       if (W.active) { go("run"); return false; }
       const tp = todaysProgram();
       // Heute nur ein Lauf geplant: „Starten“ öffnet den Lauf
-      if (runToday() !== null && !(tp?.days || []).includes((new Date().getDay() + 6) % 7)) return action("runPlanned", el, p);
+      if (runToday() && !(tp?.days || []).includes((new Date().getDay() + 6) % 7)) return action("runPlanned", el, p);
       if (tp && startProg(tp)) go("run"); else go("programs");
       return false;
     }

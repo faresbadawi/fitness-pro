@@ -1,5 +1,5 @@
 // Prüft die Lauf-Messung mit simulierten Läufen: node tools/check-run.mjs
-import { newTrack, feed, tick, pause, resume, pace, simplify, encode, decode, dist, running } from "../js/track.js";
+import { newTrack, feed, tick, pause, resume, pace, simplify, encode, decode, dist, running, stepsLeft, phaseLeft } from "../js/track.js";
 let bad = 0, seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
 const ok = (name, cond, info) => { console.log((cond ? "ok    " : "FEHLER"), name, info ?? ""); if (!cond) bad++; };
@@ -40,4 +40,23 @@ const pts = Array.from({ length: 2000 }, (_, i) => [LA + Math.sin(i / 90) * .004
 const len = a => a.slice(1).reduce((x, p, i) => x + dist(a[i], p), 0);
 ok("Route klein und genau", Math.abs(len(de) - len(pts)) / len(pts) < .01 && en.length < 3000, `${pts.length} → ${sm.length} Punkte, ${en.length} Zeichen`);
 ok("Süd-/Westhalbkugel", JSON.stringify(decode(encode([[-33.86, -151.2], [-33.85999, -151.19]]))) === JSON.stringify([[-33.86, -151.2], [-33.85999, -151.19]]));
+// Laufpläne
+const RP = await import("../js/runplan.js");
+for (const p of RP.RUN_PLANS) {
+  const all = RP.sessions(p.key), vol = s => s.m || 0, wk = p.weeks.map(w => w.reduce((a, s) => a + vol(s), 0));
+  let top = wk[0], jump = 0; if (p.key !== "k5") for (const v of wk.slice(1)) { jump = Math.max(jump, v / top - 1); top = Math.max(top, v); }
+  ok("Plan " + p.key, p.weeks.every(w => w.length === 3) && all.every((s, i) => s.i === i) && all.at(-1).goal && all.at(-1).m === p.km * 1000 && jump <= .2, `${all.length} Einheiten, größter Sprung ${Math.round(jump * 100)} %`);
+}
+s = newTrack({ steps: RP.stepsOf({ iv: [3, 1, 1] }) }); const log = [];
+for (let i = 1; i <= 1000; i++) for (const e of feed(s, i * 1000, LA, LO + i * 2.5 * M / K, 6)) if (e !== "km") log.push(i + e + ":" + s.phase);
+ok("Einheit mit Gehpausen", log.join(" ") === "300phase:run 360phase:rest 420phase:run 480phase:rest 540phase:run 600goal:cool 600phase:cool 900phase:" && s.round === 3 && s.hit, log.join(" "));
+s = newTrack({ steps: RP.stepsOf({ min: 20 }) }); tick(s, 60e3); const sl = stepsLeft(s);
+ok("Restzeit der Einheit", sl.all === 25 * 6e4 && sl.left === 24 * 6e4 && phaseLeft(s) === 4 * 6e4);
+s = newTrack({ steps: RP.stepsOf({ min: 20 }) }); for (let i = 1; i <= 100; i++) feed(s, i * 1000, LA, LO, 5); ok("Beim Aufwärmen keine Auto-Pause", !s.idle);
+const mk = (id, start, splits, m, dur) => ({ id, start, dur: dur || splits.reduce((a, b) => a + b, 0), run: { m: m || splits.length * 1000, splits } });
+const r1 = mk("a", 1, [360e3, 350e3, 340e3, 350e3, 360e3]), r2 = mk("b", 2, [355e3, 340e3, 335e3, 345e3, 350e3, 340e3]), r3 = mk("c", 3, [60e3, 60e3]), rec = RP.records([r1, r2, r3]);
+ok("Rekorde", rec.k1.v === 335e3 && rec.k5.v === 1710e3 && rec.far.v === 6000 && !rec.k10, JSON.stringify(rec));
+ok("Gebrochene Rekorde", RP.brokenBy(r1, [r1, r2]).length === 0 && RP.brokenBy(r2, [r1, r2]).map(x => x.k).join() === "k1,k5,far" && RP.brokenBy(r3, [r1, r2, r3]).length === 0);
+const hm = mk("h", 4, Array(21).fill(300e3), 21100, 6330e3); ok("Halbmarathon-Zeit", Math.abs(RP.records([hm]).k21.v - 6329250) < 20, RP.records([hm]).k21.v);
+ok("Plantage", RP.daysUntil([1, 3, 6], 1, true) === 0 && RP.daysUntil([1, 3, 6], 1, false) === 2 && RP.daysUntil([2], 2, false) === 7 && RP.daysToEnd([1, 3, 6], 1, true, 24) === 54);
 console.log(bad ? bad + " Fehler" : "Lauf-Messung in Ordnung"); process.exit(bad ? 1 : 0);

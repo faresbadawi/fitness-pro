@@ -8,14 +8,15 @@ import { W, cur, doneSets, nextPos, groupOf } from "./workout.js";
 import { SOUND_PACKS } from "./sound.js";
 import { bodyForExercise, bodyForItems } from "./body.js";
 import { QUESTIONS, newCoach, hasAI, AI, NAMES } from "./coach.js";
-import { R, GOALS, fmtGoal, runs, fmtKm, fmtTime, fmtPace } from "./run.js";
-import { runStats } from "./runviews.js";
+import { R, GOALS, fmtGoal, runs, fmtKm, fmtTime, fmtPace, planNow, planNext, ranToday } from "./run.js";
+import { runStats, sessName, sessPos, planTitle } from "./runviews.js";
+import { brokenBy } from "./runplan.js";
 import { DRIVE, driveReady, driveOn, hasToken, state as DS } from "./drive.js";
 import { ic, esc, exName, gif, thumb, fmtClock, fmtNum, fmtKg, fmtDur, fmtDate, lineChart, barChart, confetti } from "./ui.js";
 
 // Zustand der Oberfläche
 export const U = { cat: "all", mu: "all", eqOnly: true, eqF: "all", q: "", range: 0, ask: null, pickAll: null, pickQ: "", pickCat: "all",
-  calcKg: 60, calcReps: 5, goalF: "all", sheet: null, ptab: "mine", open: null };
+  calcKg: 60, calcReps: 5, goalF: "all", sheet: null, ptab: "mine", open: null, rpDays: [1, 3, 6] };
 
 /* ===== Namen von Programmen ===== */
 const workoutOf = p => planByKey(p.planKey)?.workouts.find(w => w.key === p.wkey);
@@ -148,22 +149,22 @@ export const views = {
     const todays = D.programs.filter(p => (p.days || []).includes(ti));
     const thisW = D.history.filter(h => h.end >= wk), prevW = D.history.filter(h => h.end >= lastWk && h.end < wk);
     const sum = (a, f) => a.reduce((x, h) => x + f(h), 0);
-    const planned = new Set([...D.programs.flatMap(p => p.days || []), ...Object.keys(D.runDays).map(Number)]).size;
-    const runGoal = runToday(), ran = D.history.some(h => h.kind === "run" && h.end >= new Date().setHours(0, 0, 0, 0));
+    const planned = new Set([...D.programs.flatMap(p => p.days || []), ...Object.keys(D.runDays).map(Number), ...(planNext() ? planNow().days : [])]).size;
+    const run = runToday(), ran = ranToday();
     const goalN = Math.max(planned, thisW.length, 1);
     const next = nextScheduled();
     const prs = recentPRs(3);
     const vol = Math.round(sum(thisW, h => h.vol));
-    const prMonth = allPRs().filter(r => Date.now() - r.date < 30 * DAY).length;
+    const prMonth = allPRs().filter(r => Date.now() - r.date < 30 * DAY).length + runs().filter(h => Date.now() - h.end < 30 * DAY).reduce((a, h) => a + brokenBy(h, runs()).length, 0);
     const dateTxt = fmtDate(Date.now(), { weekday: "long", day: "numeric", month: "long" });
     let hero;
     // Heute nur ein Lauf geplant: Er steht groß oben, die Programme bleiben darunter erreichbar
-    if (runGoal !== null && !todays.length && !W.active) {
+    if (run && !todays.length && !W.active) {
       const p = next?.p || D.programs[0];
-      hero = `<section class="hero3"><div class="h3-top"><span class="eyebrow">${t("run_today")}</span></div>
-        <h2 class="disp">${t("run_one")} · ${runGoalName(runGoal)}</h2>
+      hero = `<section class="hero3"><div class="h3-top"><span class="eyebrow">${t("run_today")}</span>${run.sub ? `<span class="h3-plan">${run.sub}</span>` : ""}</div>
+        <h2 class="disp">${t("run_one")} · ${run.name}</h2>
         <button class="btn go" data-act="${R.phase === "live" ? "runBack" : "runPlanned"}">${ic(R.phase === "live" ? "play" : "run")} ${t(R.phase === "live" ? "resume" : "run_start")}</button>
-        <div class="h3-links"><button data-sheet="day|${ti}">${t("run_change")}</button><button data-go="programs">${t("pick_workout")}</button></div></section>
+        <div class="h3-links">${run.sess ? `<button data-go="laufplan">${t("rp_view")}</button>` : `<button data-sheet="day|${ti}">${t("run_change")}</button>`}<button data-go="programs">${t("pick_workout")}</button></div></section>
       ${p ? `<button class="card row-card" data-go="prog/${p.id}"><span class="play-sm">${ic("play")}</span><span class="grow"><b>${esc(fullName(p))}</b><small>${next ? t("planned_for", { d: t("days_long")[next.d] }) : t("start_program")}</small></span>${ic("chev", "flip")}</button>` : ""}`;
     }
     else if (!D.programs.length) hero = `<section class="hero3 empty3"><span class="eyebrow">${t("today")}</span><h2 class="disp">${t("no_program")}</h2>
@@ -182,7 +183,7 @@ export const views = {
         <div class="h3-links"><button data-go="prog/${p.id}">${t("view_ex")}</button>${D.programs.length > 1 ? `<button data-go="programs">${t("pick_workout")}</button>` : ""}</div>
       </section>
       ${todays.slice(1).map(q => `<button class="card row-card" data-go="prog/${q.id}"><span class="play-sm">${ic("play")}</span><span class="grow"><b>${esc(fullName(q))}</b><small>${n(mainCount(q))} ${t("exercises")} · ${n(estMin(q))} ${t("min")}</small></span>${ic("chev", "flip")}</button>`).join("")}
-      ${runGoal !== null && R.phase !== "live" ? `<button class="card row-card" data-act="runPlanned"><span class="play-sm jog">${ic("run")}</span><span class="grow"><b>${t("run_one")} · ${runGoalName(runGoal)}</b><small>${t("run_today")}</small></span>${ic("chev", "flip")}</button>` : ""}`;
+      ${run && R.phase !== "live" ? `<button class="card row-card" data-act="runPlanned"><span class="play-sm jog">${ic("run")}</span><span class="grow"><b>${t("run_one")} · ${run.name}</b><small>${run.sub || t("run_today")}</small></span>${ic("chev", "flip")}</button>` : ""}`;
     }
     return page(`
       <header class="hello"><div><small class="eyebrow">${esc(dateTxt)}</small><h1 class="disp">${name ? `${t("hello")}${lang() === "ar" ? " يا " : ", "}${esc(name)}` : t("ready")}</h1></div>
@@ -551,10 +552,13 @@ export function estMin(p) {
   const s = p.items.reduce((a, x) => a + x.sets * ((x.mode === "time" ? x.t : x.reps * 3.5) + x.rest), 0);
   return Math.max(1, Math.round(s / 60));
 }
-// Geplanter Lauf für heute (Meter, 0 = frei) oder null, wenn keiner geplant oder heute schon gelaufen
+// Tag im Laufplan? Der Plan geht vor, ein von Hand eingetragener Lauf ruht solange.
+const planDay = i => !!planNext() && planNow().days.includes(i);
+// Geplanter Lauf für heute: { m } (0 = frei) oder { sess } aus dem Laufplan. null, wenn keiner geplant oder heute schon gelaufen
 export function runToday() {
-  const g = D.runDays[todayIdx()], day0 = new Date().setHours(0, 0, 0, 0);
-  return g === undefined || D.history.some(h => h.kind === "run" && h.end >= day0) ? null : g;
+  const i = todayIdx(); if (ranToday()) return null;
+  if (planDay(i)) { const s = planNext(); return { sess: s, name: sessName(s), sub: sessPos(s) }; }
+  return i in D.runDays ? { m: D.runDays[i], name: runGoalName(D.runDays[i]) } : null;
 }
 export const runGoalName = m => m ? `${n(fmtGoal(m))} ${t("km")}` : t("run_free");
 export function todaysProgram() {
@@ -622,8 +626,8 @@ export function weekBar() {
   const doneDays = new Set(D.history.filter(h => h.end >= wk).map(h => (new Date(h.end).getDay() + 6) % 7));
   return `<div class="week">${t("days_short").map((d, i) => {
     const ps = D.programs.filter(p => (p.days || []).includes(i));
-    return `<button class="wd ${i === ti ? "today" : ""} ${doneDays.has(i) ? "done" : ""} ${ps.length || i in D.runDays ? "planned" : ""}" data-sheet="day|${i}" aria-label="${t("days_long")[i]}">
-      <span class="wd-n">${d}</span><span class="wd-m">${doneDays.has(i) ? ic("check") : `${ps.length ? `<b class="num">${ps.length}</b>` : ""}${i in D.runDays ? ic("run") : ""}`}</span></button>`;
+    return `<button class="wd ${i === ti ? "today" : ""} ${doneDays.has(i) ? "done" : ""} ${ps.length || i in D.runDays || planDay(i) ? "planned" : ""}" data-sheet="day|${i}" aria-label="${t("days_long")[i]}">
+      <span class="wd-n">${d}</span><span class="wd-m">${doneDays.has(i) ? ic("check") : `${ps.length ? `<b class="num">${ps.length}</b>` : ""}${i in D.runDays || planDay(i) ? ic("run") : ""}`}</span></button>`;
   }).join("")}</div>`;
 }
 export function sheet() {
@@ -645,8 +649,9 @@ export function sheet() {
     const i = +arg;
     body = `<h2>${t("assign_title", { d: t("days_long")[i] })}</h2><p class="muted small">${t("assign_hint")}</p>
       <div class="sheet-grp"><small class="eyebrow">${t("run_title")}</small>
-        <div class="set-row"><span>${i in D.runDays ? `${t("run_one")} · ${runGoalName(D.runDays[i])}` : t("run_plan")}</span><button class="switch ${i in D.runDays ? "on" : ""}" data-rplan="${i}" role="switch" aria-checked="${i in D.runDays}" aria-label="${t("run_plan")}"></button></div>
-        ${i in D.runDays ? `<div class="chips">${GOALS.map(g => `<button class="chip ${D.runDays[i] === g ? "on" : ""}" data-rgoal="${i}|${g}">${g ? `${n(fmtGoal(g))} ${t("km")}` : t("run_free")}</button>`).join("")}</div>${D.runDays[i] ? stepper("rday", D.runDays[i] / 1000, i + "|0.5", `${t("run_distance")} (${t("km")})`) : ""}` : ""}</div>
+        ${planNext() ? `<div class="set-row"><span>${t("rp_plan")}<small>${planTitle(planNow().key)}</small></span><button class="switch ${planDay(i) ? "on" : ""}" data-rpday="p|${i}" role="switch" aria-checked="${planDay(i)}" aria-label="${t("rp_plan")}"></button></div>` : ""}
+        ${planDay(i) ? "" : `<div class="set-row"><span>${i in D.runDays ? `${t("run_one")} · ${runGoalName(D.runDays[i])}` : t("run_plan")}</span><button class="switch ${i in D.runDays ? "on" : ""}" data-rplan="${i}" role="switch" aria-checked="${i in D.runDays}" aria-label="${t("run_plan")}"></button></div>
+        ${i in D.runDays ? `<div class="chips">${GOALS.map(g => `<button class="chip ${D.runDays[i] === g ? "on" : ""}" data-rgoal="${i}|${g}">${g ? `${n(fmtGoal(g))} ${t("km")}` : t("run_free")}</button>`).join("")}</div>${D.runDays[i] ? stepper("rday", D.runDays[i] / 1000, i + "|0.5", `${t("run_distance")} (${t("km")})`) : ""}` : ""}`}</div>
       ${programGroups().map(g => `<div class="sheet-grp"><small class="eyebrow">${esc(g.title)}</small>
         ${g.items.map(p => `<div class="set-row"><span>${esc(progName(p))}</span><button class="switch ${(p.days || []).includes(i) ? "on" : ""}" data-dayprog="${p.id}|${i}" role="switch" aria-checked="${(p.days || []).includes(i)}" aria-label="${esc(progName(p))}"></button></div>`).join("")}</div>`).join("")}
       ${D.programs.length ? "" : `<div class="empty small">${t("no_program")}</div>`}`;

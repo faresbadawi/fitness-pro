@@ -16,6 +16,7 @@ const fresh = () => ({
   bwLog: [],
   maxes: {},
   runDays: {}   // geplante Läufe: Wochentag (0 = Montag) → Ziel in Metern, 0 = frei
+  // runPlan: laufender Laufplan (siehe run.js). Fehlt absichtlich, damit ein neues Gerät beim Abgleich keinen Plan löscht
 });
 
 function guessLang() {
